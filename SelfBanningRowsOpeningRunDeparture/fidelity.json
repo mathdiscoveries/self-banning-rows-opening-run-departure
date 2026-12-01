@@ -1,0 +1,490 @@
+{
+  "schema_version": 2,
+  "target": "SelfBanningRowsOpeningRunDeparture",
+  "spec_module": "Challenge",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "sources_sha256": "9d1d3648ab6b3dd17dc630b90a2c72d912722ddf37f6d503084e8bb660175e20",
+  "packet_sha256": "7e8286301483a3944a4d59172336cfbad8431eab759f63a840e05cc2f13d4944",
+  "first_reading_sha256": "85adedd59156613882901572ebe28dd3a28a673c4976d8932c63202789901064",
+  "spec_author": {
+    "model": "gemini (agy)",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "85adedd59156613882901572ebe28dd3a28a673c4976d8932c63202789901064"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "informal_statement": "For every integer $n \\ge 3$, the departure index $s_0(n)$ is well-defined, independent of the choice of aligned periodic multiple $Q$, and equals: $$s_0(n) = \\begin{cases} 2 & \\text{if } n \\text{ is odd}, \\\\ 3 & \\text{if } n \\text{ is even and } 3 \\nmid n, \\\\ 4 & \\text{if } 6 \\mid n \\text{ and } n \\ne 12, \\\\ 5 & \\text{if } n = 12. \\end{cases}$$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.departure_index_exact",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "f8484d3a79db2a539fcc4b4bb88755384e9fe702e611b50fd793f9ce766bdc9b",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.departure_index_exact_nonvacuous",
+      "notes": "Theorem 2. n >= 3 matches; well-definedness (an aligned Q exists, first conjunct of HasDepartureIndex) and independence from Q (the universal over aligned Q) are inside HasDepartureIndex; the four cases match expectedDeparture branch for branch, n = 12 tested first. Also yields the remark that no row n >= 3 is purely periodic (Q = 0 would then be aligned). Brute force n = 3..26 agrees."
+    },
+    {
+      "claim_id": "C02",
+      "informal_statement": "Equivalently, for every $n \\ge 3$ with $n \\ne 12$, $$s_0(n) = \\min(m(n), 4),$$ where $m(n) = \\min\\{d \\ge 1 : d \\nmid n\\}$ is the least positive non-divisor of $n$ (OEIS A007978).",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "0a07fae56be5b3aa2bd441e6f0f3a71a7b2493f382cda1aaae06474b8da3f805",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.departure_eq_min_leastNonDivisor_nonvacuous",
+      "notes": "Theorem 2, clipped least-non-divisor form. Hypotheses n >= 3 and n != 12 match; leastNonDivisor n is the least positive non-divisor (A007978) for n >= 1 with sufficient fuel."
+    },
+    {
+      "claim_id": "C03",
+      "informal_statement": "Equivalently, for every $n \\ge 3$ with $n \\ne 12$, $$s_0(n) = \\min(m(n), 4),$$ where $m(n) = \\min\\{d \\ge 1 : d \\nmid n\\}$ is the least positive non-divisor of $n$ (OEIS A007978).",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "auxiliary",
+      "lean_statement_sha256": "db0457987cbbfdbf8356c14d5964beb888c9c302b4a50581d7812330e0137bab",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_eq_min_leastNonDivisor_nonvacuous",
+      "notes": "Formalizes the arithmetic content of \"Equivalently\": the case table of Theorem 2 equals min(m(n), 4) for n >= 3, n != 12. The s_0 reading of the same sentence is C02. Pure identity between two definitions; checked numerically for 3 <= n <= 5000. Auxiliary."
+    },
+    {
+      "claim_id": "C04",
+      "informal_statement": "Define the **opening-run departure index** $$s_0(n) := \\min\\{s \\in \\mathbb{N} : a_n(Q + s) \\ne a_n(s)\\}.$$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "85c41ec48dd46020379676f5f7feadce1034cf59873d8428ed948a191c53dbac",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_unique_nonvacuous",
+      "notes": "Well-definedness (uniqueness) of the min-defined index s_0(n): HasDepartureIndex pins down at most one value. No hypothesis on n needed. Main per the well-definedness item."
+    },
+    {
+      "claim_id": "C05",
+      "informal_statement": "Fix an integer $n \\ge 1$. Define **row $n$ of the self-banning triangle (OEIS A398589)**, denoted $a_n : \\mathbb{N} \\to \\mathbb{N}$, recursively by: - $a_n(0) = n$; - for every $t \\ge 1$, $a_n(t)$ is the least integer $v \\ge n$ that does not appear among $a_n(\\max(0, t-v)), \\dots, a_n(t-1)$.",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "7342389528551be2f6e9693fb1edcd3ed2ac99269cf4f5f7887102036719b97d",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRow_spec_nonvacuous",
+      "notes": "Existence half of the recursive definition: the computable selfBanningRow n satisfies IsSelfBanningRow n (least v >= n not banned, banning window [max(0, t - v), t - 1] encoded without Nat subtraction). Lean covers all n, including the harmless junk row n = 0. Fuel t is provably sufficient."
+    },
+    {
+      "claim_id": "C06",
+      "informal_statement": "Fix an integer $n \\ge 1$. Define **row $n$ of the self-banning triangle (OEIS A398589)**, denoted $a_n : \\mathbb{N} \\to \\mathbb{N}$, recursively by: - $a_n(0) = n$; - for every $t \\ge 1$, $a_n(t)$ is the least integer $v \\ge n$ that does not appear among $a_n(\\max(0, t-v)), \\dots, a_n(t-1)$.",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "40aef93e23641143bc4ce47adbec8e93892c8cdb2eba97b6eb5b09cc79d318c3",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_unique_nonvacuous",
+      "notes": "Uniqueness half of the recursive definition: any two sequences meeting IsSelfBanningRow n are equal. Together with C05 the Lean row is exactly the report row."
+    },
+    {
+      "claim_id": "C07",
+      "informal_statement": "*(Opening run)* $a_n(s) = n + s$ for all $0 \\le s \\le n$.",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.opening_run",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "a5bea0e5ebd5591e95973493526278c02498ad07506619033fafa43d2fe2b154",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.opening_run_nonvacuous",
+      "notes": "Theorem 1(1). Lean drops n >= 1; at n = 0 the only instance s = 0 is true. Same content, slightly more general."
+    },
+    {
+      "claim_id": "C08",
+      "informal_statement": "*(Quadratic upper bound)* $a_n(t) \\le (n+1)^2$ for all $t \\ge 0$.",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.row_upper_bound",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "e5353eaddfef6e1ed4f20df4424c7648d072c6b89ef981b1846c559171a48436",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.row_upper_bound_nonvacuous",
+      "notes": "Theorem 1(2); n >= 1 matches."
+    },
+    {
+      "claim_id": "C09",
+      "informal_statement": "$a_n$ is eventually periodic: there exists a unique **least eventual period** $L(n) > 0$ such that $a_n(t + L(n)) = a_n(t)$ for all sufficiently large $t$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.eventually_periodic",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "56c2eb7eee3b6e07f09b41ceee6ce89a44e3d1e3ae0d7ede637a28bd42818721",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.eventually_periodic_nonvacuous",
+      "notes": "Theorem 1(3) existence: a least eventual period L(n) > 0 exists (positivity from IsEventualPeriodFrom). Uniqueness of a least element is definitional and is also C11; divisibility is C10."
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "Let $a : \\mathbb{N} \\to \\mathbb{N}$ be eventually periodic and let $L > 0$ be its least eventual period. Then $L$ divides every eventual period $P > 0$ of $a$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "e004d0de0ae370571b0863ee5e5a51ddaf6d427ff51c2de07d6d9c994323492a",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_dvd_nonvacuous",
+      "notes": "Lemma 2.4(1), stated for an arbitrary a exactly as in the report; specializes to the Theorem 1(3) clause \"L(n) divides every eventual period of a_n\". P > 0 is built into IsEventualPeriod."
+    },
+    {
+      "claim_id": "C11",
+      "informal_statement": "a unique **least eventual period** $L(n) > 0$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "7b25688a96636aca8ea4c8391e855feb011e4d4e79f61aa354e6467817de0bd9",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_unique_nonvacuous",
+      "notes": "The uniqueness word of Theorem 1(3), for an arbitrary a; specializes to a_n. Logically immediate from the definition of least."
+    },
+    {
+      "claim_id": "C12",
+      "informal_statement": "For $n \\ge 3$, call $Q \\in \\mathbb{N}$ an **aligned periodic multiple** of $a_n$ if $L(n) \\mid Q$ and $a_n(t + L(n)) = a_n(t)$ for all $t \\ge Q$.",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "b771313abac6c7718aaa6730c59f2ff08a4ba5c6cbca7f58e429d2b2af6595ec",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.exists_aligned_multiple_nonvacuous",
+      "notes": "Existence of aligned periodic multiples, which the report uses implicitly when it calls s_0(n) well-defined. Lean gives n >= 1, more general than the report's n >= 3. Main per the well-definedness item."
+    },
+    {
+      "claim_id": "C13",
+      "informal_statement": "for any two aligned periodic multiples $Q_1, Q_2$ of $a$ and any $s \\ge 0$, $a(Q_1 + s) = a(Q_2 + s)$.",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "auxiliary",
+      "lean_statement_sha256": "3f094f7841efcc231039a6cfaad0b14589cc27e8950451e38cd5bdaa7d352ad8",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_eq_nonvacuous",
+      "notes": "Lemma 2.4(1) second half, arbitrary a, verbatim match. Supporting lemma behind \"independent of the choice of aligned periodic multiple Q\" (which C01 already states through its universal over Q). Auxiliary."
+    },
+    {
+      "claim_id": "C14",
+      "informal_statement": "For $n = 1$: the 4-term word `[1, 2, 1, 3]` repeats purely with $L(1) = 4$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "45ff4d35104e25700f57abbca4e971d0a499f5f8167d8d58b80fbc76bc3c92b7",
+      "notes": "Theorem 1(4) / Lemma 2.5, n = 1: periodic from 0 with period 4 and least eventual period 4. The repeated word [1, 2, 1, 3] is the closed evaluation of the definition at t = 0..3 (checked by rfl in Sanity row1_prefix and by brute force); it adds no quantifier or hypothesis. Zero binders, no witness needed."
+    },
+    {
+      "claim_id": "C15",
+      "informal_statement": "$n = 2$ (least period $L(2) = 36$) are purely periodic ($T_0 = 0$).",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "ce0822a60e758f9c35f631b4b65bfb04e3b013a54d5e90f05a34933e9cf4008f",
+      "notes": "Theorem 1(4), n = 2: purely periodic (T_0 = 0) with least period 36. Brute force confirms L(2) = 36, T_0 = 0. Zero binders, no witness needed."
+    },
+    {
+      "claim_id": "C16",
+      "informal_statement": "For every $n \\ge 1$ and $t \\ge 0$, $a_n(t) = n \\iff (n+1) \\mid t$.",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.first_symbol_iff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "877fc658f8b426051f8be11c43e968c706b65eb62c05650ee4acfbb6ea6dede5",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.first_symbol_iff_nonvacuous",
+      "notes": "Lemma 2.2 = Theorem 3(1) first clause; n + 1 >= 2 so no 0-divisor issue. The \"least period P_1 = m\" remark is an immediate reading of this iff and is not separately stated."
+    },
+    {
+      "claim_id": "C17",
+      "informal_statement": "The first two symbols $\\{n, n+1\\}$ are purely periodic from $t = 0$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "8a7598c2d08488e129bbcc051a5e677c62aabae30680153f674caf5c7487a52e",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_periodic_nonvacuous",
+      "notes": "Proposition 3.1 (every n >= 1): the first two symbols are purely periodic from t = 0. Lean states it with the explicit period m^2 = (n + 1)^2 given in the same sentence; the least-period clause is C18. Sentinel 0 cannot collide (values >= n >= 1)."
+    },
+    {
+      "claim_id": "C18",
+      "informal_statement": "least joint period $P_2 = m^2$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "6ae86c07672e98379fa797b63c1afedfb6f025927ebc0e20187d830ce379eabc",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_least_period_nonvacuous",
+      "notes": "Theorem 3(1) clause, every n >= 1, m = n + 1: the least joint period of the first two symbols is m^2. Lean: least eventual period of rowProj n 2 is (n + 1)^2; since the word is purely periodic (C17), eventual and pure periods coincide. Brute force n = 1..12 agrees."
+    },
+    {
+      "claim_id": "C19",
+      "informal_statement": "Let $n = 2h$ ($h \\ge 1$), $m = 2h + 1$. Then the first three symbols $\\{n, n+1, n+2\\}$ are purely periodic from $t = 0$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "3b2c753682e7a083ff88f34da1392085f871a93dfdf97ad9abbcf624415a966f",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_periodic_nonvacuous",
+      "notes": "Proposition 3.3, n = 2h with h >= 1 (exactly the even n >= 2): the first three symbols are purely periodic from t = 0; Lean states it with the explicit period P_3 = (2h+1)^2 (h+1) from the same sentence. The count n(n+1)/2 of uses of n+2 per period and the explicit residue formula are not formalized (scope note)."
+    },
+    {
+      "claim_id": "C20",
+      "informal_statement": "least joint period $P_3 = m^2(h+1)$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "81b22b146ee59ecc60791cb2fb8761038d65abf05d3f959e3685cbdc616e3a17",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_least_period_nonvacuous",
+      "notes": "Theorem 3(2) clause, every even n = 2h >= 2, m = 2h + 1: least joint period m^2 (h + 1) as the least eventual period of rowProj (2h) 3 (pure periodicity is C19). Brute force h = 1..6 agrees. Count of uses not formalized (scope note)."
+    },
+    {
+      "claim_id": "C21",
+      "informal_statement": "For every $n = 6k$ ($k \\ge 1$), the first four symbols $\\{n, n+1, n+2, n+3\\}$ are purely periodic from $t = 0$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "760426592a587fc274708ea9f43f2fb91d78a1636ee84930cca2777c9c211e98",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_periodic_nonvacuous",
+      "notes": "Theorem 4.5, n = 6k with k >= 1: the first four symbols are purely periodic from t = 0; Lean states it with the explicit period P_4 = (6k+1)^2 (3k+1)(2k+1) (h = 3k, c = 2k) from the same sentence. The count binom(n+2, 3) and the explicit group schedule are not formalized (scope note)."
+    },
+    {
+      "claim_id": "C22",
+      "informal_statement": "least joint period $P_4 = m^2(h+1)(c+1)$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "d136a3337d67090673737312ab769f8b2b30efba8b3554b95123cf8f90492d7f",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_least_period_nonvacuous",
+      "notes": "Theorem 3(3) clause, every n divisible by 6 (read with the report's standing n >= 1, i.e. n = 6k, k >= 1): least joint period m^2 (h+1)(c+1) as the least eventual period of rowProj (6k) 4 (pure periodicity is C21). Brute force k = 1, 2 (588, 5915) agrees."
+    },
+    {
+      "claim_id": "C23",
+      "informal_statement": "so $a_n(Q+2) \\ne n+2$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "0139ae5ef3d78e3313a8d0d216f10980b490bc0b867bb2df743596a302f1df81",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.odd_no_third_at_aligned_nonvacuous",
+      "notes": "Concluding inequality of the proof of Proposition 3.2, for every odd n >= 3 (n % 2 = 1) and every aligned multiple Q. Lean states exactly this. The proposition's full statement s_0(n) = 2 (replay of a(Q), a(Q+1) plus this departure) is the odd case of C01; the quote was chosen so the pairing is not inflated."
+    },
+    {
+      "claim_id": "C24",
+      "informal_statement": "so $a_n(Q+3) \\ne n+3$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "7aa5627c5ccdb83ed84a23ca4f87fa4bd5f26865aa5c1fd50914c4a1f59b7db6",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.even_not_div3_no_fourth_at_aligned_nonvacuous",
+      "notes": "Concluding inequality of the proof of Proposition 3.4, for every even n >= 4 with 3 not dividing n (n % 2 = 0, n % 3 != 0) and every aligned Q. The full s_0(n) = 3 is the corresponding case of C01."
+    },
+    {
+      "claim_id": "C25",
+      "informal_statement": "By Theorem 4.5 and Lemma 2.4(2), $a_n(Q + s) = n + s$ for $s \\in \\{0, 1, 2, 3\\}$.",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "auxiliary",
+      "lean_statement_sha256": "95717c4f6d8c3de711f511596e1b8f315e4fdc2f1fded6842390230e0900faa0",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_opening_four_nonvacuous",
+      "notes": "Replay step a_n(Q + s) = n + s for s < 4, n = 6k. Quoted from the proof of Proposition 5.1 (k odd); Lean states it for every k >= 1, which the report also uses for n = 12 (section 7) and n = 12k (section 6), and which Theorem 2 requires for every 6 | n. Auxiliary."
+    },
+    {
+      "claim_id": "C26",
+      "informal_statement": "proving $a_n(Q+4) \\ne n+4$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "42adc118421a857661bfec073646d2cb5d7e12d7889514b781772e22d2c5a28f",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.six_mod_twelve_no_fifth_nonvacuous",
+      "notes": "Concluding inequality of Proposition 5.1 for n = 6k, k >= 1 odd (k % 2 = 1, i.e. n = 6 mod 12), every aligned Q. The mechanism \"no (h+2)-th predecessor\" is not stated in Lean and is excluded from the quote; the full s_0(n) = 4 is a case of C01."
+    },
+    {
+      "claim_id": "C27",
+      "informal_statement": "symbol $n+4$ cannot occur at phase $4$ of any aligned tail",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "a3f5401440845cbc6c7283b4c3ebe507390b00bc7b55315235fdd866e123a07f",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_k_no_fifth_at_aligned_nonvacuous",
+      "notes": "Section 6.3 conclusion for n = 12k, k >= 3 (n >= 36): n + 4 never sits at phase 4 of an aligned tail. Theorem 4's sharpness (frontier nonempty for every j < n(3n+7)/4, first empty at exactly j* = 3k(36k+7)) and the map B are not formalized in Challenge.lean (scope note)."
+    },
+    {
+      "claim_id": "C28",
+      "informal_statement": "By Lemma 2.4(4), $a_{24}(Q + 4) \\ne 28$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "0f619de1139460780b030822abf15940c1b7d0fc6e74c663c362339ab88dd6f0",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.twentyfour_no_fifth_at_aligned_nonvacuous",
+      "notes": "Section 7.2, n = 24. The merger generation 468 is not formalized (scope note). Brute force: aligned prefix 24, 25, 26, 27, 39."
+    },
+    {
+      "claim_id": "C29",
+      "informal_statement": "at $n = 12$ ($k = 1$), symbol $16$ returns to phase $4$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "352a53418b1aa22cf68c7e7516579eb0d52fc2b92dde382445b2faedf23b99a1",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_fifth_at_aligned_nonvacuous",
+      "notes": "Theorem 4, n = 12 clause: symbol 16 sits at phase 4 of every aligned tail. The \"341 forward uses at t = 5919\" detail is outside the quote and not formalized (scope note). Brute force: aligned prefix 12, 13, 14, 15, 16, 18."
+    },
+    {
+      "claim_id": "C30",
+      "informal_statement": "By Lemma 2.4(4), symbol $17$ cannot recur at phase $5$, proving $a_{12}(Q + 5) \\ne 17$",
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "a6d30b4402af5140f3de50ccca66145aa9a62c44fa8c66e2be59661c453e3d92",
+      "nonvacuous_witness": "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_no_sixth_at_aligned_nonvacuous",
+      "notes": "Section 7.1, n = 12: 17 never sits at phase 5 of an aligned tail. The merger in 5 steps at t = -92 is not formalized (scope note)."
+    }
+  ],
+  "definitions_audited": [
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsBanned",
+      "fidelity": "exact",
+      "notes": "exists s < t with t <= s + v and a s = v; window [max(0, t - v), t - 1] without Nat subtraction. Matches section 1."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow",
+      "fidelity": "exact",
+      "notes": "a t is the least unbanned v >= n for every t; forces a 0 = n since nothing is banned at t = 0."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.isBannedRev",
+      "fidelity": "exact",
+      "notes": "v among the first rem entries of the reversed prefix; with rem = v this is exactly IsBanned."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev",
+      "fidelity": "exact",
+      "notes": "least unbanned candidate from v with fuel; fuel t is sufficient (t prefix entries ban at most t values), so the exhaustion value n + t is correct, not junk."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix",
+      "fidelity": "exact",
+      "notes": "reversed length-t prefix; head equals selfBanningRow n t."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.selfBanningRow",
+      "fidelity": "exact",
+      "notes": "computable row n; literal transcription agrees with the brute-force banning rule (n = 0..12, t < 400). n = 0 gives the junk zero row, unused where it matters."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom",
+      "fidelity": "exact",
+      "notes": "0 < L and a (t + L) = a t for all t >= T."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriod",
+      "fidelity": "exact",
+      "notes": "exists T with IsEventualPeriodFrom."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod",
+      "fidelity": "exact",
+      "notes": "eventual period below every eventual period."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+      "fidelity": "exact",
+      "notes": "least period L divides Q and a is L-periodic from Q; Q = 0 only for purely periodic a. Matches section 1."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.HasDepartureIndex",
+      "fidelity": "exact",
+      "notes": "an aligned Q exists and, for every aligned Q, s is the first index with a (Q + s) != a s; equals the min definition of s_0(n), non-vacuous by the existence conjunct."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.expectedDeparture",
+      "fidelity": "exact",
+      "notes": "n = 12 -> 5, odd -> 2, even with 3 not dividing n -> 3, else 4. Junk 4, 2, 3 at n = 0, 1, 2 never reaches a theorem."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux",
+      "fidelity": "exact",
+      "notes": "first non-divisor among d, ..., d + fuel - 1; starts at d = 1 in use, so 0 never divides."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.leastNonDivisor",
+      "fidelity": "exact",
+      "notes": "A007978 for n >= 1 (n + 1 does not divide n, so fuel n + 1 suffices); junk 2 at n = 0, unused."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.rowProj",
+      "fidelity": "exact",
+      "notes": "keeps values < n + K, else sentinel 0; 0 cannot collide because every use has n >= 1."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "modulo_operator",
+      "declaration": "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned",
+      "justification": "heven : n % 2 = 0 is \"n even\" and hndiv3 : n % 3 != 0 is \"3 does not divide n\" (positive literal divisors); with 4 <= n this is exactly the domain of Proposition 3.4.",
+      "disposition": "accepted: benign, encodes the intended predicate"
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SelfBanningRowsOpeningRunDeparture.expectedDeparture",
+      "justification": "n % 2 = 1 and n % 3 != 0 use Nat remainder by the positive literals 2 and 3, which equals the mathematical remainder: n % 2 = 1 is \"n odd\", n % 3 != 0 is \"3 does not divide n\". Branch order tests n = 12 first, so the else-branch 4 is exactly \"6 | n, n != 12\". Junk values at n < 3 are excluded by every theorem hypothesis. Cross-checked against brute-force departure indices for n = 3..26 and against min(leastNonDivisor n, 4) for 3 <= n <= 5000.",
+      "disposition": "accepted: benign, encodes the intended predicate"
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned",
+      "justification": "hodd : n % 2 = 1 is the standard oddness encoding (Nat remainder by the positive literal 2); with 3 <= n it is exactly \"odd n >= 3\" of Proposition 3.2.",
+      "disposition": "accepted: benign, encodes the intended predicate"
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth",
+      "justification": "hodd : k % 2 = 1 is \"k odd\"; for n = 6k with k >= 1 odd this is exactly n = 6 mod 12, the domain of Proposition 5.1.",
+      "disposition": "accepted: benign, encodes the intended predicate"
+    }
+  ],
+  "external_hypotheses": [],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

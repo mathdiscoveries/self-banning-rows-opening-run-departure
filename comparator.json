@@ -1,0 +1,42 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SelfBanningRowsOpeningRunDeparture.departure_index_exact",
+    "SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor",
+    "SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor",
+    "SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique",
+    "SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec",
+    "SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique",
+    "SelfBanningRowsOpeningRunDeparture.opening_run",
+    "SelfBanningRowsOpeningRunDeparture.row_upper_bound",
+    "SelfBanningRowsOpeningRunDeparture.eventually_periodic",
+    "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd",
+    "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique",
+    "SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple",
+    "SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq",
+    "SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic",
+    "SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic",
+    "SelfBanningRowsOpeningRunDeparture.first_symbol_iff",
+    "SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic",
+    "SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period",
+    "SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic",
+    "SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period",
+    "SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic",
+    "SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period",
+    "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned",
+    "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned",
+    "SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four",
+    "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth",
+    "SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned",
+    "SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned",
+    "SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned",
+    "SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

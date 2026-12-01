@@ -1,0 +1,327 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.HasDepartureIndex",
+      "type": "Nat → Nat → Prop",
+      "value": "fun (n s : Nat) =>\n  (∃ (Q : Nat),\n      SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q) ∧\n    ∀ (Q : Nat),\n      SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q →\n        (∀ (i : Nat),\n            i < s →\n              SelfBanningRowsOpeningRunDeparture.selfBanningRow n (Q + i) =\n                SelfBanningRowsOpeningRunDeparture.selfBanningRow n i) ∧\n          SelfBanningRowsOpeningRunDeparture.selfBanningRow n (Q + s) ≠\n            SelfBanningRowsOpeningRunDeparture.selfBanningRow n s"
+    },
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+      "type": "(Nat → Nat) → Nat → Prop",
+      "value": "fun (a : Nat → Nat) (Q : Nat) =>\n  ∃ (L : Nat),\n    SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L ∧\n      L ∣ Q ∧ SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom a L Q"
+    },
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.IsBanned",
+      "type": "(Nat → Nat) → Nat → Nat → Prop",
+      "value": "fun (a : Nat → Nat) (t v : Nat) => ∃ (s : Nat), s < t ∧ t ≤ s + v ∧ a s = v"
+    },
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriod",
+      "type": "(Nat → Nat) → Nat → Prop",
+      "value": "fun (a : Nat → Nat) (L : Nat) => ∃ (T : Nat), SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom a L T"
+    },
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom",
+      "type": "(Nat → Nat) → Nat → Nat → Prop",
+      "value": "fun (a : Nat → Nat) (L T : Nat) => 0 < L ∧ ∀ (t : Nat), T ≤ t → a (t + L) = a t"
+    },
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod",
+      "type": "(Nat → Nat) → Nat → Prop",
+      "value": "fun (a : Nat → Nat) (L : Nat) =>\n  SelfBanningRowsOpeningRunDeparture.IsEventualPeriod a L ∧\n    ∀ (L' : Nat), SelfBanningRowsOpeningRunDeparture.IsEventualPeriod a L' → L ≤ L'"
+    },
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow",
+      "type": "Nat → (Nat → Nat) → Prop",
+      "value": "fun (n : Nat) (a : Nat → Nat) =>\n  ∀ (t : Nat),\n    n ≤ a t ∧\n      ¬SelfBanningRowsOpeningRunDeparture.IsBanned a t (a t) ∧\n        ∀ (v : Nat), n ≤ v → v < a t → SelfBanningRowsOpeningRunDeparture.IsBanned a t v"
+    },
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.expectedDeparture",
+      "type": "Nat → Nat",
+      "value": "fun (n : Nat) => if n = 12 then 5 else if n % 2 = 1 then 2 else if n % 3 ≠ 0 then 3 else 4"
+    },
+    {
+      "equations": [
+        {
+          "name": "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev.eq_1",
+          "statement": "∀ (revPrefix : List Nat) (x : Nat), SelfBanningRowsOpeningRunDeparture.firstUnbannedRev revPrefix x 0 = x"
+        },
+        {
+          "name": "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev.eq_2",
+          "statement": "∀ (revPrefix : List Nat) (x fuel : Nat), SelfBanningRowsOpeningRunDeparture.firstUnbannedRev revPrefix x fuel.succ = if SelfBanningRowsOpeningRunDeparture.isBannedRev revPrefix x x = true then SelfBanningRowsOpeningRunDeparture.firstUnbannedRev revPrefix (x + 1) fuel else x"
+        }
+      ],
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev",
+      "type": "List Nat → Nat → Nat → Nat",
+      "value": "fun (revPrefix : List Nat) (x x_1 : Nat) =>\n  Nat.brecOn (motive := fun (x : Nat) => Nat → Nat) x_1\n    (SelfBanningRowsOpeningRunDeparture.firstUnbannedRev._f revPrefix) x"
+    },
+    {
+      "equations": [
+        {
+          "name": "SelfBanningRowsOpeningRunDeparture.isBannedRev.eq_1",
+          "statement": "∀ (x x_1 : Nat), SelfBanningRowsOpeningRunDeparture.isBannedRev [] x x_1 = false"
+        },
+        {
+          "name": "SelfBanningRowsOpeningRunDeparture.isBannedRev.eq_2",
+          "statement": "∀ (x : List Nat) (x_1 : Nat), (x = [] → False) → SelfBanningRowsOpeningRunDeparture.isBannedRev x x_1 0 = false"
+        },
+        {
+          "name": "SelfBanningRowsOpeningRunDeparture.isBannedRev.eq_3",
+          "statement": "∀ (x x_3 : Nat) (xs : List Nat) (rem : Nat), SelfBanningRowsOpeningRunDeparture.isBannedRev (x_3 :: xs) x rem.succ = (x_3 == x || SelfBanningRowsOpeningRunDeparture.isBannedRev xs x rem)"
+        }
+      ],
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.isBannedRev",
+      "type": "List Nat → Nat → Nat → Bool",
+      "value": "fun (x : List Nat) (x_1 x_2 : Nat) =>\n  List.brecOn (motive := fun (x : List Nat) => Nat → Nat → Bool) x SelfBanningRowsOpeningRunDeparture.isBannedRev._f x_1\n    x_2"
+    },
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.leastNonDivisor",
+      "type": "Nat → Nat",
+      "value": "fun (n : Nat) => SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux n 1 (n + 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux.eq_1",
+          "statement": "∀ (n x : Nat), SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux n x 0 = x"
+        },
+        {
+          "name": "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux.eq_2",
+          "statement": "∀ (n x fuel : Nat), SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux n x fuel.succ = if x ∣ n then SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux n (x + 1) fuel else x"
+        }
+      ],
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux",
+      "type": "Nat → Nat → Nat → Nat",
+      "value": "fun (n x x_1 : Nat) =>\n  Nat.brecOn (motive := fun (x : Nat) => Nat → Nat) x_1 (SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux._f n) x"
+    },
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.rowProj",
+      "type": "Nat → Nat → Nat → Nat",
+      "value": "fun (n K t : Nat) =>\n  if SelfBanningRowsOpeningRunDeparture.selfBanningRow n t < n + K then\n    SelfBanningRowsOpeningRunDeparture.selfBanningRow n t\n  else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix.eq_1",
+          "statement": "∀ (n : Nat), SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix n 0 = []"
+        },
+        {
+          "name": "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix.eq_2",
+          "statement": "∀ (n t : Nat), SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix n t.succ = SelfBanningRowsOpeningRunDeparture.firstUnbannedRev (SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix n t) n t :: SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix n t"
+        }
+      ],
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix",
+      "type": "Nat → Nat → List Nat",
+      "value": "fun (n x : Nat) => Nat.brecOn x (SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix._f n)"
+    },
+    {
+      "kind": "def",
+      "name": "SelfBanningRowsOpeningRunDeparture.selfBanningRow",
+      "type": "Nat → Nat → Nat",
+      "value": "fun (n t : Nat) =>\n  SelfBanningRowsOpeningRunDeparture.firstUnbannedRev (SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix n t) n t"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SelfBanningRowsOpeningRunDeparture.expectedDeparture",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq",
+      "statement": "∀ {a : Nat → Nat} {Q₁ Q₂ : Nat}, SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple a Q₁ → SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple a Q₂ → ∀ (s : Nat), a (Q₁ + s) = a (Q₂ + s)",
+      "statement_sha256": "3f094f7841efcc231039a6cfaad0b14589cc27e8950451e38cd5bdaa7d352ad8"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four",
+      "statement": "∀ (k : Nat), 1 ≤ k → ∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k)) Q → ∀ (s : Nat), s < 4 → SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k) (Q + s) = 6 * k + s",
+      "statement_sha256": "95717c4f6d8c3de711f511596e1b8f315e4fdc2f1fded6842390230e0900faa0"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor",
+      "statement": "∀ (n : Nat), 3 ≤ n → n ≠ 12 → SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n (min (SelfBanningRowsOpeningRunDeparture.leastNonDivisor n) 4)",
+      "statement_sha256": "0a07fae56be5b3aa2bd441e6f0f3a71a7b2493f382cda1aaae06474b8da3f805"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.departure_index_exact",
+      "statement": "∀ (n : Nat), 3 ≤ n → SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n (SelfBanningRowsOpeningRunDeparture.expectedDeparture n)",
+      "statement_sha256": "f8484d3a79db2a539fcc4b4bb88755384e9fe702e611b50fd793f9ce766bdc9b"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned",
+      "statement": "∀ (n : Nat), 4 ≤ n → n % 2 = 0 → n % 3 ≠ 0 → ∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow n (Q + 3) ≠ n + 3",
+      "statement_sha256": "7aa5627c5ccdb83ed84a23ca4f87fa4bd5f26865aa5c1fd50914c4a1f59b7db6"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.eventually_periodic",
+      "statement": "∀ (n : Nat), 1 ≤ n → ∃ (L : Nat), SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) L",
+      "statement_sha256": "56c2eb7eee3b6e07f09b41ceee6ce89a44e3d1e3ae0d7ede637a28bd42818721"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple",
+      "statement": "∀ (n : Nat), 1 ≤ n → ∃ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q",
+      "statement_sha256": "b771313abac6c7718aaa6730c59f2ff08a4ba5c6cbca7f58e429d2b2af6595ec"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor",
+      "statement": "∀ (n : Nat), 3 ≤ n → n ≠ 12 → SelfBanningRowsOpeningRunDeparture.expectedDeparture n = min (SelfBanningRowsOpeningRunDeparture.leastNonDivisor n) 4",
+      "statement_sha256": "db0457987cbbfdbf8356c14d5964beb888c9c302b4a50581d7812330e0137bab"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.first_symbol_iff",
+      "statement": "∀ (n : Nat), 1 ≤ n → ∀ (t : Nat), SelfBanningRowsOpeningRunDeparture.selfBanningRow n t = n ↔ n + 1 ∣ t",
+      "statement_sha256": "877fc658f8b426051f8be11c43e968c706b65eb62c05650ee4acfbb6ea6dede5"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique",
+      "statement": "∀ {n s₁ s₂ : Nat}, SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n s₁ → SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n s₂ → s₁ = s₂",
+      "statement_sha256": "85c41ec48dd46020379676f5f7feadce1034cf59873d8428ed948a191c53dbac"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique",
+      "statement": "∀ {n : Nat} {a b : Nat → Nat}, SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n a → SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n b → a = b",
+      "statement_sha256": "40aef93e23641143bc4ce47adbec8e93892c8cdb2eba97b6eb5b09cc79d318c3"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd",
+      "statement": "∀ {a : Nat → Nat} {L P : Nat}, SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L → SelfBanningRowsOpeningRunDeparture.IsEventualPeriod a P → L ∣ P",
+      "statement_sha256": "e004d0de0ae370571b0863ee5e5a51ddaf6d427ff51c2de07d6d9c994323492a"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique",
+      "statement": "∀ {a : Nat → Nat} {L₁ L₂ : Nat}, SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L₁ → SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L₂ → L₁ = L₂",
+      "statement_sha256": "7b25688a96636aca8ea4c8391e855feb011e4d4e79f61aa354e6467817de0bd9"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned",
+      "statement": "∀ (n : Nat), 3 ≤ n → n % 2 = 1 → ∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow n (Q + 2) ≠ n + 2",
+      "statement_sha256": "0139ae5ef3d78e3313a8d0d216f10980b490bc0b867bb2df743596a302f1df81"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.opening_run",
+      "statement": "∀ (n s : Nat), s ≤ n → SelfBanningRowsOpeningRunDeparture.selfBanningRow n s = n + s",
+      "statement_sha256": "a5bea0e5ebd5591e95973493526278c02498ad07506619033fafa43d2fe2b154"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period",
+      "statement": "∀ (k : Nat), 1 ≤ k → SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.rowProj (6 * k) 4) ((6 * k + 1) ^ 2 * (3 * k + 1) * (2 * k + 1))",
+      "statement_sha256": "d136a3337d67090673737312ab769f8b2b30efba8b3554b95123cf8f90492d7f"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic",
+      "statement": "∀ (k : Nat), 1 ≤ k → ∀ (t : Nat), SelfBanningRowsOpeningRunDeparture.rowProj (6 * k) 4 (t + (6 * k + 1) ^ 2 * (3 * k + 1) * (2 * k + 1)) = SelfBanningRowsOpeningRunDeparture.rowProj (6 * k) 4 t",
+      "statement_sha256": "760426592a587fc274708ea9f43f2fb91d78a1636ee84930cca2777c9c211e98"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period",
+      "statement": "∀ (h : Nat), 1 ≤ h → SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.rowProj (2 * h) 3) ((2 * h + 1) ^ 2 * (h + 1))",
+      "statement_sha256": "81b22b146ee59ecc60791cb2fb8761038d65abf05d3f959e3685cbdc616e3a17"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic",
+      "statement": "∀ (h : Nat), 1 ≤ h → ∀ (t : Nat), SelfBanningRowsOpeningRunDeparture.rowProj (2 * h) 3 (t + (2 * h + 1) ^ 2 * (h + 1)) = SelfBanningRowsOpeningRunDeparture.rowProj (2 * h) 3 t",
+      "statement_sha256": "3b2c753682e7a083ff88f34da1392085f871a93dfdf97ad9abbcf624415a966f"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period",
+      "statement": "∀ (n : Nat), 1 ≤ n → SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.rowProj n 2) ((n + 1) ^ 2)",
+      "statement_sha256": "6ae86c07672e98379fa797b63c1afedfb6f025927ebc0e20187d830ce379eabc"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic",
+      "statement": "∀ (n : Nat), 1 ≤ n → ∀ (t : Nat), SelfBanningRowsOpeningRunDeparture.rowProj n 2 (t + (n + 1) ^ 2) = SelfBanningRowsOpeningRunDeparture.rowProj n 2 t",
+      "statement_sha256": "8a7598c2d08488e129bbcc051a5e677c62aabae30680153f674caf5c7487a52e"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic",
+      "statement": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 4 0 ∧ SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 4",
+      "statement_sha256": "45ff4d35104e25700f57abbca4e971d0a499f5f8167d8d58b80fbc76bc3c92b7"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic",
+      "statement": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom (SelfBanningRowsOpeningRunDeparture.selfBanningRow 2) 36 0 ∧ SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow 2) 36",
+      "statement_sha256": "ce0822a60e758f9c35f631b4b65bfb04e3b013a54d5e90f05a34933e9cf4008f"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.row_upper_bound",
+      "statement": "∀ (n : Nat), 1 ≤ n → ∀ (t : Nat), SelfBanningRowsOpeningRunDeparture.selfBanningRow n t ≤ (n + 1) ^ 2",
+      "statement_sha256": "e5353eaddfef6e1ed4f20df4424c7648d072c6b89ef981b1846c559171a48436"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec",
+      "statement": "∀ (n : Nat), SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n (SelfBanningRowsOpeningRunDeparture.selfBanningRow n)",
+      "statement_sha256": "7342389528551be2f6e9693fb1edcd3ed2ac99269cf4f5f7887102036719b97d"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth",
+      "statement": "∀ (k : Nat), 1 ≤ k → k % 2 = 1 → ∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k)) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k) (Q + 4) ≠ 6 * k + 4",
+      "statement_sha256": "42adc118421a857661bfec073646d2cb5d7e12d7889514b781772e22d2c5a28f"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned",
+      "statement": "∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow 12 (Q + 4) = 16",
+      "statement_sha256": "352a53418b1aa22cf68c7e7516579eb0d52fc2b92dde382445b2faedf23b99a1"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned",
+      "statement": "∀ (k : Nat), 3 ≤ k → ∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (12 * k)) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow (12 * k) (Q + 4) ≠ 12 * k + 4",
+      "statement_sha256": "a3f5401440845cbc6c7283b4c3ebe507390b00bc7b55315235fdd866e123a07f"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned",
+      "statement": "∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow 12 (Q + 5) ≠ 17",
+      "statement_sha256": "a6d30b4402af5140f3de50ccca66145aa9a62c44fa8c66e2be59661c453e3d92"
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned",
+      "statement": "∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 24) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow 24 (Q + 4) ≠ 28",
+      "statement_sha256": "0f619de1139460780b030822abf15940c1b7d0fc6e74c663c362339ab88dd6f0"
+    }
+  ]
+}

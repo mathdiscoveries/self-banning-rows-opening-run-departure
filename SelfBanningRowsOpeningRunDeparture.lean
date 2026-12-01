@@ -1,0 +1,22 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import SelfBanningRowsOpeningRunDeparture.Defs
+public import SelfBanningRowsOpeningRunDeparture.Sanity
+public import SelfBanningRowsOpeningRunDeparture.Periodicity
+public import SelfBanningRowsOpeningRunDeparture.SmallResidues
+public import SelfBanningRowsOpeningRunDeparture.FourthSymbol
+public import SelfBanningRowsOpeningRunDeparture.FourthCorridor
+public import SelfBanningRowsOpeningRunDeparture.TwelveKBase
+public import SelfBanningRowsOpeningRunDeparture.TwelveKReflect
+public import SelfBanningRowsOpeningRunDeparture.TwelveKChecker
+public import SelfBanningRowsOpeningRunDeparture.TwelveKEven
+public import SelfBanningRowsOpeningRunDeparture.TwelveKOdd
+public import SelfBanningRowsOpeningRunDeparture.TwelveKTables
+public import SelfBanningRowsOpeningRunDeparture.CorridorBridge
+public import SelfBanningRowsOpeningRunDeparture.FiniteCases
+public import SelfBanningRowsOpeningRunDeparture.Basic

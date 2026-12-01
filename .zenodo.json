@@ -1,0 +1,28 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Self-banning rows (OEIS A398589): the periodic part replays the opening run n, n+1, ... for exactly 2, 3 or 4 terms, according as n is odd, even but not divisible by 3, or divisible by 6 (all n >= 3 except n = 12)",
+  "description": "Pure core Lean 4 (zero Mathlib imports) formalization (self-banning-rows-opening-run-departure; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/self-banning-rows-opening-run-departure",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/self-banning-rows-opening-run-departure",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

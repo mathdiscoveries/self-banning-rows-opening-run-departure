@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Self-banning rows (OEIS A398589): the periodic part replays the opening run n, n+1, ... for exactly 2, 3 or 4 terms, according as n is odd, even but not divisible by 3, or divisible by 6 (all n >= 3 except n = 12)"
+  description: "For each integer n >= 1, row n of the self-banning triangle (OEIS A398589) sets a_n(0) = n and a_n(t) to the least integer v >= n not occurring among a_n(max(0, t-v)), ..., a_n(t-1). This pure core Lean 4 formalization (zero Mathlib imports, zero sorry, zero native_decide, standard axioms only) proves that every row n >= 1 satisfies a_n(t) <= (n+1)^2 and is eventually periodic, rows n = 1 and 2 are purely periodic with least periods 4 and 36, the 1- through 4-symbol projections have exact least periods P_1, P_2, P_3, P_4, and for every n >= 3 the opening-run departure index s_0(n) is well-defined and equals 2 (n odd), 3 (n even, 3 not dividing n), 4 (6 dividing n, n != 12), and 5 (n = 12), equivalently min(m(n), 4) for all n >= 3 with n != 12. Companion page: https://mathdiscoveries.org/results/self-banning-rows-opening-run-departure"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05"]
+
+sources:
+  - title: "Self-banning rows (OEIS A398589): the periodic part replays the opening run n, n+1, ... for exactly 2, 3 or 4 terms, according as n is odd, even but not divisible by 3, or divisible by 6 (all n >= 3 except n = 12)"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/self-banning-rows-opening-run-departure"
+    type: paper
+    location: "https://mathdiscoveries.org/results/self-banning-rows-opening-run-departure"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Pure core Lean 4 (zero Mathlib imports) formalization (zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via SelfBanningRowsOpeningRunDeparture/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SelfBanningRowsOpeningRunDeparture"
+  theorems:
+    - name: "departure_index_exact"
+      informal: "Main Theorem: exact opening-run departure index for every row `n >= 3` of OEIS A398589 (`2` for odd `n`, `3` for even `n` with `3 ∤ n`, `4` for `6 ∣ n` with `n != 12`, and `5` for `n = 12`)."
+    - name: "departure_eq_min_leastNonDivisor"
+      informal: "Clipped least-nondivisor characterization: for every `n >= 3` with `n != 12`, `s_0(n) = min (leastNonDivisor n) 4`."
+    - name: "expectedDeparture_eq_min_leastNonDivisor"
+      informal: "Closed-form identity `expectedDeparture n = min (leastNonDivisor n) 4` for every `n >= 3` with `n != 12`."
+    - name: "hasDepartureIndex_unique"
+      informal: "Uniqueness of the opening-run departure index whenever it exists."
+    - name: "selfBanningRow_spec"
+      informal: "The computable sequence `selfBanningRow n` satisfies the exact self-banning row specification `IsSelfBanningRow n`."
+    - name: "isSelfBanningRow_unique"
+      informal: "Uniqueness of row `n` satisfying `IsSelfBanningRow n`."
+    - name: "opening_run"
+      informal: "Opening run: for every `n` and `0 <= s <= n`, `a_n(s) = n + s`."
+    - name: "row_upper_bound"
+      informal: "Quadratic upper bound: for every `n >= 1` and `t >= 0`, `a_n(t) <= (n + 1)^2`."
+    - name: "eventually_periodic"
+      informal: "Unconditional eventual periodicity: every row `n >= 1` has a least eventual period `L > 0`."
+    - name: "leastEventualPeriod_dvd"
+      informal: "The least eventual period divides every eventual period."
+    - name: "leastEventualPeriod_unique"
+      informal: "Uniqueness of the least eventual period."
+    - name: "exists_aligned_multiple"
+      informal: "Every row `n >= 1` admits an aligned periodic multiple `Q`."
+    - name: "alignedMultiple_eq"
+      informal: "Independence of `a(Q + s)` from the choice of aligned periodic multiple `Q`."
+    - name: "row_one_purely_periodic"
+      informal: "Row `n = 1` is purely periodic from `0` with least eventual period `4`."
+    - name: "row_two_purely_periodic"
+      informal: "Row `n = 2` is purely periodic from `0` with least eventual period `36`."
+    - name: "first_symbol_iff"
+      informal: "First-symbol clock: for every `n >= 1` and `t >= 0`, `a_n(t) = n <-> (n + 1) | t`."
+    - name: "rowProj_two_periodic"
+      informal: "Pure periodicity of the 2-symbol projection `rowProj n 2` with period `(n + 1)^2`."
+    - name: "rowProj_two_least_period"
+      informal: "Exact least eventual period of `rowProj n 2` is `(n + 1)^2`."
+    - name: "rowProj_three_periodic"
+      informal: "Pure periodicity of the 3-symbol projection `rowProj (2*h) 3` with period `(2*h + 1)^2 * (h + 1)`."
+    - name: "rowProj_three_least_period"
+      informal: "Exact least eventual period of `rowProj (2*h) 3` is `(2*h + 1)^2 * (h + 1)`."
+    - name: "rowProj_four_periodic"
+      informal: "Pure periodicity of the 4-symbol projection `rowProj (6*k) 4` with period `(6*k + 1)^2 * (3*k + 1) * (2*k + 1)`."
+    - name: "rowProj_four_least_period"
+      informal: "Exact least eventual period of `rowProj (6*k) 4` is `(6*k + 1)^2 * (3*k + 1) * (2*k + 1)`."
+    - name: "odd_no_third_at_aligned"
+      informal: "For every odd `n >= 3` and every aligned periodic multiple `Q`, `a_n(Q + 2) != n + 2`."
+    - name: "even_not_div3_no_fourth_at_aligned"
+      informal: "For every even `n >= 4` with `3 ∤ n` and every aligned periodic multiple `Q`, `a_n(Q + 3) != n + 3`."
+    - name: "alignedMultiple_opening_four"
+      informal: "For every `n = 6*k` (`k >= 1`) and every aligned periodic multiple `Q`, the first four terms replay `6*k + s`."
+    - name: "six_mod_twelve_no_fifth"
+      informal: "Fifth-symbol extinction for `n = 6*k` with odd `k >= 1`: `a_{6k}(Q + 4) != 6k + 4` for every aligned multiple `Q`."
+    - name: "twelve_k_no_fifth_at_aligned"
+      informal: "Fifth-symbol extinction for all `n = 12*k` with `k >= 3` (`n >= 36`): `a_{12k}(Q + 4) != 12k + 4` for every aligned multiple `Q`."
+    - name: "twentyfour_no_fifth_at_aligned"
+      informal: "Fifth-symbol extinction at `n = 24`: `a_24(Q + 4) != 28` for every aligned multiple `Q`."
+    - name: "twelve_fifth_at_aligned"
+      informal: "Fifth-symbol recurrence at `n = 12`: `a_12(Q + 4) = 16` for every aligned multiple `Q`."
+    - name: "twelve_no_sixth_at_aligned"
+      informal: "Sixth-symbol extinction at `n = 12`: `a_12(Q + 5) != 17` for every aligned multiple `Q`."

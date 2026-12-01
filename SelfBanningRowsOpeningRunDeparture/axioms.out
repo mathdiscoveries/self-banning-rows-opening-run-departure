@@ -1,0 +1,59 @@
+'SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix_length' depends on axioms: [propext]
+'SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix_getElem' depends on axioms: [propext, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.isBannedRev_eq_true_iff' depends on axioms: [propext, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.isBannedRev_prefix_iff' depends on axioms: [propext, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.firstUnbannedRev_ge' does not depend on any axioms
+'SelfBanningRowsOpeningRunDeparture.firstUnbannedRev_lt_banned' depends on axioms: [propext, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.firstUnbannedRev_not_banned_of_exists' depends on axioms: [propext, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.mem_of_isBannedRev_eq_true' depends on axioms: [propext, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.exists_not_mem_range_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique' depends on axioms: [Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique' does not depend on any axioms
+'SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux_ge' depends on axioms: [propext]
+'SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor' depends on axioms: [propext, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.opening_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.first_symbol_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.row_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.eventually_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd' depends on axioms: [propext, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique' does not depend on any axioms
+'SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq' depends on axioms: [propext, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.second_symbol_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.third_symbol_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.fourth_symbol_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.departure_index_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

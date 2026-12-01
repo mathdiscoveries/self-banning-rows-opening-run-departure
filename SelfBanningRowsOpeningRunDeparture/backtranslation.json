@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "7e8286301483a3944a4d59172336cfbad8431eab759f63a840e05cc2f13d4944",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "renderings": [
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq",
+      "english": "For every sequence a : ℕ → ℕ and all natural numbers Q₁ and Q₂ (all three implicit arguments): if Q₁ is an aligned multiple of a (IsAlignedMultiple a Q₁) and Q₂ is an aligned multiple of a (IsAlignedMultiple a Q₂), then a(Q₁ + s) = a(Q₂ + s) for every natural number s. In words: the tails of a read from any two aligned multiples coincide term by term. The sequence a is arbitrary (not necessarily a self-banning row) and there are no further hypotheses; if a has no aligned multiple the statement is vacuous."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four",
+      "english": "For every natural number k with k ≥ 1, write n = 6k and let a = selfBanningRow n (the self-banning row with lower bound n). For every natural number Q that is an aligned multiple of a (IsAlignedMultiple a Q), and for every natural number s with s < 4 (that is, s ∈ {0, 1, 2, 3}), a(Q + s) = 6k + s. So at every aligned multiple Q the four entries a(Q), a(Q+1), a(Q+2), a(Q+3) equal 6k, 6k+1, 6k+2, 6k+3. The statement does not itself assert that an aligned multiple exists (if none existed it would be vacuous); k = 0 (n = 0) is excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor",
+      "english": "For every natural number n with n ≥ 3 and n ≠ 12, HasDepartureIndex n d holds with d = min(leastNonDivisor n, 4), where leastNonDivisor n is (for n ≥ 1) the least positive integer that does not divide n. Unfolding HasDepartureIndex, with a = selfBanningRow n: (i) a has at least one aligned multiple Q; and (ii) for every aligned multiple Q of a, a(Q + i) = a(i) for every natural i < d, and a(Q + d) ≠ a(d). Concretely d = 2 if n is odd (leastNonDivisor n = 2), d = 3 if n is even and not divisible by 3 (leastNonDivisor n = 3), and d = 4 if n is divisible by 6 (then 1, 2, 3 all divide n, so leastNonDivisor n ≥ 4). The value n = 12 is excluded from this statement (the formula would give min(5, 4) = 4 there), and n ∈ {0, 1, 2} is excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.departure_index_exact",
+      "english": "For every natural number n with n ≥ 3, HasDepartureIndex n (expectedDeparture n) holds, where expectedDeparture n = 5 if n = 12; otherwise 2 if n is odd (n % 2 = 1); otherwise 3 if n is not divisible by 3 (n % 3 ≠ 0); otherwise 4 (n a multiple of 6 other than 12). Unfolding HasDepartureIndex with a = selfBanningRow n and d = expectedDeparture n: (i) there exists at least one natural number Q that is an aligned multiple of a (Q is a multiple of the least eventual period L of a, and a(t + L) = a(t) for all t ≥ Q); and (ii) for every such aligned multiple Q, a(Q + i) = a(i) for every natural i < d, and a(Q + d) ≠ a(d). Since d ≤ 5 and d ≤ n for all n ≥ 3, combining with opening_run (a(i) = n + i for i ≤ n) this means: the block of a beginning at any aligned multiple Q starts n, n+1, ..., n+d−1 and its entry at offset d differs from n + d. The values n = 0, 1, 2 are excluded. The remainders % are natural-number remainders by the positive divisors 2 and 3, so they have their usual meaning."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned",
+      "english": "For every natural number n with n ≥ 4, n % 2 = 0 (n even) and n % 3 ≠ 0 (n not divisible by 3), so n ∈ {4, 8, 10, 14, 16, 20, ...}, and for every natural number Q that is an aligned multiple of a = selfBanningRow n: a(Q + 3) ≠ n + 3. (% is natural-number remainder; with divisors 2 and 3 it has its usual meaning. The value n = 2 is excluded by n ≥ 4. The statement does not itself assert that an aligned multiple exists.)"
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.eventually_periodic",
+      "english": "For every natural number n with n ≥ 1, there exists a natural number L such that L is the least eventual period of the sequence a = selfBanningRow n: L > 0, there is a threshold T with a(t + L) = a(t) for all t ≥ T, and every L' > 0 for which some threshold T' gives a(t + L') = a(t) for all t ≥ T' satisfies L ≤ L'. In particular each row with n ≥ 1 is eventually periodic. The case n = 0 is excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple",
+      "english": "For every natural number n with n ≥ 1, there exists a natural number Q that is an aligned multiple of a = selfBanningRow n: there is L which is the least eventual period of a, L divides Q, and a(t + L) = a(t) for every t ≥ Q (with L > 0). Q = 0 is allowed by the definition when a is purely periodic. The case n = 0 is excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor",
+      "english": "For every natural number n with n ≥ 3 and n ≠ 12: expectedDeparture n = min(leastNonDivisor n, 4). Here expectedDeparture n is 2 for odd n, 3 for even n not divisible by 3, and 4 for the remaining n (multiples of 6, n ≠ 12); and leastNonDivisor n (for n ≥ 1) is the least positive integer that does not divide n, computed by testing 1, 2, ..., n+1 in increasing order. This is a purely arithmetic identity between the two defined functions; n ∈ {0, 1, 2} and n = 12 are excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.first_symbol_iff",
+      "english": "For every natural number n with n ≥ 1 and every natural number t: selfBanningRow n t = n if and only if (n + 1) divides t. So the smallest admissible value n occurs in the row exactly at the positions t = 0, n+1, 2(n+1), 3(n+1), ... and nowhere else. (The statement parses as (selfBanningRow n t = n) ↔ ((n + 1) ∣ t); t = 0 is included and is a multiple of n + 1. The case n = 0 is excluded.)"
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique",
+      "english": "For all natural numbers n, s₁, s₂ (implicit arguments, no hypothesis on n): if HasDepartureIndex n s₁ and HasDepartureIndex n s₂ both hold, then s₁ = s₂. That is, a row has at most one departure index. (When HasDepartureIndex n s holds for no s, for example n = 0, the statement is vacuous.)"
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique",
+      "english": "For every natural number n and all sequences a, b : ℕ → ℕ (all implicit, no hypothesis on n, so n = 0 is included): if a satisfies IsSelfBanningRow n and b satisfies IsSelfBanningRow n, then a = b as functions, i.e. a(t) = b(t) for every t ∈ ℕ. So for each lower bound n there is at most one sequence in which every term a(t) is the least integer ≥ n not banned at time t."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd",
+      "english": "For every sequence a : ℕ → ℕ and all natural numbers L and P (implicit): if L is the least eventual period of a (IsLeastEventualPeriod a L) and P is an eventual period of a (IsEventualPeriod a P: P > 0 and a(t + P) = a(t) for all t beyond some threshold), then L divides P. The sequence a is arbitrary."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique",
+      "english": "For every sequence a : ℕ → ℕ and all natural numbers L₁ and L₂ (implicit): if L₁ and L₂ both satisfy IsLeastEventualPeriod a, then L₁ = L₂. The least eventual period, when it exists, is unique. The sequence a is arbitrary."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned",
+      "english": "For every natural number n with n ≥ 3 and n % 2 = 1 (n odd, so n ∈ {3, 5, 7, ...}), and for every natural number Q that is an aligned multiple of a = selfBanningRow n: a(Q + 2) ≠ n + 2. (% is natural-number remainder by 2, with its usual meaning. n = 1 is excluded by n ≥ 3. The statement does not itself assert that an aligned multiple exists.)"
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.opening_run",
+      "english": "For all natural numbers n and s with s ≤ n: selfBanningRow n s = n + s. So the row begins n, n+1, n+2, ..., 2n at positions 0, 1, ..., n. There is no lower bound on n; for n = 0 the only case is s = 0, where it says selfBanningRow 0 0 = 0."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period",
+      "english": "For every natural number k with k ≥ 1, let n = 6k and let b be the sequence b(t) = rowProj n 4 t, which equals selfBanningRow n t when selfBanningRow n t < n + 4 (that is, when the row value is one of n, n+1, n+2, n+3) and equals the sentinel 0 otherwise. Then the least eventual period of b is exactly P = ((6k + 1)^2 · (3k + 1)) · (2k + 1): P > 0, b(t + P) = b(t) for all t beyond some threshold, and every positive L' that is an eventual period of b (for any threshold) satisfies P ≤ L'. For example k = 1 gives P = 49 · 4 · 3 = 588. Since n ≥ 6 the sentinel 0 is distinct from the retained values n, ..., n+3. The case k = 0 is excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic",
+      "english": "For every natural number k with k ≥ 1 and every natural number t, with n = 6k and P = (6k + 1)^2 · (3k + 1) · (2k + 1): rowProj n 4 (t + P) = rowProj n 4 t. Here rowProj n 4 t is selfBanningRow n t if that value is < n + 4 and is 0 otherwise. Thus the projected sequence is purely periodic with period P from t = 0 onward (no preperiod). The case k = 0 is excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period",
+      "english": "For every natural number h with h ≥ 1, let n = 2h (an even number ≥ 2) and let b(t) = rowProj n 3 t, which equals selfBanningRow n t when that value is < n + 3 (one of n, n+1, n+2) and the sentinel 0 otherwise. Then the least eventual period of b is exactly P = (2h + 1)^2 · (h + 1): P > 0, b is P-periodic from some threshold on, and every positive eventual period of b (from any threshold) is ≥ P. For example h = 1 gives P = 9 · 2 = 18. The sentinel 0 is distinct from the retained values since n ≥ 2. The case h = 0 is excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic",
+      "english": "For every natural number h with h ≥ 1 and every natural number t, with n = 2h and P = (2h + 1)^2 · (h + 1): rowProj n 3 (t + P) = rowProj n 3 t, where rowProj n 3 t is selfBanningRow n t if that value is < n + 3 and 0 otherwise. So the projection onto the values n, n+1, n+2 (all larger values replaced by 0) is purely periodic with period P from t = 0. The case h = 0 is excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period",
+      "english": "For every natural number n with n ≥ 1, let b(t) = rowProj n 2 t, which equals selfBanningRow n t when that value is < n + 2 (one of n, n+1) and the sentinel 0 otherwise. Then the least eventual period of b is exactly (n + 1)^2: (n + 1)^2 > 0, b is (n + 1)^2-periodic from some threshold on, and every positive eventual period of b (from any threshold) is ≥ (n + 1)^2. Since n ≥ 1 the sentinel 0 is distinct from n and n+1. The case n = 0 is excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic",
+      "english": "For every natural number n with n ≥ 1 and every natural number t: rowProj n 2 (t + (n + 1)^2) = rowProj n 2 t, where rowProj n 2 t is selfBanningRow n t if that value is < n + 2 and 0 otherwise. So the projection of the row onto the two values n, n+1 (larger values replaced by 0) is purely periodic with period (n + 1)^2 from t = 0. The case n = 0 is excluded."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic",
+      "english": "Let a = selfBanningRow 1. Then (i) IsEventualPeriodFrom a 4 0: 4 > 0 and a(t + 4) = a(t) for every t ≥ 0, i.e. a is purely periodic with period 4 starting at t = 0; and (ii) IsLeastEventualPeriod a 4: 4 is an eventual period of a and every positive eventual period of a (from any threshold) is ≥ 4, so 4 is the least eventual period."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic",
+      "english": "Let a = selfBanningRow 2. Then (i) IsEventualPeriodFrom a 36 0: 36 > 0 and a(t + 36) = a(t) for every t ≥ 0, i.e. a is purely periodic with period 36 from t = 0; and (ii) IsLeastEventualPeriod a 36: every positive eventual period of a (from any threshold) is ≥ 36, so 36 is the least eventual period."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.row_upper_bound",
+      "english": "For every natural number n with n ≥ 1 and every natural number t: selfBanningRow n t ≤ (n + 1)^2. So every value in the row lies in the interval [n, (n + 1)^2] (the lower bound n comes from the definition, cf. selfBanningRow_spec). The case n = 0 is excluded (there the row is identically 0)."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec",
+      "english": "For every natural number n (no hypothesis; n = 0 included), the computed sequence a = selfBanningRow n satisfies IsSelfBanningRow n a: for every t ∈ ℕ, (1) a(t) ≥ n; (2) a(t) is not banned at time t, i.e. there is no s with s < t ≤ s + a(t) and a(s) = a(t); and (3) every integer v with n ≤ v < a(t) is banned at time t, i.e. there is some s with s < t ≤ s + v and a(s) = v. So a(t) is the least integer ≥ n that does not occur at any of the positions max(0, t − v) ≤ s ≤ t − 1 for the candidate value v. In particular, the fuel-bounded computation of selfBanningRow agrees with this greedy rule at every t."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth",
+      "english": "For every natural number k with k ≥ 1 and k % 2 = 1 (k odd), let n = 6k (so n ∈ {6, 18, 30, ...}, i.e. n ≡ 6 mod 12). For every natural number Q that is an aligned multiple of a = selfBanningRow n: a(Q + 4) ≠ 6k + 4. (% is natural-number remainder by 2, with its usual meaning. The statement does not itself assert that an aligned multiple exists.)"
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned",
+      "english": "For every natural number Q that is an aligned multiple of a = selfBanningRow 12: a(Q + 4) = 16 (that is, 12 + 4). (The statement does not itself assert that an aligned multiple exists; existence is exists_aligned_multiple.)"
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned",
+      "english": "For every natural number k with k ≥ 3, let n = 12k (so n ∈ {36, 48, 60, ...}). For every natural number Q that is an aligned multiple of a = selfBanningRow n: a(Q + 4) ≠ 12k + 4. The cases k = 1 (n = 12) and k = 2 (n = 24) are excluded from this statement (and k = 0). The statement does not itself assert that an aligned multiple exists."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned",
+      "english": "For every natural number Q that is an aligned multiple of a = selfBanningRow 12: a(Q + 5) ≠ 17 (that is, ≠ 12 + 5). The statement does not itself assert that an aligned multiple exists."
+    },
+    {
+      "lean_theorem": "SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned",
+      "english": "For every natural number Q that is an aligned multiple of a = selfBanningRow 24: a(Q + 4) ≠ 28 (that is, ≠ 24 + 4). The statement does not itself assert that an aligned multiple exists."
+    }
+  ],
+  "definitions": [
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.HasDepartureIndex",
+      "english": "For natural numbers n and s, let a = selfBanningRow n. HasDepartureIndex n s holds iff (i) there exists at least one natural number Q that is an aligned multiple of a (IsAlignedMultiple a Q), and (ii) for every natural number Q that is an aligned multiple of a: a(Q + i) = a(i) for every natural number i < s, and a(Q + s) ≠ a(s). So at every aligned multiple the row repeats its own initial values a(0), ..., a(s − 1) and then differs from them at offset s. The comparison is with the row's own initial values a(i), not with the numbers n + i (those agree only for i ≤ n, by opening_run). Edge cases: for s = 0 the agreement clause is vacuous and the condition is a(Q) ≠ a(0); clause (i) prevents the universal clause from holding vacuously when no aligned multiple exists. There is no hypothesis on n; for n = 0 the row is identically 0 (see selfBanningRow), so a(Q + s) = a(s) always and HasDepartureIndex 0 s is false for every s."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+      "english": "For a sequence a : ℕ → ℕ and a natural number Q: IsAlignedMultiple a Q holds iff there exists a natural number L such that L is the least eventual period of a (IsLeastEventualPeriod a L), L divides Q, and a is L-periodic from Q onward (IsEventualPeriodFrom a L Q: L > 0 and a(t + L) = a(t) for all t ≥ Q). So Q is a non-negative multiple of the least eventual period at or beyond which the periodicity already holds. Q = 0 is allowed (every L divides 0) and qualifies exactly when a is purely periodic with its least eventual period. If a is not eventually periodic, no Q qualifies. The L is unique when it exists (least eventual periods are unique)."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsBanned",
+      "english": "For a sequence a : ℕ → ℕ and natural numbers t and v: IsBanned a t v holds iff there exists a natural number s with s < t, t ≤ s + v, and a(s) = v. Equivalently, the value v occurs in a at some earlier position s in the window max(0, t − v) ≤ s ≤ t − 1; a value v written at position s bans the value v at the following v positions s + 1, ..., s + v. Only the values a(s) for s < t are consulted. Edge cases: v = 0 is never banned (it would need s < t ≤ s); nothing is banned at t = 0."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriod",
+      "english": "For a sequence a : ℕ → ℕ and a natural number L: IsEventualPeriod a L holds iff there exists a natural number T with IsEventualPeriodFrom a L T, i.e. L > 0 and a(t + L) = a(t) for all t ≥ T. So L is a positive period of a from some point on. L = 0 never qualifies."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom",
+      "english": "For a sequence a : ℕ → ℕ and natural numbers L and T: IsEventualPeriodFrom a L T holds iff L > 0 and a(t + L) = a(t) for every natural number t with t ≥ T. With T = 0 this says a is purely periodic with period L. L = 0 never qualifies."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod",
+      "english": "For a sequence a : ℕ → ℕ and a natural number L: IsLeastEventualPeriod a L holds iff L is an eventual period of a (L > 0 and a is L-periodic from some threshold on) and L ≤ L' for every natural number L' that is an eventual period of a (with any threshold of its own). So L is the minimum positive eventual period of a. Such an L exists iff a is eventually periodic."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow",
+      "english": "For a natural number n and a sequence a : ℕ → ℕ: IsSelfBanningRow n a holds iff for every natural number t: (1) n ≤ a(t); (2) a(t) is not banned at time t (not IsBanned a t (a t)), i.e. there is no s with s < t ≤ s + a(t) and a(s) = a(t); and (3) every natural number v with n ≤ v < a(t) is banned at time t (IsBanned a t v). So a(t) is the least integer ≥ n not banned at time t given the earlier terms a(0), ..., a(t − 1): the greedy sequence in which each value v, once written, forbids itself for the next v positions. Edge case n = 0: since 0 is never banned, condition (3) forces a(t) = 0 for every t, so only the zero sequence qualifies."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.expectedDeparture",
+      "english": "The function ℕ → ℕ defined by cases: expectedDeparture n = 5 if n = 12; otherwise 2 if n % 2 = 1 (n odd); otherwise 3 if n % 3 ≠ 0 (n even and not divisible by 3); otherwise 4 (n divisible by 6 and n ≠ 12). Here % is natural-number remainder; with divisors 2 and 3 it has the usual meaning. It is defined for every n, including junk inputs outside the theorems' range: expectedDeparture 0 = 4, expectedDeparture 1 = 2, expectedDeparture 2 = 3."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev",
+      "english": "For a list revPrefix of natural numbers, a starting candidate x and a fuel bound f, defined by recursion on f: firstUnbannedRev revPrefix x 0 = x; firstUnbannedRev revPrefix x (f + 1) = firstUnbannedRev revPrefix (x + 1) f if isBannedRev revPrefix x x = true, and = x otherwise. So it tests the candidates c = x, x + 1, ..., x + f − 1 in increasing order, rejecting c when c occurs among the leading c entries of revPrefix (isBannedRev revPrefix c c), and returns the smallest candidate that is not rejected. Fuel-exhaustion junk value: if all f candidates are rejected (in particular if f = 0), it returns x + f without testing it."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.isBannedRev",
+      "english": "For a list l of natural numbers and natural numbers v and r, isBannedRev l v r is the Boolean defined by: isBannedRev [] v r = false; isBannedRev l v 0 = false for nonempty l; isBannedRev (y :: ys) v (r + 1) = (y == v) || isBannedRev ys v r. So it is true iff v equals one of the leading min(r, length l) entries of l. When l is the reversed prefix [a(t − 1), a(t − 2), ..., a(0)] of a sequence a and r = v, it is true exactly when v occurs among a(t − 1), ..., a(max(0, t − v)), i.e. exactly when IsBanned a t v holds."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.leastNonDivisor",
+      "english": "For a natural number n: leastNonDivisor n = leastNonDivisorAux n 1 (n + 1), which tests d = 1, 2, ..., n + 1 in increasing order and returns the smallest d among them that does not divide n, and returns n + 2 if all of them divide n. For n ≥ 1, n + 1 does not divide n, so the search always succeeds and leastNonDivisor n is the least positive integer not dividing n (e.g. 2 for odd n, 3 for n = 2, 4 for n = 6, 5 for n = 12). Junk value at n = 0: every positive integer divides 0, the single test d = 1 succeeds as a divisor, and the result is the exhaustion value 2, so leastNonDivisor 0 = 2."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux",
+      "english": "For natural numbers n, x and a fuel bound f, defined by recursion on f: leastNonDivisorAux n x 0 = x; leastNonDivisorAux n x (f + 1) = leastNonDivisorAux n (x + 1) f if x divides n, and = x otherwise. So it tests x, x + 1, ..., x + f − 1 in increasing order and returns the smallest one that does not divide n; if all of them divide n (in particular if f = 0) it returns the exhaustion value x + f without testing it. Divisibility is in ℕ: x ∣ n means n = x·c for some natural c, so every x divides 0 and 0 divides only 0."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.rowProj",
+      "english": "For natural numbers n, K, t: rowProj n K t = selfBanningRow n t if selfBanningRow n t < n + K, and = 0 otherwise. It projects the row onto the values below n + K and replaces every value ≥ n + K by the sentinel 0. Since every row value is ≥ n (selfBanningRow_spec), the retained values are exactly n, n + 1, ..., n + K − 1. Junk cases: for n ≥ 1 the sentinel 0 is distinct from every retained value; for n = 0 the row is identically 0 and so is rowProj 0 K for every K; for K = 0 nothing is retained and rowProj n 0 is identically 0."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix",
+      "english": "For natural numbers n and t, defined by recursion on t: selfBanningRevPrefix n 0 = [] (the empty list); selfBanningRevPrefix n (t + 1) = firstUnbannedRev (selfBanningRevPrefix n t) n t :: selfBanningRevPrefix n t. The prepended head is exactly selfBanningRow n t, so selfBanningRevPrefix n t is the list of length t equal to [selfBanningRow n (t − 1), ..., selfBanningRow n 1, selfBanningRow n 0], the length-t prefix of the row in reverse order (most recent term at the head)."
+    },
+    {
+      "name": "SelfBanningRowsOpeningRunDeparture.selfBanningRow",
+      "english": "For natural numbers n and t: selfBanningRow n t = firstUnbannedRev (selfBanningRevPrefix n t) n t. Writing a(s) = selfBanningRow n s, this tests the candidates v = n, n + 1, ..., n + t − 1 (fuel t) and returns the smallest v that does not occur among a(t − 1), ..., a(max(0, t − v)), i.e. the smallest v in that range that is not banned at time t (IsBanned a t v false). Edge and junk cases: at t = 0 the fuel is 0 and the value is n with no test (nothing is banned at time 0, so this agrees with the greedy rule); if all t candidates are banned, the fuel-exhaustion value n + t is returned untested. That exhaustion value is in fact never wrong: if all t values n, ..., n + t − 1 are banned, the t earlier terms are exactly these t distinct values, so n + t is not banned; hence a(t) is always the least integer ≥ n not banned at time t, which is what selfBanningRow_spec asserts. For n = 0 the candidate 0 is never banned, so selfBanningRow 0 t = 0 for every t."
+    }
+  ]
+}

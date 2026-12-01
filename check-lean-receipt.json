@@ -1,0 +1,2753 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": true,
+  "verify_file": "SelfBanningRowsOpeningRunDeparture/Verify.lean",
+  "declarations_verified": 43,
+  "axioms_stdout_sha256": "f2a1cbe7b7c5e18d80f311b2bc09cfa4e04cc8ac6ef606dcdcb2b07b15f8390c",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "SelfBanningRowsOpeningRunDeparture.expectedDeparture",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 30,
+    "exact_lean_claims": 30,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 30,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "30 of 30 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "2a7eafeb49d058974ff82cf5376ae56855f52d1ecb266f9d2c83c3ea6420300a",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev_ge": "∀ (l : List Nat) (v fuel : Nat), instLENat.le v (SelfBanningRowsOpeningRunDeparture.firstUnbannedRev l v fuel)",
+      "SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique": "∀ {n s₁ s₂ : Nat},   SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n s₁ →     SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n s₂ → Eq s₁ s₂",
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique": "∀ {a : Nat → Nat} {L₁ L₂ : Nat},   SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L₁ →     SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L₂ → Eq L₁ L₂",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix_length": "∀ (n t : Nat), Eq (SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix n t).length t",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix_getElem": "∀ (n t j s : Nat) (hj : instLTNat.lt j (SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix n t).length),   Eq (instHAdd.hAdd (instHAdd.hAdd s j) 1) t →     Eq (List.instGetElemNatLtLength.getElem (SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix n t) j hj)       (SelfBanningRowsOpeningRunDeparture.selfBanningRow n s)",
+      "SelfBanningRowsOpeningRunDeparture.isBannedRev_eq_true_iff": "∀ (l : List Nat) (v rem : Nat),   Iff (Eq (SelfBanningRowsOpeningRunDeparture.isBannedRev l v rem) Bool.true)     (Exists fun j =>       And (instLTNat.lt j l.length)         (And (instLTNat.lt j rem) (Eq (List.instGetElem?NatLtLength.getElem? l j) (Option.some v))))",
+      "SelfBanningRowsOpeningRunDeparture.isBannedRev_prefix_iff": "∀ (n t v : Nat),   Iff     (Eq       (SelfBanningRowsOpeningRunDeparture.isBannedRev (SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix n t) v v)       Bool.true)     (SelfBanningRowsOpeningRunDeparture.IsBanned (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) t v)",
+      "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev_lt_banned": "∀ (l : List Nat) (v fuel w : Nat),   instLENat.le v w →     instLTNat.lt w (SelfBanningRowsOpeningRunDeparture.firstUnbannedRev l v fuel) →       Eq (SelfBanningRowsOpeningRunDeparture.isBannedRev l w w) Bool.true",
+      "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev_not_banned_of_exists": "∀ (l : List Nat) (v fuel : Nat),   (Exists fun w =>       And (instLENat.le v w)         (And (instLENat.le w (instHAdd.hAdd v fuel))           (Eq (SelfBanningRowsOpeningRunDeparture.isBannedRev l w w) Bool.false))) →     Eq       (SelfBanningRowsOpeningRunDeparture.isBannedRev l (SelfBanningRowsOpeningRunDeparture.firstUnbannedRev l v fuel)         (SelfBanningRowsOpeningRunDeparture.firstUnbannedRev l v fuel))       Bool.false",
+      "SelfBanningRowsOpeningRunDeparture.mem_of_isBannedRev_eq_true": "∀ (l : List Nat) (v rem : Nat),   Eq (SelfBanningRowsOpeningRunDeparture.isBannedRev l v rem) Bool.true → List.instMembership.mem l v",
+      "SelfBanningRowsOpeningRunDeparture.exists_not_mem_range_aux": "∀ (k : Nat) (l : List Nat) (v : Nat),   instLENat.le l.length k →     Exists fun w =>       And (instLENat.le v w) (And (instLENat.le w (instHAdd.hAdd v k)) (Not (List.instMembership.mem l w)))",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec": "∀ (n : Nat), SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n (SelfBanningRowsOpeningRunDeparture.selfBanningRow n)",
+      "SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique": "∀ {n : Nat} {a b : Nat → Nat},   SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n a →     SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n b → Eq a b",
+      "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux_ge": "∀ (n d f : Nat), instLENat.le d (SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux n d f)",
+      "SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor": "∀ (n : Nat),   instLENat.le 3 n →     Ne n 12 →       Eq (SelfBanningRowsOpeningRunDeparture.expectedDeparture n)         (instMinNat.min (SelfBanningRowsOpeningRunDeparture.leastNonDivisor n) 4)",
+      "SelfBanningRowsOpeningRunDeparture.opening_run": "∀ (n s : Nat), instLENat.le s n → Eq (SelfBanningRowsOpeningRunDeparture.selfBanningRow n s) (instHAdd.hAdd n s)",
+      "SelfBanningRowsOpeningRunDeparture.first_symbol_iff": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (t : Nat),       Iff (Eq (SelfBanningRowsOpeningRunDeparture.selfBanningRow n t) n) (Nat.instDvd.dvd (instHAdd.hAdd n 1) t)",
+      "SelfBanningRowsOpeningRunDeparture.row_upper_bound": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (t : Nat),       instLENat.le (SelfBanningRowsOpeningRunDeparture.selfBanningRow n t) (instHPow.hPow (instHAdd.hAdd n 1) 2)",
+      "SelfBanningRowsOpeningRunDeparture.eventually_periodic": "∀ (n : Nat),   instLENat.le 1 n →     Exists fun L =>       SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) L",
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd": "∀ {a : Nat → Nat} {L P : Nat},   SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L →     SelfBanningRowsOpeningRunDeparture.IsEventualPeriod a P → Nat.instDvd.dvd L P",
+      "SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple": "∀ (n : Nat),   instLENat.le 1 n →     Exists fun Q =>       SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q",
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq": "∀ {a : Nat → Nat} {Q₁ Q₂ : Nat},   SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple a Q₁ →     SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple a Q₂ →       ∀ (s : Nat), Eq (a (instHAdd.hAdd Q₁ s)) (a (instHAdd.hAdd Q₂ s))",
+      "SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic": "And (SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 4 0)   (SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 4)",
+      "SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic": "And (SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom (SelfBanningRowsOpeningRunDeparture.selfBanningRow 2) 36 0)   (SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow 2) 36)",
+      "SelfBanningRowsOpeningRunDeparture.second_symbol_iff": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (t : Nat),       Iff (Eq (SelfBanningRowsOpeningRunDeparture.selfBanningRow n t) (instHAdd.hAdd n 1))         (SelfBanningRowsOpeningRunDeparture.isSecondPos n t)",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (t : Nat),       Eq (SelfBanningRowsOpeningRunDeparture.rowProj n 2 (instHAdd.hAdd t (instHPow.hPow (instHAdd.hAdd n 1) 2)))         (SelfBanningRowsOpeningRunDeparture.rowProj n 2 t)",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period": "∀ (n : Nat),   instLENat.le 1 n →     SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.rowProj n 2)       (instHPow.hPow (instHAdd.hAdd n 1) 2)",
+      "SelfBanningRowsOpeningRunDeparture.third_symbol_iff": "∀ (h : Nat),   instLENat.le 1 h →     ∀ (t : Nat),       Iff         (Eq (SelfBanningRowsOpeningRunDeparture.selfBanningRow (instHMul.hMul 2 h) t)           (instHAdd.hAdd (instHMul.hMul 2 h) 2))         (SelfBanningRowsOpeningRunDeparture.isThirdPos h t)",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic": "∀ (h : Nat),   instLENat.le 1 h →     ∀ (t : Nat),       Eq         (SelfBanningRowsOpeningRunDeparture.rowProj (instHMul.hMul 2 h) 3           (instHAdd.hAdd t (instHMul.hMul (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 2 h) 1) 2) (instHAdd.hAdd h 1))))         (SelfBanningRowsOpeningRunDeparture.rowProj (instHMul.hMul 2 h) 3 t)",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period": "∀ (h : Nat),   instLENat.le 1 h →     SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod       (SelfBanningRowsOpeningRunDeparture.rowProj (instHMul.hMul 2 h) 3)       (instHMul.hMul (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 2 h) 1) 2) (instHAdd.hAdd h 1))",
+      "SelfBanningRowsOpeningRunDeparture.fourth_symbol_iff": "∀ (k : Nat),   instLENat.le 1 k →     ∀ (t : Nat),       Iff         (Eq (SelfBanningRowsOpeningRunDeparture.selfBanningRow (instHMul.hMul 6 k) t)           (instHAdd.hAdd (instHMul.hMul 6 k) 3))         (SelfBanningRowsOpeningRunDeparture.isFourthPos k t)",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic": "∀ (k : Nat),   instLENat.le 1 k →     ∀ (t : Nat),       Eq         (SelfBanningRowsOpeningRunDeparture.rowProj (instHMul.hMul 6 k) 4           (instHAdd.hAdd t             (instHMul.hMul               (instHMul.hMul (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 6 k) 1) 2)                 (instHAdd.hAdd (instHMul.hMul 3 k) 1))               (instHAdd.hAdd (instHMul.hMul 2 k) 1))))         (SelfBanningRowsOpeningRunDeparture.rowProj (instHMul.hMul 6 k) 4 t)",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period": "∀ (k : Nat),   instLENat.le 1 k →     SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod       (SelfBanningRowsOpeningRunDeparture.rowProj (instHMul.hMul 6 k) 4)       (instHMul.hMul         (instHMul.hMul (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 6 k) 1) 2) (instHAdd.hAdd (instHMul.hMul 3 k) 1))         (instHAdd.hAdd (instHMul.hMul 2 k) 1))",
+      "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned": "∀ (n : Nat),   instLENat.le 3 n →     Eq (instHMod.hMod n 2) 1 →       ∀ (Q : Nat),         SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q →           Ne (SelfBanningRowsOpeningRunDeparture.selfBanningRow n (instHAdd.hAdd Q 2)) (instHAdd.hAdd n 2)",
+      "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned": "∀ (n : Nat),   instLENat.le 4 n →     Eq (instHMod.hMod n 2) 0 →       Ne (instHMod.hMod n 3) 0 →         ∀ (Q : Nat),           SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q →             Ne (SelfBanningRowsOpeningRunDeparture.selfBanningRow n (instHAdd.hAdd Q 3)) (instHAdd.hAdd n 3)",
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four": "∀ (k : Nat),   instLENat.le 1 k →     ∀ (Q : Nat),       SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple           (SelfBanningRowsOpeningRunDeparture.selfBanningRow (instHMul.hMul 6 k)) Q →         ∀ (s : Nat),           instLTNat.lt s 4 →             Eq (SelfBanningRowsOpeningRunDeparture.selfBanningRow (instHMul.hMul 6 k) (instHAdd.hAdd Q s))               (instHAdd.hAdd (instHMul.hMul 6 k) s)",
+      "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth": "∀ (k : Nat),   instLENat.le 1 k →     Eq (instHMod.hMod k 2) 1 →       ∀ (Q : Nat),         SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple             (SelfBanningRowsOpeningRunDeparture.selfBanningRow (instHMul.hMul 6 k)) Q →           Ne (SelfBanningRowsOpeningRunDeparture.selfBanningRow (instHMul.hMul 6 k) (instHAdd.hAdd Q 4))             (instHAdd.hAdd (instHMul.hMul 6 k) 4)",
+      "SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned": "∀ (k : Nat),   instLENat.le 3 k →     ∀ (Q : Nat),       SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple           (SelfBanningRowsOpeningRunDeparture.selfBanningRow (instHMul.hMul 12 k)) Q →         Ne (SelfBanningRowsOpeningRunDeparture.selfBanningRow (instHMul.hMul 12 k) (instHAdd.hAdd Q 4))           (instHAdd.hAdd (instHMul.hMul 12 k) 4)",
+      "SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned": "∀ (Q : Nat),   SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12) Q →     Eq (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12 (instHAdd.hAdd Q 4)) 16",
+      "SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned": "∀ (Q : Nat),   SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12) Q →     Ne (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12 (instHAdd.hAdd Q 5)) 17",
+      "SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned": "∀ (Q : Nat),   SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 24) Q →     Ne (SelfBanningRowsOpeningRunDeparture.selfBanningRow 24 (instHAdd.hAdd Q 4)) 28",
+      "SelfBanningRowsOpeningRunDeparture.departure_index_exact": "∀ (n : Nat),   instLENat.le 3 n →     SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n (SelfBanningRowsOpeningRunDeparture.expectedDeparture n)",
+      "SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor": "∀ (n : Nat),   instLENat.le 3 n →     Ne n 12 →       SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n         (instMinNat.min (SelfBanningRowsOpeningRunDeparture.leastNonDivisor n) 4)"
+    },
+    "trusted_definition_surface": [
+      "SelfBanningRowsOpeningRunDeparture.HasDepartureIndex (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.IsBanned (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.IsEventualPeriod (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.expectedDeparture (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev._f (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev.match_1 (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.groupCarry (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.groupOffsetAux (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.groupOffsetAux._f (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.groupOffsetAux.match_1 (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.groupStep1 (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.groupStepV (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.hit2B (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.hit3B (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.hitB (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.isBannedRev (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.isBannedRev._f (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.isBannedRev.match_1 (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.isFourthPos (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.isSecondPos (SelfBanningRowsOpeningRunDeparture.SmallResidues)",
+      "SelfBanningRowsOpeningRunDeparture.isThirdPos (SelfBanningRowsOpeningRunDeparture.SmallResidues)",
+      "SelfBanningRowsOpeningRunDeparture.leastNonDivisor (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux._f (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.occ2B (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.occ3B (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.rowProj (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.schedOff (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.schedPre (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.schedPre._f (SelfBanningRowsOpeningRunDeparture.FourthSymbol)",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix._f (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix.match_1 (SelfBanningRowsOpeningRunDeparture.Defs)",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRow (SelfBanningRowsOpeningRunDeparture.Defs)"
+    ],
+    "custom_definition_count": 39,
+    "spec_comparator_checked": 52,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "SelfBanningRowsOpeningRunDeparture.departure_index_exact": "∀ (n : Nat), 3 ≤ n → SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n (SelfBanningRowsOpeningRunDeparture.expectedDeparture n)",
+      "SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor": "∀ (n : Nat), 3 ≤ n → n ≠ 12 → SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n (min (SelfBanningRowsOpeningRunDeparture.leastNonDivisor n) 4)",
+      "SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor": "∀ (n : Nat), 3 ≤ n → n ≠ 12 → SelfBanningRowsOpeningRunDeparture.expectedDeparture n = min (SelfBanningRowsOpeningRunDeparture.leastNonDivisor n) 4",
+      "SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique": "∀ {n s₁ s₂ : Nat}, SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n s₁ → SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n s₂ → s₁ = s₂",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec": "∀ (n : Nat), SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n (SelfBanningRowsOpeningRunDeparture.selfBanningRow n)",
+      "SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique": "∀ {n : Nat} {a b : Nat → Nat}, SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n a → SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n b → a = b",
+      "SelfBanningRowsOpeningRunDeparture.opening_run": "∀ (n s : Nat), s ≤ n → SelfBanningRowsOpeningRunDeparture.selfBanningRow n s = n + s",
+      "SelfBanningRowsOpeningRunDeparture.row_upper_bound": "∀ (n : Nat), 1 ≤ n → ∀ (t : Nat), SelfBanningRowsOpeningRunDeparture.selfBanningRow n t ≤ (n + 1) ^ 2",
+      "SelfBanningRowsOpeningRunDeparture.eventually_periodic": "∀ (n : Nat), 1 ≤ n → ∃ (L : Nat), SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) L",
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd": "∀ {a : Nat → Nat} {L P : Nat}, SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L → SelfBanningRowsOpeningRunDeparture.IsEventualPeriod a P → L ∣ P",
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique": "∀ {a : Nat → Nat} {L₁ L₂ : Nat}, SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L₁ → SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L₂ → L₁ = L₂",
+      "SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple": "∀ (n : Nat), 1 ≤ n → ∃ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q",
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq": "∀ {a : Nat → Nat} {Q₁ Q₂ : Nat}, SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple a Q₁ → SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple a Q₂ → ∀ (s : Nat), a (Q₁ + s) = a (Q₂ + s)",
+      "SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 4 0 ∧ SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 4",
+      "SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom (SelfBanningRowsOpeningRunDeparture.selfBanningRow 2) 36 0 ∧ SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow 2) 36",
+      "SelfBanningRowsOpeningRunDeparture.first_symbol_iff": "∀ (n : Nat), 1 ≤ n → ∀ (t : Nat), SelfBanningRowsOpeningRunDeparture.selfBanningRow n t = n ↔ n + 1 ∣ t",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic": "∀ (n : Nat), 1 ≤ n → ∀ (t : Nat), SelfBanningRowsOpeningRunDeparture.rowProj n 2 (t + (n + 1) ^ 2) = SelfBanningRowsOpeningRunDeparture.rowProj n 2 t",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period": "∀ (n : Nat), 1 ≤ n → SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.rowProj n 2) ((n + 1) ^ 2)",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic": "∀ (h : Nat), 1 ≤ h → ∀ (t : Nat), SelfBanningRowsOpeningRunDeparture.rowProj (2 * h) 3 (t + (2 * h + 1) ^ 2 * (h + 1)) = SelfBanningRowsOpeningRunDeparture.rowProj (2 * h) 3 t",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period": "∀ (h : Nat), 1 ≤ h → SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.rowProj (2 * h) 3) ((2 * h + 1) ^ 2 * (h + 1))",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic": "∀ (k : Nat), 1 ≤ k → ∀ (t : Nat), SelfBanningRowsOpeningRunDeparture.rowProj (6 * k) 4 (t + (6 * k + 1) ^ 2 * (3 * k + 1) * (2 * k + 1)) = SelfBanningRowsOpeningRunDeparture.rowProj (6 * k) 4 t",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period": "∀ (k : Nat), 1 ≤ k → SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.rowProj (6 * k) 4) ((6 * k + 1) ^ 2 * (3 * k + 1) * (2 * k + 1))",
+      "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned": "∀ (n : Nat), 3 ≤ n → n % 2 = 1 → ∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow n (Q + 2) ≠ n + 2",
+      "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned": "∀ (n : Nat), 4 ≤ n → n % 2 = 0 → n % 3 ≠ 0 → ∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow n (Q + 3) ≠ n + 3",
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four": "∀ (k : Nat), 1 ≤ k → ∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k)) Q → ∀ (s : Nat), s < 4 → SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k) (Q + s) = 6 * k + s",
+      "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth": "∀ (k : Nat), 1 ≤ k → k % 2 = 1 → ∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k)) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k) (Q + 4) ≠ 6 * k + 4",
+      "SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned": "∀ (k : Nat), 3 ≤ k → ∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (12 * k)) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow (12 * k) (Q + 4) ≠ 12 * k + 4",
+      "SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned": "∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 24) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow 24 (Q + 4) ≠ 28",
+      "SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned": "∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow 12 (Q + 4) = 16",
+      "SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned": "∀ (Q : Nat), SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12) Q → SelfBanningRowsOpeningRunDeparture.selfBanningRow 12 (Q + 5) ≠ 17"
+    },
+    "statement_sha256": {
+      "SelfBanningRowsOpeningRunDeparture.departure_index_exact": "f8484d3a79db2a539fcc4b4bb88755384e9fe702e611b50fd793f9ce766bdc9b",
+      "SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor": "0a07fae56be5b3aa2bd441e6f0f3a71a7b2493f382cda1aaae06474b8da3f805",
+      "SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor": "db0457987cbbfdbf8356c14d5964beb888c9c302b4a50581d7812330e0137bab",
+      "SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique": "85c41ec48dd46020379676f5f7feadce1034cf59873d8428ed948a191c53dbac",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec": "7342389528551be2f6e9693fb1edcd3ed2ac99269cf4f5f7887102036719b97d",
+      "SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique": "40aef93e23641143bc4ce47adbec8e93892c8cdb2eba97b6eb5b09cc79d318c3",
+      "SelfBanningRowsOpeningRunDeparture.opening_run": "a5bea0e5ebd5591e95973493526278c02498ad07506619033fafa43d2fe2b154",
+      "SelfBanningRowsOpeningRunDeparture.row_upper_bound": "e5353eaddfef6e1ed4f20df4424c7648d072c6b89ef981b1846c559171a48436",
+      "SelfBanningRowsOpeningRunDeparture.eventually_periodic": "56c2eb7eee3b6e07f09b41ceee6ce89a44e3d1e3ae0d7ede637a28bd42818721",
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd": "e004d0de0ae370571b0863ee5e5a51ddaf6d427ff51c2de07d6d9c994323492a",
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique": "7b25688a96636aca8ea4c8391e855feb011e4d4e79f61aa354e6467817de0bd9",
+      "SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple": "b771313abac6c7718aaa6730c59f2ff08a4ba5c6cbca7f58e429d2b2af6595ec",
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq": "3f094f7841efcc231039a6cfaad0b14589cc27e8950451e38cd5bdaa7d352ad8",
+      "SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic": "45ff4d35104e25700f57abbca4e971d0a499f5f8167d8d58b80fbc76bc3c92b7",
+      "SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic": "ce0822a60e758f9c35f631b4b65bfb04e3b013a54d5e90f05a34933e9cf4008f",
+      "SelfBanningRowsOpeningRunDeparture.first_symbol_iff": "877fc658f8b426051f8be11c43e968c706b65eb62c05650ee4acfbb6ea6dede5",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic": "8a7598c2d08488e129bbcc051a5e677c62aabae30680153f674caf5c7487a52e",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period": "6ae86c07672e98379fa797b63c1afedfb6f025927ebc0e20187d830ce379eabc",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic": "3b2c753682e7a083ff88f34da1392085f871a93dfdf97ad9abbcf624415a966f",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period": "81b22b146ee59ecc60791cb2fb8761038d65abf05d3f959e3685cbdc616e3a17",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic": "760426592a587fc274708ea9f43f2fb91d78a1636ee84930cca2777c9c211e98",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period": "d136a3337d67090673737312ab769f8b2b30efba8b3554b95123cf8f90492d7f",
+      "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned": "0139ae5ef3d78e3313a8d0d216f10980b490bc0b867bb2df743596a302f1df81",
+      "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned": "7aa5627c5ccdb83ed84a23ca4f87fa4bd5f26865aa5c1fd50914c4a1f59b7db6",
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four": "95717c4f6d8c3de711f511596e1b8f315e4fdc2f1fded6842390230e0900faa0",
+      "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth": "42adc118421a857661bfec073646d2cb5d7e12d7889514b781772e22d2c5a28f",
+      "SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned": "a3f5401440845cbc6c7283b4c3ebe507390b00bc7b55315235fdd866e123a07f",
+      "SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned": "0f619de1139460780b030822abf15940c1b7d0fc6e74c663c362339ab88dd6f0",
+      "SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned": "352a53418b1aa22cf68c7e7516579eb0d52fc2b92dde382445b2faedf23b99a1",
+      "SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned": "a6d30b4402af5140f3de50ccca66145aa9a62c44fa8c66e2be59661c453e3d92"
+    },
+    "binders": {
+      "SelfBanningRowsOpeningRunDeparture.departure_index_exact": 2,
+      "SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor": 3,
+      "SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor": 3,
+      "SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique": 5,
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec": 2,
+      "SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique": 5,
+      "SelfBanningRowsOpeningRunDeparture.opening_run": 3,
+      "SelfBanningRowsOpeningRunDeparture.row_upper_bound": 3,
+      "SelfBanningRowsOpeningRunDeparture.eventually_periodic": 2,
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd": 5,
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique": 5,
+      "SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple": 2,
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq": 6,
+      "SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic": 0,
+      "SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic": 0,
+      "SelfBanningRowsOpeningRunDeparture.first_symbol_iff": 3,
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic": 3,
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period": 2,
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic": 3,
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period": 2,
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic": 3,
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period": 2,
+      "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned": 5,
+      "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned": 6,
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four": 6,
+      "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth": 5,
+      "SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned": 4,
+      "SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned": 2,
+      "SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned": 2,
+      "SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned": 2
+    },
+    "nonvacuity": {
+      "SelfBanningRowsOpeningRunDeparture.departure_index_exact": "∃ (n : Nat), ∃ (hn : 3 ≤ n), True",
+      "SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor": "∃ (n : Nat), ∃ (hn : 3 ≤ n), ∃ (h12 : n ≠ 12), True",
+      "SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor": "∃ (n : Nat), ∃ (hn : 3 ≤ n), ∃ (h12 : n ≠ 12), True",
+      "SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique": "∃ (n : Nat), ∃ (s₁ : Nat), ∃ (s₂ : Nat), ∃ (h₁ : SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n s₁), ∃ (h₂ : SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n s₂), True",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec": "∃ (n : Nat), ∃ (t : Nat), True",
+      "SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique": "∃ (n : Nat), ∃ (a : Nat → Nat), ∃ (b : Nat → Nat), ∃ (ha : SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n a), ∃ (hb : SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n b), True",
+      "SelfBanningRowsOpeningRunDeparture.opening_run": "∃ (n : Nat), ∃ (s : Nat), ∃ (hs : s ≤ n), True",
+      "SelfBanningRowsOpeningRunDeparture.row_upper_bound": "∃ (n : Nat), ∃ (hn : 1 ≤ n), ∃ (t : Nat), True",
+      "SelfBanningRowsOpeningRunDeparture.eventually_periodic": "∃ (n : Nat), ∃ (hn : 1 ≤ n), True",
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd": "∃ (a : Nat → Nat), ∃ (L : Nat), ∃ (P : Nat), ∃ (hL : SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L), ∃ (hP : SelfBanningRowsOpeningRunDeparture.IsEventualPeriod a P), True",
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique": "∃ (a : Nat → Nat), ∃ (L₁ : Nat), ∃ (L₂ : Nat), ∃ (h₁ : SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L₁), ∃ (h₂ : SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L₂), True",
+      "SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple": "∃ (n : Nat), ∃ (hn : 1 ≤ n), True",
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq": "∃ (a : Nat → Nat), ∃ (Q₁ : Nat), ∃ (Q₂ : Nat), ∃ (h₁ : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple a Q₁), ∃ (h₂ : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple a Q₂), ∃ (s : Nat), True",
+      "SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic": "True",
+      "SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic": "True",
+      "SelfBanningRowsOpeningRunDeparture.first_symbol_iff": "∃ (n : Nat), ∃ (hn : 1 ≤ n), ∃ (t : Nat), True",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic": "∃ (n : Nat), ∃ (hn : 1 ≤ n), ∃ (t : Nat), True",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period": "∃ (n : Nat), ∃ (hn : 1 ≤ n), True",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic": "∃ (h : Nat), ∃ (hh : 1 ≤ h), ∃ (t : Nat), True",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period": "∃ (h : Nat), ∃ (hh : 1 ≤ h), True",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic": "∃ (k : Nat), ∃ (hk : 1 ≤ k), ∃ (t : Nat), True",
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period": "∃ (k : Nat), ∃ (hk : 1 ≤ k), True",
+      "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned": "∃ (n : Nat), ∃ (hn : 3 ≤ n), ∃ (hodd : n % 2 = 1), ∃ (Q : Nat), ∃ (hQ : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q), True",
+      "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned": "∃ (n : Nat), ∃ (hn : 4 ≤ n), ∃ (heven : n % 2 = 0), ∃ (hndiv3 : n % 3 ≠ 0), ∃ (Q : Nat), ∃ (hQ : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q), True",
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four": "∃ (k : Nat), ∃ (hk : 1 ≤ k), ∃ (Q : Nat), ∃ (hQ : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k)) Q), ∃ (s : Nat), ∃ (hs : s < 4), True",
+      "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth": "∃ (k : Nat), ∃ (hk : 1 ≤ k), ∃ (hodd : k % 2 = 1), ∃ (Q : Nat), ∃ (hQ : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k)) Q), True",
+      "SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned": "∃ (k : Nat), ∃ (hk : 3 ≤ k), ∃ (Q : Nat), ∃ (hQ : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (12 * k)) Q), True",
+      "SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned": "∃ (Q : Nat), ∃ (hQ : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 24) Q), True",
+      "SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned": "∃ (Q : Nat), ∃ (hQ : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12) Q), True",
+      "SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned": "∃ (Q : Nat), ∃ (hQ : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12) Q), True"
+    },
+    "witnesses": {
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_eq_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_opening_four_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.departure_eq_min_leastNonDivisor_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_eq_min_leastNonDivisor_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.departure_index_exact": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.departure_index_exact_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.even_not_div3_no_fourth_at_aligned_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.eventually_periodic": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.eventually_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.exists_aligned_multiple_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_least_period_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_least_period_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_least_period_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.eventually_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.exists_aligned_multiple_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_least_period_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_least_period_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_least_period_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.departure_eq_min_leastNonDivisor_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_eq_min_leastNonDivisor_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.first_symbol_iff": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.first_symbol_iff_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.row_upper_bound_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_unique_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_unique_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_dvd_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_unique_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.odd_no_third_at_aligned_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.opening_run": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.opening_run_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.eventually_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.exists_aligned_multiple_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_least_period_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_least_period_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_least_period_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.first_symbol_iff_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.row_upper_bound_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.eventually_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.exists_aligned_multiple_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_least_period_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_least_period_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_least_period_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.first_symbol_iff_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.row_upper_bound_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.eventually_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.exists_aligned_multiple_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_least_period_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_least_period_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_least_period_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.first_symbol_iff_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.row_upper_bound_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic": [],
+      "SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic": [],
+      "SelfBanningRowsOpeningRunDeparture.row_upper_bound": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.first_symbol_iff_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_periodic_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.row_upper_bound_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_length_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRow_spec_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.six_mod_twelve_no_fifth_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_fifth_at_aligned_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_no_sixth_at_aligned_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_k_no_fifth_at_aligned_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_fifth_at_aligned_nonvacuous",
+        "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_no_sixth_at_aligned_nonvacuous"
+      ],
+      "SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned": [
+        "SelfBanningRowsOpeningRunDeparture.Sanity.twentyfour_no_fifth_at_aligned_nonvacuous"
+      ]
+    },
+    "surface": [
+      "SelfBanningRowsOpeningRunDeparture.expectedDeparture",
+      "SelfBanningRowsOpeningRunDeparture.HasDepartureIndex",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRow",
+      "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix",
+      "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev",
+      "SelfBanningRowsOpeningRunDeparture.isBannedRev",
+      "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+      "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom",
+      "SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod",
+      "SelfBanningRowsOpeningRunDeparture.IsEventualPeriod",
+      "SelfBanningRowsOpeningRunDeparture.leastNonDivisor",
+      "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux",
+      "SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow",
+      "SelfBanningRowsOpeningRunDeparture.IsBanned",
+      "SelfBanningRowsOpeningRunDeparture.rowProj"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "SelfBanningRowsOpeningRunDeparture.expectedDeparture",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsBanned",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t3_three_banned",
+        "statement": "SelfBanningRowsOpeningRunDeparture.IsBanned (SelfBanningRowsOpeningRunDeparture.selfBanningRow 3) 3 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriodFrom_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 4 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.exists_aligned_multiple_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 1 ≤ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.rowProj"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.rowProj 3 2 0 = 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.rowProj"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_neg",
+        "statement": "SelfBanningRowsOpeningRunDeparture.rowProj 3 2 2 ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_eq_nonvacuous",
+        "statement": "∃ (a : Nat → Nat), ∃ (Q₁ : Nat), ∃ (Q₂ : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple a Q₁), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple a Q₂), ∃ (_s : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.expectedDeparture"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_samples",
+        "statement": "SelfBanningRowsOpeningRunDeparture.expectedDeparture 3 = 2 ∧ SelfBanningRowsOpeningRunDeparture.expectedDeparture 4 = 3 ∧ SelfBanningRowsOpeningRunDeparture.expectedDeparture 6 = 4 ∧ SelfBanningRowsOpeningRunDeparture.expectedDeparture 12 = 5 ∧ SelfBanningRowsOpeningRunDeparture.expectedDeparture 24 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.HasDepartureIndex"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_unique_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (s₁ : Nat), ∃ (s₂ : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n s₁), ∃ (x : SelfBanningRowsOpeningRunDeparture.HasDepartureIndex n s₂), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_eq_true_iff_nonvacuous",
+        "statement": "∃ (_l : List Nat), ∃ (_v : Nat), ∃ (_rem : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.exists_not_mem_range_aux_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (l : List Nat), ∃ (_v : Nat), ∃ (x : l.length ≤ k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.row1_prefix",
+        "statement": "[SelfBanningRowsOpeningRunDeparture.selfBanningRow 1 0, SelfBanningRowsOpeningRunDeparture.selfBanningRow 1 1, SelfBanningRowsOpeningRunDeparture.selfBanningRow 1 2, SelfBanningRowsOpeningRunDeparture.selfBanningRow 1 3, SelfBanningRowsOpeningRunDeparture.selfBanningRow 1 4, SelfBanningRowsOpeningRunDeparture.selfBanningRow 1 5, SelfBanningRowsOpeningRunDeparture.selfBanningRow 1 6, SelfBanningRowsOpeningRunDeparture.selfBanningRow 1 7] = [1, 2, 1, 3, 1, 2, 1, 3]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsBanned",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t7_five_banned",
+        "statement": "SelfBanningRowsOpeningRunDeparture.IsBanned (SelfBanningRowsOpeningRunDeparture.selfBanningRow 3) 7 5 ∧ SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 7 = 8"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.even_not_div3_no_fourth_at_aligned_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 4 ≤ n), ∃ (x : n % 2 = 0), ∃ (x : n % 3 ≠ 0), ∃ (Q : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_no_sixth_at_aligned_nonvacuous",
+        "statement": "∃ (Q : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12) Q), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.row3_prefix",
+        "statement": "[SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 0, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 1, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 2, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 3, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 4, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 5, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 6, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 7, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 8, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 9, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 10, SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 11] = [3, 4, 5, 6, 3, 7, 4, 8, 3, 5, 6, 4]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isLeastEventualPeriod_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_fifth_at_aligned_nonvacuous",
+        "statement": "∃ (Q : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 12) Q), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.departure_eq_min_leastNonDivisor_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 3 ≤ n), ∃ (x : n ≠ 12), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.row_upper_bound_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 1 ≤ n), ∃ (_t : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod",
+          "SelfBanningRowsOpeningRunDeparture.IsEventualPeriod"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_dvd_nonvacuous",
+        "statement": "∃ (a : Nat → Nat), ∃ (L : Nat), ∃ (P : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsEventualPeriod a P), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.HasDepartureIndex"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_neg",
+        "statement": "¬SelfBanningRowsOpeningRunDeparture.HasDepartureIndex 3 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriodFrom_neg",
+        "statement": "¬SelfBanningRowsOpeningRunDeparture.IsEventualPeriodFrom (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 2 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_neg",
+        "statement": "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix 3 2 ≠ [3, 4]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_ge_nonvacuous",
+        "statement": "∃ (_l : List Nat), ∃ (_v : Nat), ∃ (_fuel : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.isBannedRev"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_not_banned_of_exists_nonvacuous",
+        "statement": "∃ (l : List Nat), ∃ (v : Nat), ∃ (fuel : Nat), ∃ (x : ∃ (w : Nat), v ≤ w ∧ w ≤ v + fuel ∧ SelfBanningRowsOpeningRunDeparture.isBannedRev l w w = false), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix 3 2 = [4, 3]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRow_spec_nonvacuous",
+        "statement": "∃ (_n : Nat), ∃ (_t : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsEventualPeriod",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriod_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.IsEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.departure_index_exact_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 3 ≤ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_periodic_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), ∃ (_t : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsBanned",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t9_five_not_banned",
+        "statement": "¬SelfBanningRowsOpeningRunDeparture.IsBanned (SelfBanningRowsOpeningRunDeparture.selfBanningRow 3) 9 5"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.leastNonDivisor",
+          "SelfBanningRowsOpeningRunDeparture.expectedDeparture"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisor_24_sep",
+        "statement": "SelfBanningRowsOpeningRunDeparture.leastNonDivisor 24 = 5 ∧ SelfBanningRowsOpeningRunDeparture.expectedDeparture 24 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.HasDepartureIndex"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.HasDepartureIndex 3 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_opening_four_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), ∃ (Q : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k)) Q), ∃ (s : Nat), ∃ (x : s < 4), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_eq_min_leastNonDivisor_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 3 ≤ n), ∃ (x : n ≠ 12), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_k_no_fifth_at_aligned_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 3 ≤ k), ∃ (Q : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (12 * k)) Q), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_neg",
+        "statement": "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev [1] 1 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isAlignedMultiple_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_prefix_iff_nonvacuous",
+        "statement": "∃ (_n : Nat), ∃ (_t : Nat), ∃ (_v : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.opening_run_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (s : Nat), ∃ (x : s ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.leastNonDivisor"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisor_neg",
+        "statement": "SelfBanningRowsOpeningRunDeparture.leastNonDivisor 24 ≠ 4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.expectedDeparture"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.expectedDeparture.eq_1",
+        "statement": "∀ (n : Nat), SelfBanningRowsOpeningRunDeparture.expectedDeparture n = if n = 12 then 5 else if n % 2 = 1 then 2 else if n % 3 ≠ 0 then 3 else 4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev [1] 1 1 = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.firstUnbannedRev"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_lt_banned_nonvacuous",
+        "statement": "∃ (l : List Nat), ∃ (v : Nat), ∃ (fuel : Nat), ∃ (w : Nat), ∃ (x : v ≤ w), ∃ (x : w < SelfBanningRowsOpeningRunDeparture.firstUnbannedRev l v fuel), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.eventually_periodic_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 1 ≤ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_periodic_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 1 ≤ n), ∃ (_t : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isAlignedMultiple_neg",
+        "statement": "¬SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_ge_nonvacuous",
+        "statement": "∃ (_n : Nat), ∃ (_d : Nat), ∃ (_f : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.twentyfour_no_fifth_at_aligned_nonvacuous",
+        "statement": "∃ (Q : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow 24) Q), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.row3_not_period_4",
+        "statement": "SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 (3 + 4) ≠ SelfBanningRowsOpeningRunDeparture.selfBanningRow 3 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.first_symbol_iff_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 1 ≤ n), ∃ (_t : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow 1 (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.isBannedRev"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.isBannedRev [1] 1 1 = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.isBannedRev"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_neg",
+        "statement": "SelfBanningRowsOpeningRunDeparture.isBannedRev [1] 1 1 ≠ false"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsEventualPeriod"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriod_neg",
+        "statement": "¬SelfBanningRowsOpeningRunDeparture.IsEventualPeriod (fun (t : Nat) => t) 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.isBannedRev"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.mem_of_isBannedRev_eq_true_nonvacuous",
+        "statement": "∃ (l : List Nat), ∃ (v : Nat), ∃ (rem : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.isBannedRev l v rem = true), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.six_mod_twelve_no_fifth_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), ∃ (x : k % 2 = 1), ∃ (Q : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow (6 * k)) Q), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_least_period_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_pos",
+        "statement": "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux 6 1 7 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_unique_nonvacuous",
+        "statement": "∃ (a : Nat → Nat), ∃ (L₁ : Nat), ∃ (L₂ : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L₁), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod a L₂), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_getElem_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (t : Nat), ∃ (j : Nat), ∃ (s : Nat), ∃ (x : j < (SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix n t).length), ∃ (x : s + j + 1 = t), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isLeastEventualPeriod_neg",
+        "statement": "¬SelfBanningRowsOpeningRunDeparture.IsLeastEventualPeriod (SelfBanningRowsOpeningRunDeparture.selfBanningRow 1) 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_neg",
+        "statement": "SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux 6 1 7 ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_neg",
+        "statement": "¬SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow 1 fun (x : Nat) => 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_periodic_nonvacuous",
+        "statement": "∃ (h : Nat), ∃ (x : 1 ≤ h), ∃ (_t : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_least_period_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 1 ≤ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_length_nonvacuous",
+        "statement": "∃ (_n : Nat), ∃ (_t : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_least_period_nonvacuous",
+        "statement": "∃ (h : Nat), ∃ (x : 1 ≤ h), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.row4_prefix",
+        "statement": "[SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 0, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 1, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 2, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 3, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 4, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 5, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 6, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 7, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 8, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 9, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 10, SelfBanningRowsOpeningRunDeparture.selfBanningRow 4 11] = [4, 5, 6, 7, 8, 4, 9, 5, 10, 6, 4, 7]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.odd_no_third_at_aligned_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (x : 3 ≤ n), ∃ (x : n % 2 = 1), ∃ (Q : Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsAlignedMultiple (SelfBanningRowsOpeningRunDeparture.selfBanningRow n) Q), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.row2_prefix",
+        "statement": "[SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 0, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 1, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 2, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 3, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 4, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 5, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 6, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 7, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 8, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 9, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 10, SelfBanningRowsOpeningRunDeparture.selfBanningRow 2 11] = [2, 3, 4, 2, 5, 3, 2, 4, 6, 2, 3, 5]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.expectedDeparture"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_neg",
+        "statement": "SelfBanningRowsOpeningRunDeparture.expectedDeparture 12 ≠ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_unique_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (a : Nat → Nat), ∃ (b : Nat → Nat), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n a), ∃ (x : SelfBanningRowsOpeningRunDeparture.IsSelfBanningRow n b), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SelfBanningRowsOpeningRunDeparture.IsBanned",
+          "SelfBanningRowsOpeningRunDeparture.selfBanningRow"
+        ],
+        "name": "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t4_three_not_banned",
+        "statement": "¬SelfBanningRowsOpeningRunDeparture.IsBanned (SelfBanningRowsOpeningRunDeparture.selfBanningRow 3) 4 3"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "7e8286301483a3944a4d59172336cfbad8431eab759f63a840e05cc2f13d4944"
+  },
+  "target": "SelfBanningRowsOpeningRunDeparture",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "SelfBanningRowsOpeningRunDeparture/Sanity.lean",
+  "source_doc": "/work/in/pod/lean/sources/report.md",
+  "source_files": 17,
+  "sources_sha256": "9d1d3648ab6b3dd17dc630b90a2c72d912722ddf37f6d503084e8bb660175e20",
+  "per_file_sha256": {
+    "SelfBanningRowsOpeningRunDeparture.lean": "486e7c4423136cea8a2f06a1601a60ea647b9a1db055513c9894bc6905c6e63e",
+    "SelfBanningRowsOpeningRunDeparture/Basic.lean": "ff64774abe9efa89b5eb81d38802b154c089ea99237eda58716b4b68594c37e6",
+    "SelfBanningRowsOpeningRunDeparture/CorridorBridge.lean": "7b7c50f68446d29cebf8e6345ac86d068bf544ed0f6f5bdd800da207a0da4731",
+    "SelfBanningRowsOpeningRunDeparture/Defs.lean": "86f93e24e1b92682befb02183587ad32e164b9860382e2b4e22ad377eb99e212",
+    "SelfBanningRowsOpeningRunDeparture/FiniteCases.lean": "6a64d90838a021b7b0aa6543d7a4a8e509af3355cb15e6f3bc3d21c2ad788b8b",
+    "SelfBanningRowsOpeningRunDeparture/FourthCorridor.lean": "7c6b5535123068b056435328ddbc4051a4b6e6a71ffa62a3027422c413e41fa0",
+    "SelfBanningRowsOpeningRunDeparture/FourthSymbol.lean": "6781022f7a9d93786921e177c9666d3b81e5d72aff330415cc239cfc1e016991",
+    "SelfBanningRowsOpeningRunDeparture/Periodicity.lean": "5f41bfaf3518ce5ce408af23a7325135cc3ea39def19c596afffd58e1e0fb8f1",
+    "SelfBanningRowsOpeningRunDeparture/Sanity.lean": "25a7b39558cd17f8afedec6f94631a1b809de48840b63912e5eec458b0a76344",
+    "SelfBanningRowsOpeningRunDeparture/SmallResidues.lean": "5d84db31af64235701ceca7cbfeb06bdc7f5a87bf1a316eca670bb924f66f658",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKBase.lean": "e454bda31ae8d8576ee690d7921286c1402a906636abf0f30c577935814e6e53",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKChecker.lean": "dcae6edb78779541fd7e8e08afcc34140f765421d35cb98db51b93540055eb57",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKEven.lean": "624ab45371653131cd7a5e859df5855a32c259f986d6c2ae8bdfebf6eeab9dec",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKOdd.lean": "2100e035f5c9f54bf5aeca36a62f7eb593627aab73826960881861c9984678f4",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": "072e26b209ec56281ff9b318abd83321eba51fba2fd74484bcec249ec602cf89",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKTables.lean": "8cc61eda7ac3cedfb54de665b274f433dcc143efd00f311b8273bb9b11632ca4",
+    "SelfBanningRowsOpeningRunDeparture/Verify.lean": "d0829f4069ccf416f3dfdb2b4d1b3c9c3be5e9ff84d1989bf02bf66e4a59c4d8"
+  },
+  "per_file_code_signatures": {
+    "SelfBanningRowsOpeningRunDeparture.lean": {
+      "code_sha256": "51b7601bb577f6f6e44b3b90ffa76718c28c60ccd5950f052c9b2792200248e5",
+      "code_lines": 16,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/Basic.lean": {
+      "code_sha256": "f4fdb119e55bbe2fba2f446ede6a6768bf62d4bbe1436bce7b7d15252ac8fa48",
+      "code_lines": 85,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/CorridorBridge.lean": {
+      "code_sha256": "af860707e69f008c60193935c49aa437cbca52eb506e25c3f217b704ad9603cf",
+      "code_lines": 762,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          40,
+          false,
+          "mod_doc"
+        ],
+        [
+          240,
+          false,
+          "mod_doc"
+        ],
+        [
+          637,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/Defs.lean": {
+      "code_sha256": "21651fc460636dca3adb71061856759cc8720576d8bf6af8e652cfd46b2738ca",
+      "code_lines": 281,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "mod_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/FiniteCases.lean": {
+      "code_sha256": "f74e2e178008fa671065d099639ee1f8df566877f3935c6f795801566508698d",
+      "code_lines": 314,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "mod_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "mod_doc"
+        ],
+        [
+          138,
+          false,
+          "mod_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/FourthCorridor.lean": {
+      "code_sha256": "e145405f1cf0ed6a67f0df884352c324e4b5b28880ed85bffb17c4f8b41d6d2c",
+      "code_lines": 923,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "mod_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "mod_doc"
+        ],
+        [
+          448,
+          false,
+          "mod_doc"
+        ],
+        [
+          758,
+          false,
+          "mod_doc"
+        ],
+        [
+          758,
+          false,
+          "decl_doc"
+        ],
+        [
+          775,
+          false,
+          "decl_doc"
+        ],
+        [
+          802,
+          false,
+          "decl_doc"
+        ],
+        [
+          807,
+          false,
+          "decl_doc"
+        ],
+        [
+          875,
+          false,
+          "decl_doc"
+        ],
+        [
+          908,
+          false,
+          "decl_doc"
+        ],
+        [
+          917,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/FourthSymbol.lean": {
+      "code_sha256": "bb09347fe31b6f751674fb87806fec048d69533e7fc87a64ce23dfa0af821381",
+      "code_lines": 2278,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          100,
+          false,
+          "mod_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "mod_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          661,
+          false,
+          "mod_doc"
+        ],
+        [
+          727,
+          false,
+          "decl_doc"
+        ],
+        [
+          822,
+          false,
+          "decl_doc"
+        ],
+        [
+          843,
+          false,
+          "decl_doc"
+        ],
+        [
+          860,
+          false,
+          "decl_doc"
+        ],
+        [
+          881,
+          false,
+          "mod_doc"
+        ],
+        [
+          881,
+          false,
+          "decl_doc"
+        ],
+        [
+          1193,
+          false,
+          "decl_doc"
+        ],
+        [
+          1255,
+          false,
+          "mod_doc"
+        ],
+        [
+          1255,
+          false,
+          "decl_doc"
+        ],
+        [
+          1360,
+          false,
+          "decl_doc"
+        ],
+        [
+          1536,
+          false,
+          "decl_doc"
+        ],
+        [
+          1551,
+          false,
+          "decl_doc"
+        ],
+        [
+          1565,
+          false,
+          "decl_doc"
+        ],
+        [
+          1607,
+          false,
+          "mod_doc"
+        ],
+        [
+          1811,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/Periodicity.lean": {
+      "code_sha256": "65c7003665a7880bd14ca5011db8ed2dd7aee653524a7a769a8f6464f59723c3",
+      "code_lines": 1211,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "mod_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "mod_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "mod_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          549,
+          false,
+          "decl_doc"
+        ],
+        [
+          582,
+          false,
+          "decl_doc"
+        ],
+        [
+          621,
+          false,
+          "mod_doc"
+        ],
+        [
+          621,
+          false,
+          "decl_doc"
+        ],
+        [
+          623,
+          false,
+          "decl_doc"
+        ],
+        [
+          625,
+          false,
+          "decl_doc"
+        ],
+        [
+          627,
+          false,
+          "decl_doc"
+        ],
+        [
+          630,
+          false,
+          "decl_doc"
+        ],
+        [
+          632,
+          false,
+          "decl_doc"
+        ],
+        [
+          716,
+          false,
+          "decl_doc"
+        ],
+        [
+          786,
+          false,
+          "decl_doc"
+        ],
+        [
+          946,
+          false,
+          "decl_doc"
+        ],
+        [
+          974,
+          false,
+          "decl_doc"
+        ],
+        [
+          992,
+          false,
+          "mod_doc"
+        ],
+        [
+          992,
+          false,
+          "decl_doc"
+        ],
+        [
+          995,
+          false,
+          "decl_doc"
+        ],
+        [
+          1174,
+          false,
+          "decl_doc"
+        ],
+        [
+          1183,
+          false,
+          "decl_doc"
+        ],
+        [
+          1186,
+          false,
+          "decl_doc"
+        ],
+        [
+          1191,
+          false,
+          "decl_doc"
+        ],
+        [
+          1202,
+          false,
+          "decl_doc"
+        ],
+        [
+          1205,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/Sanity.lean": {
+      "code_sha256": "b3ebd6c8635bf420075f09a57f6c9b0c4fdc7c4236469a635338b1f25d57ff7e",
+      "code_lines": 233,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          97,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/SmallResidues.lean": {
+      "code_sha256": "5f4d41b5b3bd2693231350314c547ec00cf16e36589729fda280de2e062c0f4e",
+      "code_lines": 1426,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "mod_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          625,
+          false,
+          "decl_doc"
+        ],
+        [
+          704,
+          false,
+          "decl_doc"
+        ],
+        [
+          847,
+          false,
+          "decl_doc"
+        ],
+        [
+          857,
+          false,
+          "mod_doc"
+        ],
+        [
+          857,
+          false,
+          "decl_doc"
+        ],
+        [
+          1065,
+          false,
+          "mod_doc"
+        ],
+        [
+          1419,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKBase.lean": {
+      "code_sha256": "1bdb12bd035c25aa057fe35d0f27fb37d38cfbe7edf4cf5f30c55b9c4278d071",
+      "code_lines": 460,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ],
+        [
+          73,
+          false,
+          "mod_doc"
+        ],
+        [
+          148,
+          false,
+          "mod_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "mod_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          358,
+          false,
+          "decl_doc"
+        ],
+        [
+          377,
+          false,
+          "decl_doc"
+        ],
+        [
+          412,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKChecker.lean": {
+      "code_sha256": "327cbd6fd107547398c18c6be4067fa57bca2d87dbb82e197f79b5dfb9e66f68",
+      "code_lines": 1427,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          122,
+          false,
+          "mod_doc"
+        ],
+        [
+          411,
+          false,
+          "mod_doc"
+        ],
+        [
+          781,
+          false,
+          "mod_doc"
+        ],
+        [
+          1000,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKEven.lean": {
+      "code_sha256": "d7d2d8a276c199c995584d28df65f4e0e97e74735e0df7305118424737aa9341",
+      "code_lines": 98,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKOdd.lean": {
+      "code_sha256": "5ff75efe2abd56d1b0f5ef2cf4778a06330179e53bdaa87345f71c722c4c7187",
+      "code_lines": 99,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": {
+      "code_sha256": "165d0b197f4d809c89cf9337c438dc8cb11ca2411d9045cb63755cd89e9032a3",
+      "code_lines": 876,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "mod_doc"
+        ],
+        [
+          243,
+          false,
+          "mod_doc"
+        ],
+        [
+          438,
+          false,
+          "mod_doc"
+        ],
+        [
+          574,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKTables.lean": {
+      "code_sha256": "aac8d8f08bfaf060fc2ad5a3bf3d8eb1ab558d1f5a3d0004ac2ba99945838db4",
+      "code_lines": 20,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/Verify.lean": {
+      "code_sha256": "2d29c4f06e55ec13fd8a48ffbf3d8b49c4c06c26f5950e6fb0314f568759f7af",
+      "code_lines": 45,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "0e00e8d2a3c69e405e4cc772c2aaecb7d8c2fccd1425cc7ef8cc9e4ae5502a89",
+    "lakefile.toml": "02f963082e2144933e9b1e6efa01bc30b1b137552f81d2432fd922cf3853dd71"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row1_prefix",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row2_prefix",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_prefix",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row4_prefix",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t3_three_banned",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t4_three_not_banned",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t7_five_banned",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t9_five_not_banned",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_samples",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisor_24_sep",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_not_period_4",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isAlignedMultiple_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isAlignedMultiple_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriodFrom_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriodFrom_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isLeastEventualPeriod_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isLeastEventualPeriod_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriod_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriod_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisor_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.exists_not_mem_range_aux_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_eq_min_leastNonDivisor_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_ge_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_lt_banned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_not_banned_of_exists_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_unique_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_eq_true_iff_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_prefix_iff_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_unique_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_ge_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.mem_of_isBannedRev_eq_true_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_getElem_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_length_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRow_spec_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.departure_index_exact_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.departure_eq_min_leastNonDivisor_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.opening_run_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row_upper_bound_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.eventually_periodic_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_dvd_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_unique_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.exists_aligned_multiple_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_eq_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.first_symbol_iff_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_periodic_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_least_period_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_periodic_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_least_period_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_periodic_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_least_period_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.odd_no_third_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.even_not_div3_no_fourth_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_opening_four_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.six_mod_twelve_no_fifth_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_k_no_fifth_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.twentyfour_no_fifth_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_fifth_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_no_sixth_at_aligned_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 38,
+    "positive_tests": 19,
+    "negative_tests": 16,
+    "errors": []
+  },
+  "blind_spec": null
+}

@@ -1,0 +1,60 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import SelfBanningRowsOpeningRunDeparture.Basic
+
+/-!
+# SelfBanningRowsOpeningRunDeparture Verification Entrypoint
+
+Every compared theorem in `Challenge.lean` and every `Spec` theorem exported by this library has
+its axiom footprint printed below and restricted to `{propext, Classical.choice, Quot.sound}`
+(`allow_native_decide: false`).
+-/
+
+#print axioms SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix_length
+#print axioms SelfBanningRowsOpeningRunDeparture.selfBanningRevPrefix_getElem
+#print axioms SelfBanningRowsOpeningRunDeparture.isBannedRev_eq_true_iff
+#print axioms SelfBanningRowsOpeningRunDeparture.isBannedRev_prefix_iff
+#print axioms SelfBanningRowsOpeningRunDeparture.firstUnbannedRev_ge
+#print axioms SelfBanningRowsOpeningRunDeparture.firstUnbannedRev_lt_banned
+#print axioms SelfBanningRowsOpeningRunDeparture.firstUnbannedRev_not_banned_of_exists
+#print axioms SelfBanningRowsOpeningRunDeparture.mem_of_isBannedRev_eq_true
+#print axioms SelfBanningRowsOpeningRunDeparture.exists_not_mem_range_aux
+#print axioms SelfBanningRowsOpeningRunDeparture.selfBanningRow_spec
+#print axioms SelfBanningRowsOpeningRunDeparture.isSelfBanningRow_unique
+#print axioms SelfBanningRowsOpeningRunDeparture.hasDepartureIndex_unique
+#print axioms SelfBanningRowsOpeningRunDeparture.leastNonDivisorAux_ge
+#print axioms SelfBanningRowsOpeningRunDeparture.expectedDeparture_eq_min_leastNonDivisor
+#print axioms SelfBanningRowsOpeningRunDeparture.opening_run
+#print axioms SelfBanningRowsOpeningRunDeparture.first_symbol_iff
+#print axioms SelfBanningRowsOpeningRunDeparture.row_upper_bound
+#print axioms SelfBanningRowsOpeningRunDeparture.eventually_periodic
+#print axioms SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_dvd
+#print axioms SelfBanningRowsOpeningRunDeparture.leastEventualPeriod_unique
+#print axioms SelfBanningRowsOpeningRunDeparture.exists_aligned_multiple
+#print axioms SelfBanningRowsOpeningRunDeparture.alignedMultiple_eq
+#print axioms SelfBanningRowsOpeningRunDeparture.row_one_purely_periodic
+#print axioms SelfBanningRowsOpeningRunDeparture.row_two_purely_periodic
+#print axioms SelfBanningRowsOpeningRunDeparture.second_symbol_iff
+#print axioms SelfBanningRowsOpeningRunDeparture.rowProj_two_periodic
+#print axioms SelfBanningRowsOpeningRunDeparture.rowProj_two_least_period
+#print axioms SelfBanningRowsOpeningRunDeparture.third_symbol_iff
+#print axioms SelfBanningRowsOpeningRunDeparture.rowProj_three_periodic
+#print axioms SelfBanningRowsOpeningRunDeparture.rowProj_three_least_period
+#print axioms SelfBanningRowsOpeningRunDeparture.fourth_symbol_iff
+#print axioms SelfBanningRowsOpeningRunDeparture.rowProj_four_periodic
+#print axioms SelfBanningRowsOpeningRunDeparture.rowProj_four_least_period
+#print axioms SelfBanningRowsOpeningRunDeparture.odd_no_third_at_aligned
+#print axioms SelfBanningRowsOpeningRunDeparture.even_not_div3_no_fourth_at_aligned
+#print axioms SelfBanningRowsOpeningRunDeparture.alignedMultiple_opening_four
+#print axioms SelfBanningRowsOpeningRunDeparture.six_mod_twelve_no_fifth
+#print axioms SelfBanningRowsOpeningRunDeparture.twelve_k_no_fifth_at_aligned
+#print axioms SelfBanningRowsOpeningRunDeparture.twelve_fifth_at_aligned
+#print axioms SelfBanningRowsOpeningRunDeparture.twelve_no_sixth_at_aligned
+#print axioms SelfBanningRowsOpeningRunDeparture.twentyfour_no_fifth_at_aligned
+#print axioms SelfBanningRowsOpeningRunDeparture.departure_index_exact
+#print axioms SelfBanningRowsOpeningRunDeparture.departure_eq_min_leastNonDivisor
