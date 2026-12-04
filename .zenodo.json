@@ -27,6 +27,11 @@
       "identifier": "https://mathdiscoveries.org/results/self-banning-rows-opening-run-departure",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "10.7151/dmgt.1642",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

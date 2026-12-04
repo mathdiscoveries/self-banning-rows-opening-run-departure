@@ -24,6 +24,16 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/self-banning-rows-opening-run-departure."
+  - title: "The S-packing chromatic number of a graph"
+    authors:
+      - "W. Goddard"
+      - "H. Xu"
+    id: "https://doi.org/10.7151/dmgt.1642"
+    type: paper
+    location: "Discuss. Math. Graph Theory 32 (2012), 795–806"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition of S-packing colouring, density bound on the infinite path, and characterization of chi_S(P_inf) <= 3."
 
 related_formalizations: []
 
