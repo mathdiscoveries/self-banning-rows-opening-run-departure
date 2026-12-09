@@ -10,9 +10,10 @@ public import SelfBanningRowsOpeningRunDeparture.TwelveKBase
 /-!
 # Verified Pure-Kernel 2D Fourier–Motzkin Symbolic Checker (`TwelveKReflect`)
 
-Implements a self-contained, zero-float, pure-`Int` 2D Fourier–Motzkin decision procedure
-over `(m, t) ∈ ℤ²` (representing `k = 2*m + parity` and block index `t`) and proves its
-soundness directly against `occ4Cf` and `IsBIter12` from `TwelveKBase`.
+Implements a self-contained, zero-float, pure-`Int` 2D Fourier–Motzkin unsatisfiability
+checker (sound, though not complete over all integer linear systems) over `(m, t) ∈ ℤ²`
+(representing `k = 2*m + parity` and block index `t`) and proves its soundness directly
+against `occ4Cf` and `IsBIter12` from `TwelveKBase`.
 
 This lets `TwelveKEven.lean` (34 regimes), `TwelveKOdd.lean` (35 regimes), and
 `TwelveKTerminal.lean` (4+4 terminal upper-envelope groups) consist solely of compact

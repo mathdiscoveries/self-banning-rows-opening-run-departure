@@ -29,7 +29,17 @@
       "resource_type": "other"
     },
     {
-      "identifier": "10.7151/dmgt.1642",
+      "identifier": "https://oeis.org/A398589",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://oeis.org/A007978",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.7151/dmgt.1642",
       "relation": "references",
       "resource_type": "publication-article"
     }

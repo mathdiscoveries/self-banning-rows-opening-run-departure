@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Self-banning rows (OEIS A398589): the periodic part replays the opening run n, n+1, ... for exactly 2, 3 or 4 terms, according as n is odd, even but not divisible by 3, or divisible by 6 (all n >= 3 except n = 12)"
-  description: "For each integer n >= 1, row n of the self-banning triangle (OEIS A398589) sets a_n(0) = n and a_n(t) to the least integer v >= n not occurring among a_n(max(0, t-v)), ..., a_n(t-1). This pure core Lean 4 formalization (zero Mathlib imports, zero sorry, zero native_decide, standard axioms only) proves that every row n >= 1 satisfies a_n(t) <= (n+1)^2 and is eventually periodic, rows n = 1 and 2 are purely periodic with least periods 4 and 36, the 1- through 4-symbol projections have exact least periods P_1, P_2, P_3, P_4, and for every n >= 3 the opening-run departure index s_0(n) is well-defined and equals 2 (n odd), 3 (n even, 3 not dividing n), 4 (6 dividing n, n != 12), and 5 (n = 12), equivalently min(m(n), 4) for all n >= 3 with n != 12. Companion page: https://mathdiscoveries.org/results/self-banning-rows-opening-run-departure"
+  description: "For each integer n >= 1, row n of the self-banning triangle (OEIS A398589) sets a_n(0) = n and a_n(t) to the least integer v >= n not occurring among a_n(max(0, t-v)), ..., a_n(t-1). This pure core Lean 4 formalization (zero Mathlib imports, zero sorry, zero native_decide, standard axioms only) proves that every row n >= 1 satisfies a_n(t) <= (n+1)^2 and is eventually periodic, rows n = 1 and 2 are purely periodic with least periods 4 and 36, exact least projection periods hold for 1 and 2 symbols (all n >= 1), 3 symbols (positive even n), and 4 symbols (positive multiples of 6), and for every n >= 3 the opening-run departure index s_0(n) is well-defined and equals 2 (n odd), 3 (n even, 3 not dividing n), 4 (6 dividing n, n != 12), and 5 (n = 12), equivalently min(m(n), 4) for n >= 3, n != 12. Companion page: https://mathdiscoveries.org/results/self-banning-rows-opening-run-departure"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -12,7 +12,7 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05A05"]
+  msc2020: ["05A05", "11B37", "05C15"]
 
 sources:
   - title: "Self-banning rows (OEIS A398589): the periodic part replays the opening run n, n+1, ... for exactly 2, 3 or 4 terms, according as n is odd, even but not divisible by 3, or divisible by 6 (all n >= 3 except n = 12)"
@@ -24,6 +24,24 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/self-banning-rows-opening-run-departure."
+  - title: "Self-banning irregular triangle"
+    authors:
+      - "J. B. Weinstein"
+    id: "https://oeis.org/A398589"
+    type: other
+    location: "https://oeis.org/A398589"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Originating OEIS entry (A398589, rev. 33, Sep 27 2026; read in full) posing the self-banning triangle and supplying the definition of row n formalized as IsSelfBanningRow and selfBanningRow, noting pure periodicity for rows 0-2 and row 3 preperiod 47 and period 32."
+  - title: "Least non-divisor of n"
+    authors:
+      - "J. Shallit"
+    id: "https://oeis.org/A007978"
+    type: other
+    location: "https://oeis.org/A007978"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "OEIS entry (A007978, rev. 67, Oct 19 2026; read in full) supplying the least positive non-divisor function m(n) formalized as leastNonDivisor in departure_eq_min_leastNonDivisor and expectedDeparture_eq_min_leastNonDivisor."
   - title: "The S-packing chromatic number of a graph"
     authors:
       - "W. Goddard"
@@ -33,9 +51,15 @@ sources:
     location: "Discuss. Math. Graph Theory 32 (2012), 795–806"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition of S-packing colouring, density bound on the infinite path, and characterization of chi_S(P_inf) <= 3."
+    note: "Related graph-colouring context discussed in Section 6 of the companion paper (read in full): shifting v >= n to colour v - n + 1 views row n as a greedy first-fit S_n-packing colouring on the one-way infinite path for S_n = (n, n+1, ...). S-packing colouring, density bounds, and chi_S(P_inf) <= 3 are not defined or used in this Lean formalization."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/levzzz5154/open-problems-lean"
+    relationship: independent
+    note: "Prior public Lean 4 module SelfBanning (commit 5fac952e5e) formalizing initial_ramp, row_bounded, row_le_four_mul (a_n(t) <= 4n), minimum_iff, block_second_iff, square_dvd_period, pure_iff (n <= 2), not_purely_periodic (n >= 3), and no_late_ramp (s_0(n) <= n). This package gives an independent pure-core (zero-Mathlib) formalization extending to exact opening-run departure indices s_0(n) for all n >= 3 (including the exception n = 12)."
+  - id: "https://github.com/the-omega-institute/trureturing/pull/11864"
+    relationship: independent
+    note: "Prior public Lean 4 proof (PR 11864, merged 2026-10-01) establishing eventual periodicity of every OEIS A398589 row. This package proves eventual periodicity independently in pure-core Lean 4 and determines the exact departure index s_0(n) for all n >= 3."
 
 status:
   scope: "Pure core Lean 4 (zero Mathlib imports) formalization (zero sorry, zero native_decide, standard axioms only)."
@@ -48,14 +72,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, SelfBanningRowsOpeningRunDeparture/Verify.lean, and local specification comparison recorded in SelfBanningRowsOpeningRunDeparture/receipt.json) and Comparator configuration for Palomar submission; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build, Verify.lean, and local specification comparison recorded in SelfBanningRowsOpeningRunDeparture/receipt.json). An earlier version was registered as PALOMAR-2026-12-03-000038; external Palomar Comparator re-verification of this updated revision takes place in the Palomar submission pipeline and no external Palomar execution receipt for this revision is pinned in this repository."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build, SelfBanningRowsOpeningRunDeparture/Verify.lean axiom checks, and local specification comparison recorded in SelfBanningRowsOpeningRunDeparture/receipt.json). An earlier version was registered in the Palomar Registry as PALOMAR-2026-12-03-000038; external Palomar Comparator re-verification and automated editorial review of this updated revision await submission in the Palomar pipeline (no external Palomar Comparator execution receipt covering this revision is pinned in this repository). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -63,8 +87,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated review)"
-  notes: "Checked via SelfBanningRowsOpeningRunDeparture/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked locally via SelfBanningRowsOpeningRunDeparture/Verify.lean (320 public theorems and lemmas explicitly listed across the library import closure; zero sorry, zero native_decide, standard axioms only) and local specification comparison recorded in SelfBanningRowsOpeningRunDeparture/receipt.json. An earlier version was registered in the Palomar Registry as PALOMAR-2026-12-03-000038; independent external Palomar Comparator re-verification and editorial review of this updated revision are pending in the Palomar submission pipeline (no external Palomar execution receipt for this revision is pinned here). An automated statement-fidelity assessment mapped all 30 formal Lean theorem statements, 15 public definitions, domain/quantifier guards, and non-vacuity witnesses against their informal mathematical statements; the pinned SelfBanningRowsOpeningRunDeparture/fidelity.json records the claim-mapping ledger, witness references, and footgun signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SelfBanningRowsOpeningRunDeparture"

@@ -1,0 +1,56 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "e2ac6a79cc164ae0351e02733b482593562b932ae8fcb3e6e1a91cdfd7cc040c",
+      "source_lines": 25,
+      "reader_sha256": "05acf32c99aa95772f94dfad0bb3a382b87061aa43b3d19516fbcdbe0a98cbdc",
+      "reader_lines": 27,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean",
+      "source_sha256": "b6cbfac84997a01aaeef6e5a0e142b83260eb65f40c6dbdc9b1bb3d5ee625408",
+      "source_lines": 965,
+      "reader_sha256": "b6cbfac84997a01aaeef6e5a0e142b83260eb65f40c6dbdc9b1bb3d5ee625408",
+      "reader_lines": 965,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "072e26b209ec56281ff9b318abd83321eba51fba2fd74484bcec249ec602cf89"
+    },
+    {
+      "path": "SelfBanningRowsOpeningRunDeparture/Verify.lean",
+      "source_sha256": "bfe2edc21484c49cb9052fce2838c926a8ba09c825ab41d87cc165cdbef5c222",
+      "source_lines": 341,
+      "reader_sha256": "bfe2edc21484c49cb9052fce2838c926a8ba09c825ab41d87cc165cdbef5c222",
+      "reader_lines": 341,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b715d361a2fe80dde21d56d97bbad3552cd4d219ac9646d12d7f319fceae5c68"
+    },
+    {
+      "path": "SelfBanningRowsOpeningRunDeparture/fidelity.json",
+      "source_sha256": "ea3ea47ca9887bc1e87fb0bcdccc4d9890600e06be607447a4e376fda56bbc4b",
+      "source_lines": 491,
+      "reader_sha256": "1aa4f55172894efb5861929cc89d718bc8290aa2f791756071cb85c74f611ee6",
+      "reader_lines": 430,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "SelfBanningRowsOpeningRunDeparture/receipt.json",
+      "source_sha256": "38c12383a1a97e745f2690f66f569755b9ffdfdc6102c564e3ee2331dbe54f37",
+      "source_lines": 3326,
+      "reader_sha256": "3bb6d03340198123110283529aabbe7848583a7c9e6fbaf0c3d9dacd75674e27",
+      "reader_lines": 3217,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "check-lean-receipt.json",
+      "source_sha256": "38c12383a1a97e745f2690f66f569755b9ffdfdc6102c564e3ee2331dbe54f37",
+      "source_lines": 3326,
+      "reader_sha256": "3bb6d03340198123110283529aabbe7848583a7c9e6fbaf0c3d9dacd75674e27",
+      "reader_lines": 3217,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}
