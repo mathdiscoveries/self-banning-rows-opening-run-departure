@@ -52,6 +52,51 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Related graph-colouring context discussed in Section 6 of the companion paper (read in full): shifting v >= n to colour v - n + 1 views row n as a greedy first-fit S_n-packing colouring on the one-way infinite path for S_n = (n, n+1, ...). S-packing colouring, density bounds, and chi_S(P_inf) <= 3 are not defined or used in this Lean formalization."
+  - title: "Repeat [1,2,1,3]"
+    authors:
+      - "R. Cestnik"
+    id: "https://oeis.org/A364447"
+    type: other
+    location: "OEIS entry A364447 (rev. 44, Sep 10 2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "OEIS entry A364447 (rev. 44, Sep 10 2026; read in full): row 1 repeats [1,2,1,3] with period 4 (formalized in row_one_purely_periodic)."
+  - title: "Row 2 of the self-banning triangle"
+    authors:
+      - "J. B. Weinstein"
+    id: "https://oeis.org/A399708"
+    type: other
+    location: "OEIS entry A399708 (rev. 15, Sep 15 2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "OEIS entry A399708 (rev. 15, Sep 15 2026; read in full): row 2 has period 36 (formalized in row_two_purely_periodic)."
+  - title: "Row 3 of the self-banning triangle"
+    authors:
+      - "J. B. Weinstein"
+    id: "https://oeis.org/A399709"
+    type: other
+    location: "OEIS entry A399709 (rev. 10, Sep 15 2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "OEIS entry A399709 (rev. 10, Sep 15 2026; read in full): row 3 has preperiodic block 47 and period 32 (Table 1 of the companion paper)."
+  - title: "open-problems-lean (module SelfBanning)"
+    authors:
+      - "levzzz5154"
+    id: "https://github.com/levzzz5154/open-problems-lean"
+    type: other
+    location: "GitHub repository, module SelfBanning (commit 5fac952e5e)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior public Lean 4 theorems on A398589 (read in full): initial_ramp, block_second_iff, row_bounded, row_le_four_mul, square_dvd_period, pure_iff, no_late_ramp, not_purely_periodic."
+  - title: "Prove eventual periodicity of every OEIS A398589 row"
+    authors:
+      - "The Omega Institute"
+    id: "https://github.com/the-omega-institute/trureturing/pull/11864"
+    type: other
+    location: "trureturing pull request 11864 (merged 2026-10-01)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior public Lean 4 proof of eventual periodicity (B = k(k+2), read in full) leaving non-pure-periodicity (k > 2) and period/preperiod formulas open."
 
 related_formalizations:
   - id: "https://github.com/levzzz5154/open-problems-lean"
@@ -88,7 +133,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via SelfBanningRowsOpeningRunDeparture/Verify.lean (320 public theorems and lemmas explicitly listed across the library import closure; zero sorry, zero native_decide, standard axioms only) and local specification comparison recorded in SelfBanningRowsOpeningRunDeparture/receipt.json. An earlier version was registered in the Palomar Registry as PALOMAR-2026-12-03-000038; independent external Palomar Comparator re-verification and editorial review of this updated revision are pending in the Palomar submission pipeline (no external Palomar execution receipt for this revision is pinned here). An automated statement-fidelity assessment mapped all 30 formal Lean theorem statements, 15 public definitions, domain/quantifier guards, and non-vacuity witnesses against their informal mathematical statements; the pinned SelfBanningRowsOpeningRunDeparture/fidelity.json records the claim-mapping ledger, witness references, and footgun signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via SelfBanningRowsOpeningRunDeparture/Verify.lean (320 public theorems and lemmas explicitly listed across the library import closure; zero sorry, zero native_decide, standard axioms only) and local specification comparison recorded in SelfBanningRowsOpeningRunDeparture/receipt.json. An earlier version was registered in the Palomar Registry as PALOMAR-2026-12-03-000038; independent external Palomar Comparator re-verification and editorial review of this updated revision are pending in the Palomar submission pipeline (no external Palomar execution receipt for this revision is pinned here). An automated statement-fidelity assessment mapped all 30 formal Lean theorem statements, 15 public definitions, domain/quantifier guards, and hypothesis-satisfiability checks against their informal mathematical statements; the pinned SelfBanningRowsOpeningRunDeparture/fidelity.json records the claim-mapping ledger, check references, and footgun signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SelfBanningRowsOpeningRunDeparture"

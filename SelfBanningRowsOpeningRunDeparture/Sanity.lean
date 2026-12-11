@@ -9,11 +9,11 @@ public import SelfBanningRowsOpeningRunDeparture.Defs
 public import SelfBanningRowsOpeningRunDeparture.Basic
 
 /-!
-# Sanity & Non-Vacuity Tests (`Sanity`) for `Challenge`
+# Sanity & Hypothesis-Satisfiability Checks (`Sanity`) for `Challenge`
 
-Concrete pure-kernel positive, negative, and non-vacuity checks verifying that every
+Concrete pure-kernel positive, negative, and hypothesis-satisfiability checks verifying that every
 specification predicate and helper in `Challenge.lean` (`Defs.lean`) agrees with OEIS A398589
-and is non-vacuously inhabited, with zero `sorry`, zero `axiom`, zero `native_decide`, and
+and has satisfiable hypotheses, with zero `sorry`, zero `axiom`, zero `native_decide`, and
 zero Mathlib dependencies.
 
 Generated and checked by AI systems.
@@ -76,7 +76,7 @@ theorem row3_t9_five_not_banned : ¬ IsBanned (selfBanningRow 3) 9 5 := by
   have hs : s = 4 ∨ s = 5 ∨ s = 6 ∨ s = 7 ∨ s = 8 := by omega
   rcases hs with rfl | rfl | rfl | rfl | rfl <;> exact absurd hval (by decide)
 
-/-- Non-vacuity and separation checks for `expectedDeparture` and `leastNonDivisor`. -/
+/-- Value and separation checks for `expectedDeparture` and `leastNonDivisor`. -/
 theorem expectedDeparture_samples :
     expectedDeparture 3 = 2 ∧
     expectedDeparture 4 = 3 ∧
@@ -156,7 +156,7 @@ theorem expectedDeparture_neg : expectedDeparture 12 ≠ 4 := by decide
 theorem rowProj_pos : rowProj 3 2 0 = 3 := rfl
 theorem rowProj_neg : rowProj 3 2 2 ≠ 5 := by decide
 
-/-! ### 3. Kernel-bound non-vacuity witnesses for every `Spec` theorem -/
+/-! ### 3. Kernel-bound hypothesis-satisfiability checks for every `Spec` theorem -/
 
 theorem exists_not_mem_range_aux_nonvacuous :
     ∃ (k : Nat), ∃ (l : List Nat), ∃ (_v : Nat), ∃ (_ : l.length ≤ k), True :=
@@ -219,7 +219,7 @@ theorem selfBanningRow_spec_nonvacuous :
     ∃ (_n : Nat), ∃ (_t : Nat), True :=
   ⟨1, 0, trivial⟩
 
-/-! ### 4. Kernel-bound non-vacuity witnesses for `Challenge.lean` compared theorems -/
+/-! ### 4. Kernel-bound hypothesis-satisfiability checks for `Challenge.lean` compared theorems -/
 
 theorem departure_index_exact_nonvacuous :
     ∃ (n : Nat), ∃ (_ : 3 ≤ n), True :=

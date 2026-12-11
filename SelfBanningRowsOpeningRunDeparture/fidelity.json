@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "SelfBanningRowsOpeningRunDeparture",
   "spec_module": "Challenge",
-  "sources_sha256": "5c29f0d5eb992adcc0b9137a905de79df4d586964e92c42fdbdaf7abc909ab0d",
+  "sources_sha256": "78679bd79e82f495080b673790608bbb45a413f9949175b61021c4204d31b2e0",
   "claims": [
     {
       "claim_id": "C01",
@@ -425,6 +425,5 @@
   ],
   "external_hypotheses": [],
   "verdict": "PASS",
-  "blocking_reds": 0,
-  "shipped_source_files": 17
+  "blocking_reds": 0
 }
