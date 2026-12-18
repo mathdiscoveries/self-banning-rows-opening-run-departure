@@ -12,13 +12,17 @@ public import SelfBanningRowsOpeningRunDeparture.TwelveKBase
 
 Implements a self-contained, zero-float, pure-`Int` 2D Fourier–Motzkin unsatisfiability
 checker (sound, though not complete over all integer linear systems) over `(m, t) ∈ ℤ²`
-(representing `k = 2*m + parity` and block index `t`) and proves its soundness directly
-against `occ4Cf` and `IsBIter12` from `TwelveKBase`.
+(representing `k = 2*m + parity` and block index `t`), together with CPS branching combinators
+and symbolic soundness for `fourthCorridorVInt` from `TwelveKBase`.
 
-This lets `TwelveKEven.lean` (34 regimes), `TwelveKOdd.lean` (35 regimes), and
-`TwelveKTerminal.lean` (4+4 terminal upper-envelope groups) consist solely of compact
-declarative tables verified in pure Lean 4 kernel `decide` (zero `native_decide`,
-zero `sorry`, zero `axiom`, zero Mathlib).
+Occupancy and backward-iteration soundness against `occ4Cf` and `IsBIter12` is established on
+top of this layer in `TwelveKChecker.lean`, whose `merge_of_chain_and_terminal` theorem
+requires both the regime-chain check (`checkRegimeChain`) and the terminal-group check
+(`checkTerminalR`) to succeed. `TwelveKTables.lean` invokes `merge_of_chain_and_terminal`
+using the declarative regime and terminal upper-envelope tables in `TwelveKEven.lean`
+(34 regimes and 4 terminal groups: `even_valid`, `term_even_ok`) and `TwelveKOdd.lean`
+(35 regimes and 4 terminal groups: `odd_valid`, `term_odd_ok`), all verified in pure Lean 4
+kernel `decide` (zero `native_decide`, zero `sorry`, zero `axiom`, zero Mathlib).
 
 Generated and checked by AI systems.
 -/

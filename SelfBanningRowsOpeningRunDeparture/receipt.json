@@ -67,52 +67,64 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 36,
+    "total_claims": 38,
     "exact_lean_claims": 30,
-    "lean_coverage_pct": 83.3,
+    "lean_coverage_pct": 78.9,
     "counts_by_fidelity": {
       "exact": 30,
       "weaker": 0,
       "different": 0,
-      "unformalized": 6
+      "unformalized": 8
     },
     "errors": [],
     "unformalized_claims": [
       {
-        "claim_id": "C31",
+        "claim_id": "third_symbol_count",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Report §8 leaves the frequency calculation in Proposition 3.3 outside the comparison. For n = 2h, the missing step is to count h occurrences of n + 2 in each of the 2h + 1 segments of a full P₃ period, giving n(n+1)/2. C19 and C20 state the shift and its minimality only."
+        "outside_lean_barrier": "For n = 2h with h ≥ 1, third_symbol_iff gives a pointwise criterion and the two rowProj_three theorems fix P₃. A count still needs to sum that criterion over 0 ≤ t < P₃, giving h occupied rows per segment in 2h+1 segments. No compared statement gives this cardinality."
       },
       {
-        "claim_id": "C32",
+        "claim_id": "fourth_symbol_count",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Report §8 leaves the count in Theorem 4.5 outside the comparison. For n = 6k the missing statement must count exactly c = 2k occurrences of n + 3 in each of R = (6k + 1)(3k + 1) groups in a full P₄ period and identify cR with the binomial coefficient. C21 and C22 state periodicity and minimality only."
+        "outside_lean_barrier": "For n = 6k with k ≥ 1, fourth_symbol_iff and isFourthPos_iff_exists_fourthTime describe positions. The P₄ comparisons give period and minimality. Counting c = 2k uses in each of (6k+1)(3k+1) groups of a period and identifying their product with the binomial coefficient is a separate cardinality claim outside the comparison."
       },
       {
-        "claim_id": "C33",
+        "claim_id": "fifth_first_empty_12k",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The available endpoint bounds at 3k(36k+7) allow earlier equality. First extinction requires the actual right trajectory through the 27 even and 29 odd regimes of §6.4 and the small cases, or an equivalent proof of strict separation up to the penultimate step. The compared theorem only excludes an aligned symbol."
+        "outside_lean_barrier": "At J = 3k(36k+7), twelve_k_merge_345 and twelve_k_merge_ge6 supply occ4Cf iterates with R_end ≤ L_end and a corridor bound. bIter12_mono gives the reverse inequality from −1 ≤ 4. FiniteCases.lean lines 90–107 check the common endpoints for k = 3, 4, 5. The comparison rules out aligned recurrence. First emptiness also needs strict separation at every earlier generation, equivalently separation at J−1 using persistence of equality. That sharpness assertion is absent."
       },
       {
-        "claim_id": "C34",
+        "claim_id": "fifth_first_empty_24",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Report §§7–8 place the exact row 24 depth outside the comparison. C28 excludes 28 at offset 4. To obtain first extinction, the two gap-29 backward trajectories from −1 and 4 over the period-73125 word must remain distinct through step 467 and agree at step 468."
+        "outside_lean_barrier": "FiniteCases.lean lines 185–197 use merge24_L and merge24_R with gap 29. The exponents [8,7,6,4,2] give 468 steps from −1 and 4, both ending at −13651. This proves merger by 468 for the exclusion of 28. The comparison omits the endpoint equations and the strict separation through step 467 needed for first emptiness."
       },
       {
-        "claim_id": "C35",
+        "claim_id": "fifth_forward_12",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Report §§7–8 leave the row 12 return count in the forward trace. C29 gives the value 16 at aligned offset 4. The missing statement must link the gap-17 greedy steps starting at time 4 over the period-5915 lower word to the return at time 5919 after exactly 341 uses."
+        "outside_lean_barrier": "FiniteCases.lean lines 268–350 give twelve_sym16_iff modulo 5915 and the five-symbol period hpure5. With opening_run these give 16 at 4 and 5919, and twelve_fifth_at_aligned gives the aligned value. Establishing exactly 341 forward advances requires counting uses of 16 in 4 < t ≤ 5919 or indexing the greedy iterates. This count is absent from the comparison."
       },
       {
-        "claim_id": "C36",
+        "claim_id": "sixth_first_empty_12",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Report §§7–8 leave the row 12 merger coordinates in the backward trace. C30 excludes 17 at aligned offset 5. The missing statement must evaluate the gap-18 inverse map over the five-symbol word from both −1 and 5 and show that the fifth iterates both equal −92."
+        "outside_lean_barrier": "For row 12, FiniteCases.lean lines 354–355 prove merge12_L and merge12_R at gap 18. The exponents [2,0] give five steps from −1 and 5, both ending at −92. Lines 371–375 use both results for twelve_no_sixth_at_aligned. Only strict separation for 0 ≤ j < 5 and standalone comparison of the already checked coordinates remain outside this part of the claim."
+      },
+      {
+        "claim_id": "full_row_12",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "The four-symbol least period and the five-symbol period 5915 concern projections. The aligned comparisons fix entries 12 through 16 and exclude 17 at offset 5. A full-row period of 5915 from 2820 with earliest threshold 2820 needs a full recurrence and a boundary mismatch. The exact replacement 18 also needs a value check. These full-row assertions are outside the comparison."
+      },
+      {
+        "claim_id": "full_row_24",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "The four-symbol least period is 73125 and aligned offsets 0 through 3 replay. The gap-29 merger excludes 28 at offset 4. Proving full-row repetition with period 73125 from 134500, minimality of that threshold and the exact replacement 39 requires control of the remaining symbols and the last mismatch. None is supplied by the projected period or aligned exclusion."
       }
     ]
   },
@@ -120,7 +132,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "SelfBanningRowsOpeningRunDeparture/Sanity.lean",
   "source_files": 17,
-  "sources_sha256": "78679bd79e82f495080b673790608bbb45a413f9949175b61021c4204d31b2e0",
+  "sources_sha256": "18cfe8a9eb115f3ed8fbfb5efa9b2f0098d57212e00911c08e61297c67153c21",
   "per_file_sha256": {
     "SelfBanningRowsOpeningRunDeparture.lean": "486e7c4423136cea8a2f06a1601a60ea647b9a1db055513c9894bc6905c6e63e",
     "SelfBanningRowsOpeningRunDeparture/Basic.lean": "ff64774abe9efa89b5eb81d38802b154c089ea99237eda58716b4b68594c37e6",
@@ -136,7 +148,7 @@
     "SelfBanningRowsOpeningRunDeparture/TwelveKChecker.lean": "dcae6edb78779541fd7e8e08afcc34140f765421d35cb98db51b93540055eb57",
     "SelfBanningRowsOpeningRunDeparture/TwelveKEven.lean": "624ab45371653131cd7a5e859df5855a32c259f986d6c2ae8bdfebf6eeab9dec",
     "SelfBanningRowsOpeningRunDeparture/TwelveKOdd.lean": "2100e035f5c9f54bf5aeca36a62f7eb593627aab73826960881861c9984678f4",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": "b6cbfac84997a01aaeef6e5a0e142b83260eb65f40c6dbdc9b1bb3d5ee625408",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": "afcd644ab0f3537b5678db0c3adea72ebcb5c1b2251864fe21b1299763005468",
     "SelfBanningRowsOpeningRunDeparture/TwelveKTables.lean": "8cc61eda7ac3cedfb54de665b274f433dcc143efd00f311b8273bb9b11632ca4",
     "SelfBanningRowsOpeningRunDeparture/Verify.lean": "bfe2edc21484c49cb9052fce2838c926a8ba09c825ab41d87cc165cdbef5c222"
   },
@@ -156,7 +168,7 @@
     "SelfBanningRowsOpeningRunDeparture/TwelveKChecker.lean": "dcae6edb78779541fd7e8e08afcc34140f765421d35cb98db51b93540055eb57",
     "SelfBanningRowsOpeningRunDeparture/TwelveKEven.lean": "624ab45371653131cd7a5e859df5855a32c259f986d6c2ae8bdfebf6eeab9dec",
     "SelfBanningRowsOpeningRunDeparture/TwelveKOdd.lean": "2100e035f5c9f54bf5aeca36a62f7eb593627aab73826960881861c9984678f4",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": "b6cbfac84997a01aaeef6e5a0e142b83260eb65f40c6dbdc9b1bb3d5ee625408",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": "afcd644ab0f3537b5678db0c3adea72ebcb5c1b2251864fe21b1299763005468",
     "SelfBanningRowsOpeningRunDeparture/TwelveKTables.lean": "8cc61eda7ac3cedfb54de665b274f433dcc143efd00f311b8273bb9b11632ca4",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "0e00e8d2a3c69e405e4cc772c2aaecb7d8c2fccd1425cc7ef8cc9e4ae5502a89"
