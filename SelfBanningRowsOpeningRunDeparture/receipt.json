@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "SelfBanningRowsOpeningRunDeparture/Verify.lean",
-  "declarations_verified": 320,
-  "axioms_stdout_sha256": "ec9aeea2d62b8f50edf26f4f97937661555783d87be82502c422e04e054745d2",
+  "print_axioms_statements": 320,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -68,17 +67,1484 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 30,
+    "total_claims": 36,
     "exact_lean_claims": 30,
-    "lean_coverage_pct": 100.0,
+    "lean_coverage_pct": 83.3,
     "counts_by_fidelity": {
       "exact": 30,
       "weaker": 0,
       "different": 0,
-      "unformalized": 0
+      "unformalized": 6
     },
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "C31",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "Report §8 leaves the frequency calculation in Proposition 3.3 outside the comparison. For n = 2h, the missing step is to count h occurrences of n + 2 in each of the 2h + 1 segments of a full P₃ period, giving n(n+1)/2. C19 and C20 state the shift and its minimality only."
+      },
+      {
+        "claim_id": "C32",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "Report §8 leaves the count in Theorem 4.5 outside the comparison. For n = 6k the missing statement must count exactly c = 2k occurrences of n + 3 in each of R = (6k + 1)(3k + 1) groups in a full P₄ period and identify cR with the binomial coefficient. C21 and C22 state periodicity and minimality only."
+      },
+      {
+        "claim_id": "C33",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "The available endpoint bounds at 3k(36k+7) allow earlier equality. First extinction requires the actual right trajectory through the 27 even and 29 odd regimes of §6.4 and the small cases, or an equivalent proof of strict separation up to the penultimate step. The compared theorem only excludes an aligned symbol."
+      },
+      {
+        "claim_id": "C34",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "Report §§7–8 place the exact row 24 depth outside the comparison. C28 excludes 28 at offset 4. To obtain first extinction, the two gap-29 backward trajectories from −1 and 4 over the period-73125 word must remain distinct through step 467 and agree at step 468."
+      },
+      {
+        "claim_id": "C35",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "Report §§7–8 leave the row 12 return count in the forward trace. C29 gives the value 16 at aligned offset 4. The missing statement must link the gap-17 greedy steps starting at time 4 over the period-5915 lower word to the return at time 5919 after exactly 341 uses."
+      },
+      {
+        "claim_id": "C36",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "Report §§7–8 leave the row 12 merger coordinates in the backward trace. C30 excludes 17 at aligned offset 5. The missing statement must evaluate the gap-18 inverse map over the five-symbol word from both −1 and 5 and show that the fifth iterates both equal −92."
+      }
+    ]
+  },
+  "target": "SelfBanningRowsOpeningRunDeparture",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "SelfBanningRowsOpeningRunDeparture/Sanity.lean",
+  "source_files": 17,
+  "sources_sha256": "78679bd79e82f495080b673790608bbb45a413f9949175b61021c4204d31b2e0",
+  "per_file_sha256": {
+    "SelfBanningRowsOpeningRunDeparture.lean": "486e7c4423136cea8a2f06a1601a60ea647b9a1db055513c9894bc6905c6e63e",
+    "SelfBanningRowsOpeningRunDeparture/Basic.lean": "ff64774abe9efa89b5eb81d38802b154c089ea99237eda58716b4b68594c37e6",
+    "SelfBanningRowsOpeningRunDeparture/CorridorBridge.lean": "7b7c50f68446d29cebf8e6345ac86d068bf544ed0f6f5bdd800da207a0da4731",
+    "SelfBanningRowsOpeningRunDeparture/Defs.lean": "86f93e24e1b92682befb02183587ad32e164b9860382e2b4e22ad377eb99e212",
+    "SelfBanningRowsOpeningRunDeparture/FiniteCases.lean": "6a64d90838a021b7b0aa6543d7a4a8e509af3355cb15e6f3bc3d21c2ad788b8b",
+    "SelfBanningRowsOpeningRunDeparture/FourthCorridor.lean": "7c6b5535123068b056435328ddbc4051a4b6e6a71ffa62a3027422c413e41fa0",
+    "SelfBanningRowsOpeningRunDeparture/FourthSymbol.lean": "6781022f7a9d93786921e177c9666d3b81e5d72aff330415cc239cfc1e016991",
+    "SelfBanningRowsOpeningRunDeparture/Periodicity.lean": "5f41bfaf3518ce5ce408af23a7325135cc3ea39def19c596afffd58e1e0fb8f1",
+    "SelfBanningRowsOpeningRunDeparture/Sanity.lean": "d4271c5c2e8a7ad6bf8e0b0eb4e2fe18ddfc34343e18c5a0f964a415b3811af0",
+    "SelfBanningRowsOpeningRunDeparture/SmallResidues.lean": "5d84db31af64235701ceca7cbfeb06bdc7f5a87bf1a316eca670bb924f66f658",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKBase.lean": "e454bda31ae8d8576ee690d7921286c1402a906636abf0f30c577935814e6e53",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKChecker.lean": "dcae6edb78779541fd7e8e08afcc34140f765421d35cb98db51b93540055eb57",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKEven.lean": "624ab45371653131cd7a5e859df5855a32c259f986d6c2ae8bdfebf6eeab9dec",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKOdd.lean": "2100e035f5c9f54bf5aeca36a62f7eb593627aab73826960881861c9984678f4",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": "b6cbfac84997a01aaeef6e5a0e142b83260eb65f40c6dbdc9b1bb3d5ee625408",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKTables.lean": "8cc61eda7ac3cedfb54de665b274f433dcc143efd00f311b8273bb9b11632ca4",
+    "SelfBanningRowsOpeningRunDeparture/Verify.lean": "bfe2edc21484c49cb9052fce2838c926a8ba09c825ab41d87cc165cdbef5c222"
+  },
+  "inputs_sha256": {
+    "SelfBanningRowsOpeningRunDeparture/Verify.lean": "bfe2edc21484c49cb9052fce2838c926a8ba09c825ab41d87cc165cdbef5c222",
+    "SelfBanningRowsOpeningRunDeparture.lean": "486e7c4423136cea8a2f06a1601a60ea647b9a1db055513c9894bc6905c6e63e",
+    "SelfBanningRowsOpeningRunDeparture/Basic.lean": "ff64774abe9efa89b5eb81d38802b154c089ea99237eda58716b4b68594c37e6",
+    "SelfBanningRowsOpeningRunDeparture/CorridorBridge.lean": "7b7c50f68446d29cebf8e6345ac86d068bf544ed0f6f5bdd800da207a0da4731",
+    "SelfBanningRowsOpeningRunDeparture/Defs.lean": "86f93e24e1b92682befb02183587ad32e164b9860382e2b4e22ad377eb99e212",
+    "SelfBanningRowsOpeningRunDeparture/FiniteCases.lean": "6a64d90838a021b7b0aa6543d7a4a8e509af3355cb15e6f3bc3d21c2ad788b8b",
+    "SelfBanningRowsOpeningRunDeparture/FourthCorridor.lean": "7c6b5535123068b056435328ddbc4051a4b6e6a71ffa62a3027422c413e41fa0",
+    "SelfBanningRowsOpeningRunDeparture/FourthSymbol.lean": "6781022f7a9d93786921e177c9666d3b81e5d72aff330415cc239cfc1e016991",
+    "SelfBanningRowsOpeningRunDeparture/Periodicity.lean": "5f41bfaf3518ce5ce408af23a7325135cc3ea39def19c596afffd58e1e0fb8f1",
+    "SelfBanningRowsOpeningRunDeparture/Sanity.lean": "d4271c5c2e8a7ad6bf8e0b0eb4e2fe18ddfc34343e18c5a0f964a415b3811af0",
+    "SelfBanningRowsOpeningRunDeparture/SmallResidues.lean": "5d84db31af64235701ceca7cbfeb06bdc7f5a87bf1a316eca670bb924f66f658",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKBase.lean": "e454bda31ae8d8576ee690d7921286c1402a906636abf0f30c577935814e6e53",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKChecker.lean": "dcae6edb78779541fd7e8e08afcc34140f765421d35cb98db51b93540055eb57",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKEven.lean": "624ab45371653131cd7a5e859df5855a32c259f986d6c2ae8bdfebf6eeab9dec",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKOdd.lean": "2100e035f5c9f54bf5aeca36a62f7eb593627aab73826960881861c9984678f4",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": "b6cbfac84997a01aaeef6e5a0e142b83260eb65f40c6dbdc9b1bb3d5ee625408",
+    "SelfBanningRowsOpeningRunDeparture/TwelveKTables.lean": "8cc61eda7ac3cedfb54de665b274f433dcc143efd00f311b8273bb9b11632ca4",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "0e00e8d2a3c69e405e4cc772c2aaecb7d8c2fccd1425cc7ef8cc9e4ae5502a89"
+  },
+  "per_file_code_signatures": {
+    "SelfBanningRowsOpeningRunDeparture.lean": {
+      "code_sha256": "51b7601bb577f6f6e44b3b90ffa76718c28c60ccd5950f052c9b2792200248e5",
+      "code_lines": 16,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/Basic.lean": {
+      "code_sha256": "f4fdb119e55bbe2fba2f446ede6a6768bf62d4bbe1436bce7b7d15252ac8fa48",
+      "code_lines": 85,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/CorridorBridge.lean": {
+      "code_sha256": "af860707e69f008c60193935c49aa437cbca52eb506e25c3f217b704ad9603cf",
+      "code_lines": 762,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          40,
+          false,
+          "mod_doc"
+        ],
+        [
+          240,
+          false,
+          "mod_doc"
+        ],
+        [
+          637,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/Defs.lean": {
+      "code_sha256": "21651fc460636dca3adb71061856759cc8720576d8bf6af8e652cfd46b2738ca",
+      "code_lines": 281,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "mod_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/FiniteCases.lean": {
+      "code_sha256": "f74e2e178008fa671065d099639ee1f8df566877f3935c6f795801566508698d",
+      "code_lines": 314,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "mod_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "mod_doc"
+        ],
+        [
+          138,
+          false,
+          "mod_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/FourthCorridor.lean": {
+      "code_sha256": "e145405f1cf0ed6a67f0df884352c324e4b5b28880ed85bffb17c4f8b41d6d2c",
+      "code_lines": 923,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "mod_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "mod_doc"
+        ],
+        [
+          448,
+          false,
+          "mod_doc"
+        ],
+        [
+          758,
+          false,
+          "mod_doc"
+        ],
+        [
+          758,
+          false,
+          "decl_doc"
+        ],
+        [
+          775,
+          false,
+          "decl_doc"
+        ],
+        [
+          802,
+          false,
+          "decl_doc"
+        ],
+        [
+          807,
+          false,
+          "decl_doc"
+        ],
+        [
+          875,
+          false,
+          "decl_doc"
+        ],
+        [
+          908,
+          false,
+          "decl_doc"
+        ],
+        [
+          917,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/FourthSymbol.lean": {
+      "code_sha256": "bb09347fe31b6f751674fb87806fec048d69533e7fc87a64ce23dfa0af821381",
+      "code_lines": 2278,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          100,
+          false,
+          "mod_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "mod_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          661,
+          false,
+          "mod_doc"
+        ],
+        [
+          727,
+          false,
+          "decl_doc"
+        ],
+        [
+          822,
+          false,
+          "decl_doc"
+        ],
+        [
+          843,
+          false,
+          "decl_doc"
+        ],
+        [
+          860,
+          false,
+          "decl_doc"
+        ],
+        [
+          881,
+          false,
+          "mod_doc"
+        ],
+        [
+          881,
+          false,
+          "decl_doc"
+        ],
+        [
+          1193,
+          false,
+          "decl_doc"
+        ],
+        [
+          1255,
+          false,
+          "mod_doc"
+        ],
+        [
+          1255,
+          false,
+          "decl_doc"
+        ],
+        [
+          1360,
+          false,
+          "decl_doc"
+        ],
+        [
+          1536,
+          false,
+          "decl_doc"
+        ],
+        [
+          1551,
+          false,
+          "decl_doc"
+        ],
+        [
+          1565,
+          false,
+          "decl_doc"
+        ],
+        [
+          1607,
+          false,
+          "mod_doc"
+        ],
+        [
+          1811,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/Periodicity.lean": {
+      "code_sha256": "65c7003665a7880bd14ca5011db8ed2dd7aee653524a7a769a8f6464f59723c3",
+      "code_lines": 1211,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "mod_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "mod_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "mod_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          549,
+          false,
+          "decl_doc"
+        ],
+        [
+          582,
+          false,
+          "decl_doc"
+        ],
+        [
+          621,
+          false,
+          "mod_doc"
+        ],
+        [
+          621,
+          false,
+          "decl_doc"
+        ],
+        [
+          623,
+          false,
+          "decl_doc"
+        ],
+        [
+          625,
+          false,
+          "decl_doc"
+        ],
+        [
+          627,
+          false,
+          "decl_doc"
+        ],
+        [
+          630,
+          false,
+          "decl_doc"
+        ],
+        [
+          632,
+          false,
+          "decl_doc"
+        ],
+        [
+          716,
+          false,
+          "decl_doc"
+        ],
+        [
+          786,
+          false,
+          "decl_doc"
+        ],
+        [
+          946,
+          false,
+          "decl_doc"
+        ],
+        [
+          974,
+          false,
+          "decl_doc"
+        ],
+        [
+          992,
+          false,
+          "mod_doc"
+        ],
+        [
+          992,
+          false,
+          "decl_doc"
+        ],
+        [
+          995,
+          false,
+          "decl_doc"
+        ],
+        [
+          1174,
+          false,
+          "decl_doc"
+        ],
+        [
+          1183,
+          false,
+          "decl_doc"
+        ],
+        [
+          1186,
+          false,
+          "decl_doc"
+        ],
+        [
+          1191,
+          false,
+          "decl_doc"
+        ],
+        [
+          1202,
+          false,
+          "decl_doc"
+        ],
+        [
+          1205,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/Sanity.lean": {
+      "code_sha256": "b3ebd6c8635bf420075f09a57f6c9b0c4fdc7c4236469a635338b1f25d57ff7e",
+      "code_lines": 233,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          97,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/SmallResidues.lean": {
+      "code_sha256": "5f4d41b5b3bd2693231350314c547ec00cf16e36589729fda280de2e062c0f4e",
+      "code_lines": 1426,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "mod_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          625,
+          false,
+          "decl_doc"
+        ],
+        [
+          704,
+          false,
+          "decl_doc"
+        ],
+        [
+          847,
+          false,
+          "decl_doc"
+        ],
+        [
+          857,
+          false,
+          "mod_doc"
+        ],
+        [
+          857,
+          false,
+          "decl_doc"
+        ],
+        [
+          1065,
+          false,
+          "mod_doc"
+        ],
+        [
+          1419,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKBase.lean": {
+      "code_sha256": "1bdb12bd035c25aa057fe35d0f27fb37d38cfbe7edf4cf5f30c55b9c4278d071",
+      "code_lines": 460,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ],
+        [
+          73,
+          false,
+          "mod_doc"
+        ],
+        [
+          148,
+          false,
+          "mod_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "mod_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          358,
+          false,
+          "decl_doc"
+        ],
+        [
+          377,
+          false,
+          "decl_doc"
+        ],
+        [
+          412,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKChecker.lean": {
+      "code_sha256": "327cbd6fd107547398c18c6be4067fa57bca2d87dbb82e197f79b5dfb9e66f68",
+      "code_lines": 1427,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          122,
+          false,
+          "mod_doc"
+        ],
+        [
+          411,
+          false,
+          "mod_doc"
+        ],
+        [
+          781,
+          false,
+          "mod_doc"
+        ],
+        [
+          1000,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKEven.lean": {
+      "code_sha256": "d7d2d8a276c199c995584d28df65f4e0e97e74735e0df7305118424737aa9341",
+      "code_lines": 98,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKOdd.lean": {
+      "code_sha256": "5ff75efe2abd56d1b0f5ef2cf4778a06330179e53bdaa87345f71c722c4c7187",
+      "code_lines": 99,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": {
+      "code_sha256": "165d0b197f4d809c89cf9337c438dc8cb11ca2411d9045cb63755cd89e9032a3",
+      "code_lines": 876,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "mod_doc"
+        ],
+        [
+          243,
+          false,
+          "mod_doc"
+        ],
+        [
+          438,
+          false,
+          "mod_doc"
+        ],
+        [
+          574,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/TwelveKTables.lean": {
+      "code_sha256": "aac8d8f08bfaf060fc2ad5a3bf3d8eb1ab558d1f5a3d0004ac2ba99945838db4",
+      "code_lines": 20,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SelfBanningRowsOpeningRunDeparture/Verify.lean": {
+      "code_sha256": "615df90821d1d074ac87c343c61fbf72f5514f98f7a270027fed55e140a58989",
+      "code_lines": 322,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "0e00e8d2a3c69e405e4cc772c2aaecb7d8c2fccd1425cc7ef8cc9e4ae5502a89",
+    "lakefile.toml": "02f963082e2144933e9b1e6efa01bc30b1b137552f81d2432fd922cf3853dd71"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t3_three_banned",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriodFrom_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.exists_aligned_multiple_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_eq_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_samples",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_unique_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_eq_true_iff_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.exists_not_mem_range_aux_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row1_prefix",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t7_five_banned",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.even_not_div3_no_fourth_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_no_sixth_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_prefix",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isLeastEventualPeriod_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_fifth_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.departure_eq_min_leastNonDivisor_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row_upper_bound_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_dvd_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriodFrom_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_ge_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_not_banned_of_exists_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRow_spec_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriod_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.departure_index_exact_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_periodic_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t9_five_not_banned",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisor_24_sep",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_opening_four_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_eq_min_leastNonDivisor_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_k_no_fifth_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isAlignedMultiple_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_prefix_iff_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.opening_run_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisor_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_lt_banned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.eventually_periodic_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_periodic_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isAlignedMultiple_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_ge_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.twentyfour_no_fifth_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_not_period_4",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.first_symbol_iff_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriod_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.mem_of_isBannedRev_eq_true_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.six_mod_twelve_no_fifth_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_least_period_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_pos",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_unique_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_getElem_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isLeastEventualPeriod_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_periodic_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_least_period_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_length_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_least_period_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row4_prefix",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.odd_no_third_at_aligned_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row2_prefix",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_neg",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_unique_nonvacuous",
+      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t4_three_not_banned"
+    ],
+    "nonvacuous_witnesses": 29,
+    "positive_tests": 23,
+    "negative_tests": 16,
     "errors": []
   },
+  "declarations_verified": 320,
+  "axioms_stdout_sha256": "ec9aeea2d62b8f50edf26f4f97937661555783d87be82502c422e04e054745d2",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1837,1432 +3303,5 @@
         "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_neg"
       ]
     }
-  },
-  "target": "SelfBanningRowsOpeningRunDeparture",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "SelfBanningRowsOpeningRunDeparture/Sanity.lean",
-  "source_files": 17,
-  "sources_sha256": "78679bd79e82f495080b673790608bbb45a413f9949175b61021c4204d31b2e0",
-  "per_file_sha256": {
-    "SelfBanningRowsOpeningRunDeparture.lean": "486e7c4423136cea8a2f06a1601a60ea647b9a1db055513c9894bc6905c6e63e",
-    "SelfBanningRowsOpeningRunDeparture/Basic.lean": "ff64774abe9efa89b5eb81d38802b154c089ea99237eda58716b4b68594c37e6",
-    "SelfBanningRowsOpeningRunDeparture/CorridorBridge.lean": "7b7c50f68446d29cebf8e6345ac86d068bf544ed0f6f5bdd800da207a0da4731",
-    "SelfBanningRowsOpeningRunDeparture/Defs.lean": "86f93e24e1b92682befb02183587ad32e164b9860382e2b4e22ad377eb99e212",
-    "SelfBanningRowsOpeningRunDeparture/FiniteCases.lean": "6a64d90838a021b7b0aa6543d7a4a8e509af3355cb15e6f3bc3d21c2ad788b8b",
-    "SelfBanningRowsOpeningRunDeparture/FourthCorridor.lean": "7c6b5535123068b056435328ddbc4051a4b6e6a71ffa62a3027422c413e41fa0",
-    "SelfBanningRowsOpeningRunDeparture/FourthSymbol.lean": "6781022f7a9d93786921e177c9666d3b81e5d72aff330415cc239cfc1e016991",
-    "SelfBanningRowsOpeningRunDeparture/Periodicity.lean": "5f41bfaf3518ce5ce408af23a7325135cc3ea39def19c596afffd58e1e0fb8f1",
-    "SelfBanningRowsOpeningRunDeparture/Sanity.lean": "d4271c5c2e8a7ad6bf8e0b0eb4e2fe18ddfc34343e18c5a0f964a415b3811af0",
-    "SelfBanningRowsOpeningRunDeparture/SmallResidues.lean": "5d84db31af64235701ceca7cbfeb06bdc7f5a87bf1a316eca670bb924f66f658",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKBase.lean": "e454bda31ae8d8576ee690d7921286c1402a906636abf0f30c577935814e6e53",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKChecker.lean": "dcae6edb78779541fd7e8e08afcc34140f765421d35cb98db51b93540055eb57",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKEven.lean": "624ab45371653131cd7a5e859df5855a32c259f986d6c2ae8bdfebf6eeab9dec",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKOdd.lean": "2100e035f5c9f54bf5aeca36a62f7eb593627aab73826960881861c9984678f4",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": "b6cbfac84997a01aaeef6e5a0e142b83260eb65f40c6dbdc9b1bb3d5ee625408",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKTables.lean": "8cc61eda7ac3cedfb54de665b274f433dcc143efd00f311b8273bb9b11632ca4",
-    "SelfBanningRowsOpeningRunDeparture/Verify.lean": "bfe2edc21484c49cb9052fce2838c926a8ba09c825ab41d87cc165cdbef5c222"
-  },
-  "inputs_sha256": {
-    "SelfBanningRowsOpeningRunDeparture/Verify.lean": "bfe2edc21484c49cb9052fce2838c926a8ba09c825ab41d87cc165cdbef5c222",
-    "SelfBanningRowsOpeningRunDeparture.lean": "486e7c4423136cea8a2f06a1601a60ea647b9a1db055513c9894bc6905c6e63e",
-    "SelfBanningRowsOpeningRunDeparture/Basic.lean": "ff64774abe9efa89b5eb81d38802b154c089ea99237eda58716b4b68594c37e6",
-    "SelfBanningRowsOpeningRunDeparture/CorridorBridge.lean": "7b7c50f68446d29cebf8e6345ac86d068bf544ed0f6f5bdd800da207a0da4731",
-    "SelfBanningRowsOpeningRunDeparture/Defs.lean": "86f93e24e1b92682befb02183587ad32e164b9860382e2b4e22ad377eb99e212",
-    "SelfBanningRowsOpeningRunDeparture/FiniteCases.lean": "6a64d90838a021b7b0aa6543d7a4a8e509af3355cb15e6f3bc3d21c2ad788b8b",
-    "SelfBanningRowsOpeningRunDeparture/FourthCorridor.lean": "7c6b5535123068b056435328ddbc4051a4b6e6a71ffa62a3027422c413e41fa0",
-    "SelfBanningRowsOpeningRunDeparture/FourthSymbol.lean": "6781022f7a9d93786921e177c9666d3b81e5d72aff330415cc239cfc1e016991",
-    "SelfBanningRowsOpeningRunDeparture/Periodicity.lean": "5f41bfaf3518ce5ce408af23a7325135cc3ea39def19c596afffd58e1e0fb8f1",
-    "SelfBanningRowsOpeningRunDeparture/Sanity.lean": "d4271c5c2e8a7ad6bf8e0b0eb4e2fe18ddfc34343e18c5a0f964a415b3811af0",
-    "SelfBanningRowsOpeningRunDeparture/SmallResidues.lean": "5d84db31af64235701ceca7cbfeb06bdc7f5a87bf1a316eca670bb924f66f658",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKBase.lean": "e454bda31ae8d8576ee690d7921286c1402a906636abf0f30c577935814e6e53",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKChecker.lean": "dcae6edb78779541fd7e8e08afcc34140f765421d35cb98db51b93540055eb57",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKEven.lean": "624ab45371653131cd7a5e859df5855a32c259f986d6c2ae8bdfebf6eeab9dec",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKOdd.lean": "2100e035f5c9f54bf5aeca36a62f7eb593627aab73826960881861c9984678f4",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": "b6cbfac84997a01aaeef6e5a0e142b83260eb65f40c6dbdc9b1bb3d5ee625408",
-    "SelfBanningRowsOpeningRunDeparture/TwelveKTables.lean": "8cc61eda7ac3cedfb54de665b274f433dcc143efd00f311b8273bb9b11632ca4",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "0e00e8d2a3c69e405e4cc772c2aaecb7d8c2fccd1425cc7ef8cc9e4ae5502a89"
-  },
-  "per_file_code_signatures": {
-    "SelfBanningRowsOpeningRunDeparture.lean": {
-      "code_sha256": "51b7601bb577f6f6e44b3b90ffa76718c28c60ccd5950f052c9b2792200248e5",
-      "code_lines": 16,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/Basic.lean": {
-      "code_sha256": "f4fdb119e55bbe2fba2f446ede6a6768bf62d4bbe1436bce7b7d15252ac8fa48",
-      "code_lines": 85,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/CorridorBridge.lean": {
-      "code_sha256": "af860707e69f008c60193935c49aa437cbca52eb506e25c3f217b704ad9603cf",
-      "code_lines": 762,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          40,
-          false,
-          "mod_doc"
-        ],
-        [
-          240,
-          false,
-          "mod_doc"
-        ],
-        [
-          637,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/Defs.lean": {
-      "code_sha256": "21651fc460636dca3adb71061856759cc8720576d8bf6af8e652cfd46b2738ca",
-      "code_lines": 281,
-      "doc_slots": [
-        [
-          1,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "decl_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "mod_doc"
-        ],
-        [
-          172,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          211,
-          false,
-          "decl_doc"
-        ],
-        [
-          227,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/FiniteCases.lean": {
-      "code_sha256": "f74e2e178008fa671065d099639ee1f8df566877f3935c6f795801566508698d",
-      "code_lines": 314,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          60,
-          false,
-          "mod_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "mod_doc"
-        ],
-        [
-          138,
-          false,
-          "mod_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          152,
-          false,
-          "mod_doc"
-        ],
-        [
-          271,
-          false,
-          "decl_doc"
-        ],
-        [
-          295,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/FourthCorridor.lean": {
-      "code_sha256": "e145405f1cf0ed6a67f0df884352c324e4b5b28880ed85bffb17c4f8b41d6d2c",
-      "code_lines": 923,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "mod_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "mod_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "mod_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ],
-        [
-          296,
-          false,
-          "decl_doc"
-        ],
-        [
-          307,
-          false,
-          "mod_doc"
-        ],
-        [
-          448,
-          false,
-          "mod_doc"
-        ],
-        [
-          758,
-          false,
-          "mod_doc"
-        ],
-        [
-          758,
-          false,
-          "decl_doc"
-        ],
-        [
-          775,
-          false,
-          "decl_doc"
-        ],
-        [
-          802,
-          false,
-          "decl_doc"
-        ],
-        [
-          807,
-          false,
-          "decl_doc"
-        ],
-        [
-          875,
-          false,
-          "decl_doc"
-        ],
-        [
-          908,
-          false,
-          "decl_doc"
-        ],
-        [
-          917,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/FourthSymbol.lean": {
-      "code_sha256": "bb09347fe31b6f751674fb87806fec048d69533e7fc87a64ce23dfa0af821381",
-      "code_lines": 2278,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "mod_doc"
-        ],
-        [
-          100,
-          false,
-          "mod_doc"
-        ],
-        [
-          230,
-          false,
-          "decl_doc"
-        ],
-        [
-          241,
-          false,
-          "decl_doc"
-        ],
-        [
-          249,
-          false,
-          "decl_doc"
-        ],
-        [
-          282,
-          false,
-          "mod_doc"
-        ],
-        [
-          282,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "decl_doc"
-        ],
-        [
-          286,
-          false,
-          "decl_doc"
-        ],
-        [
-          289,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          294,
-          false,
-          "decl_doc"
-        ],
-        [
-          296,
-          false,
-          "decl_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          565,
-          false,
-          "decl_doc"
-        ],
-        [
-          661,
-          false,
-          "mod_doc"
-        ],
-        [
-          727,
-          false,
-          "decl_doc"
-        ],
-        [
-          822,
-          false,
-          "decl_doc"
-        ],
-        [
-          843,
-          false,
-          "decl_doc"
-        ],
-        [
-          860,
-          false,
-          "decl_doc"
-        ],
-        [
-          881,
-          false,
-          "mod_doc"
-        ],
-        [
-          881,
-          false,
-          "decl_doc"
-        ],
-        [
-          1193,
-          false,
-          "decl_doc"
-        ],
-        [
-          1255,
-          false,
-          "mod_doc"
-        ],
-        [
-          1255,
-          false,
-          "decl_doc"
-        ],
-        [
-          1360,
-          false,
-          "decl_doc"
-        ],
-        [
-          1536,
-          false,
-          "decl_doc"
-        ],
-        [
-          1551,
-          false,
-          "decl_doc"
-        ],
-        [
-          1565,
-          false,
-          "decl_doc"
-        ],
-        [
-          1607,
-          false,
-          "mod_doc"
-        ],
-        [
-          1811,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/Periodicity.lean": {
-      "code_sha256": "65c7003665a7880bd14ca5011db8ed2dd7aee653524a7a769a8f6464f59723c3",
-      "code_lines": 1211,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          38,
-          false,
-          "mod_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "mod_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          98,
-          false,
-          "mod_doc"
-        ],
-        [
-          159,
-          false,
-          "decl_doc"
-        ],
-        [
-          253,
-          false,
-          "mod_doc"
-        ],
-        [
-          253,
-          false,
-          "decl_doc"
-        ],
-        [
-          265,
-          false,
-          "decl_doc"
-        ],
-        [
-          282,
-          false,
-          "decl_doc"
-        ],
-        [
-          326,
-          false,
-          "decl_doc"
-        ],
-        [
-          391,
-          false,
-          "decl_doc"
-        ],
-        [
-          414,
-          false,
-          "decl_doc"
-        ],
-        [
-          422,
-          false,
-          "mod_doc"
-        ],
-        [
-          422,
-          false,
-          "decl_doc"
-        ],
-        [
-          549,
-          false,
-          "decl_doc"
-        ],
-        [
-          582,
-          false,
-          "decl_doc"
-        ],
-        [
-          621,
-          false,
-          "mod_doc"
-        ],
-        [
-          621,
-          false,
-          "decl_doc"
-        ],
-        [
-          623,
-          false,
-          "decl_doc"
-        ],
-        [
-          625,
-          false,
-          "decl_doc"
-        ],
-        [
-          627,
-          false,
-          "decl_doc"
-        ],
-        [
-          630,
-          false,
-          "decl_doc"
-        ],
-        [
-          632,
-          false,
-          "decl_doc"
-        ],
-        [
-          716,
-          false,
-          "decl_doc"
-        ],
-        [
-          786,
-          false,
-          "decl_doc"
-        ],
-        [
-          946,
-          false,
-          "decl_doc"
-        ],
-        [
-          974,
-          false,
-          "decl_doc"
-        ],
-        [
-          992,
-          false,
-          "mod_doc"
-        ],
-        [
-          992,
-          false,
-          "decl_doc"
-        ],
-        [
-          995,
-          false,
-          "decl_doc"
-        ],
-        [
-          1174,
-          false,
-          "decl_doc"
-        ],
-        [
-          1183,
-          false,
-          "decl_doc"
-        ],
-        [
-          1186,
-          false,
-          "decl_doc"
-        ],
-        [
-          1191,
-          false,
-          "decl_doc"
-        ],
-        [
-          1202,
-          false,
-          "decl_doc"
-        ],
-        [
-          1205,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/Sanity.lean": {
-      "code_sha256": "b3ebd6c8635bf420075f09a57f6c9b0c4fdc7c4236469a635338b1f25d57ff7e",
-      "code_lines": 233,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          47,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "mod_doc"
-        ],
-        [
-          97,
-          false,
-          "mod_doc"
-        ],
-        [
-          144,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/SmallResidues.lean": {
-      "code_sha256": "5f4d41b5b3bd2693231350314c547ec00cf16e36589729fda280de2e062c0f4e",
-      "code_lines": 1426,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          126,
-          false,
-          "mod_doc"
-        ],
-        [
-          126,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          241,
-          false,
-          "decl_doc"
-        ],
-        [
-          320,
-          false,
-          "decl_doc"
-        ],
-        [
-          330,
-          false,
-          "mod_doc"
-        ],
-        [
-          330,
-          false,
-          "decl_doc"
-        ],
-        [
-          625,
-          false,
-          "decl_doc"
-        ],
-        [
-          704,
-          false,
-          "decl_doc"
-        ],
-        [
-          847,
-          false,
-          "decl_doc"
-        ],
-        [
-          857,
-          false,
-          "mod_doc"
-        ],
-        [
-          857,
-          false,
-          "decl_doc"
-        ],
-        [
-          1065,
-          false,
-          "mod_doc"
-        ],
-        [
-          1419,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/TwelveKBase.lean": {
-      "code_sha256": "1bdb12bd035c25aa057fe35d0f27fb37d38cfbe7edf4cf5f30c55b9c4278d071",
-      "code_lines": 460,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "mod_doc"
-        ],
-        [
-          73,
-          false,
-          "mod_doc"
-        ],
-        [
-          148,
-          false,
-          "mod_doc"
-        ],
-        [
-          196,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          232,
-          false,
-          "decl_doc"
-        ],
-        [
-          251,
-          false,
-          "decl_doc"
-        ],
-        [
-          261,
-          false,
-          "decl_doc"
-        ],
-        [
-          283,
-          false,
-          "decl_doc"
-        ],
-        [
-          315,
-          false,
-          "mod_doc"
-        ],
-        [
-          330,
-          false,
-          "decl_doc"
-        ],
-        [
-          338,
-          false,
-          "decl_doc"
-        ],
-        [
-          358,
-          false,
-          "decl_doc"
-        ],
-        [
-          377,
-          false,
-          "decl_doc"
-        ],
-        [
-          412,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/TwelveKChecker.lean": {
-      "code_sha256": "327cbd6fd107547398c18c6be4067fa57bca2d87dbb82e197f79b5dfb9e66f68",
-      "code_lines": 1427,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          122,
-          false,
-          "mod_doc"
-        ],
-        [
-          411,
-          false,
-          "mod_doc"
-        ],
-        [
-          781,
-          false,
-          "mod_doc"
-        ],
-        [
-          1000,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/TwelveKEven.lean": {
-      "code_sha256": "d7d2d8a276c199c995584d28df65f4e0e97e74735e0df7305118424737aa9341",
-      "code_lines": 98,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/TwelveKOdd.lean": {
-      "code_sha256": "5ff75efe2abd56d1b0f5ef2cf4778a06330179e53bdaa87345f71c722c4c7187",
-      "code_lines": 99,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/TwelveKReflect.lean": {
-      "code_sha256": "165d0b197f4d809c89cf9337c438dc8cb11ca2411d9045cb63755cd89e9032a3",
-      "code_lines": 876,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          37,
-          false,
-          "mod_doc"
-        ],
-        [
-          243,
-          false,
-          "mod_doc"
-        ],
-        [
-          438,
-          false,
-          "mod_doc"
-        ],
-        [
-          574,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/TwelveKTables.lean": {
-      "code_sha256": "aac8d8f08bfaf060fc2ad5a3bf3d8eb1ab558d1f5a3d0004ac2ba99945838db4",
-      "code_lines": 20,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SelfBanningRowsOpeningRunDeparture/Verify.lean": {
-      "code_sha256": "615df90821d1d074ac87c343c61fbf72f5514f98f7a270027fed55e140a58989",
-      "code_lines": 322,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "0e00e8d2a3c69e405e4cc772c2aaecb7d8c2fccd1425cc7ef8cc9e4ae5502a89",
-    "lakefile.toml": "02f963082e2144933e9b1e6efa01bc30b1b137552f81d2432fd922cf3853dd71"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t3_three_banned",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriodFrom_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.exists_aligned_multiple_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_eq_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_samples",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_unique_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_eq_true_iff_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.exists_not_mem_range_aux_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.row1_prefix",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t7_five_banned",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.even_not_div3_no_fourth_at_aligned_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_no_sixth_at_aligned_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_prefix",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isLeastEventualPeriod_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_fifth_at_aligned_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.departure_eq_min_leastNonDivisor_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.row_upper_bound_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_dvd_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriodFrom_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_ge_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_not_banned_of_exists_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRow_spec_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriod_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.departure_index_exact_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_periodic_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t9_five_not_banned",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisor_24_sep",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.hasDepartureIndex_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.alignedMultiple_opening_four_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_eq_min_leastNonDivisor_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.twelve_k_no_fifth_at_aligned_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isAlignedMultiple_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_prefix_iff_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.opening_run_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisor_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.firstUnbannedRev_lt_banned_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.eventually_periodic_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_periodic_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isAlignedMultiple_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_ge_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.twentyfour_no_fifth_at_aligned_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_not_period_4",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.first_symbol_iff_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isBannedRev_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isEventualPeriod_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.mem_of_isBannedRev_eq_true_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.six_mod_twelve_no_fifth_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_four_least_period_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_pos",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.leastEventualPeriod_unique_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_getElem_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isLeastEventualPeriod_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.leastNonDivisorAux_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_periodic_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_two_least_period_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.selfBanningRevPrefix_length_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.rowProj_three_least_period_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.row4_prefix",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.odd_no_third_at_aligned_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.row2_prefix",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.expectedDeparture_neg",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.isSelfBanningRow_unique_nonvacuous",
-      "SelfBanningRowsOpeningRunDeparture.Sanity.row3_t4_three_not_banned"
-    ],
-    "nonvacuous_witnesses": 29,
-    "positive_tests": 23,
-    "negative_tests": 16,
-    "errors": []
   }
 }
