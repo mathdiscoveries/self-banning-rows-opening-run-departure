@@ -1,0 +1,524 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "lean_zero_sorry",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_zero_axiom",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_zero_native_decide",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_zero_mathlib",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_verify_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_30_of_30_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_main_plus_aux",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row1_pure_period_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row2_pure_period_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_3_matches_expected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_3_matches_lnd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_4_matches_expected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_4_matches_lnd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_5_matches_expected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_5_matches_lnd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_6_matches_expected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_6_matches_lnd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_7_matches_expected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_7_matches_lnd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_8_matches_expected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_8_matches_lnd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_9_matches_expected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_9_matches_lnd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_10_matches_expected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_10_matches_lnd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_11_matches_expected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_11_matches_lnd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_12_matches_expected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row3_and_4_max_vals",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s_packing_colours_3_to_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "python_box_n12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "proj_sweep_3_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p4_pure_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p4_pure_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p4_pure_18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p4_pure_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p4_pure_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p4_pure_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n12_sym5_forward_return",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n12_sym6_merge_5_steps",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lnd_24_is_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n24_sym5_merge_468_steps",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n24_proj5_departs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "k3_merge_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "k4_merge_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "k5_merge_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "regime_counts_match_paper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "even_regime_chain_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "odd_regime_chain_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "corridor_closed_form_k3_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "regimes_even_is_34",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "corridor_count_is_16",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "row12_grid_terms",
+      "note": "input_param: Row-12 grid terms plotted in Figure 2(a) (91 * 13)",
+      "raw": "1183"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "corridor_regimes": "    1 & $\\rho=0$ & $1 \\le p \\le 4k+1$ & $1$ & $1$ \\\\\n    2 & $\\rho=0$ & $4k+2 \\le p \\le 6k$ & $1$ & $1$ if $i < 12k+3-2p$, else $2$ \\\\\n    3 & $\\rho=0$ & $6k+1 \\le p \\le 8k+1$ & $2^\\dagger$ & $2$ ($^\\dagger\\mathrm{pre}{=}1$ at $p{=}6k{+}1$, where $i{=}0$ hits) \\\\\n    4 & $\\rho=0$ & $8k+2 \\le p \\le 10k$ & $1$ & $1$ if $i < 12k+1-p$, else $2$ \\\\\n    5 & $\\rho=1$ & $p = 0$ ($s=1$) & $1$ & $1$ \\\\\n    6 & $\\rho=1$ & $1 \\le p \\le 2k$ & $1$ & $1$ if $i < 4k-2p$, else $2$ \\\\\n    7 & $\\rho=1$ & $2k+1 \\le p \\le 4k$ & $1$ & $1$ if $i < 4k-p$, else $2$ \\\\\n    8 & $\\rho=1$ & $4k+1 \\le p \\le 6k+1$ & $1$ & $1$ \\\\\n    9 & $\\rho=1$ & $6k+2 \\le p \\le 8k+1$ & $1$ & $1$ if $i < 16k+2-2p$; $2$ if $< 10k-p$; else $3$ \\\\\n    10 & $\\rho=1$ & $8k+2 \\le p \\le 10k{-}1$ & $1$ & $1$ \\\\\n    11 & $\\rho=2$ & $0 \\le p \\le 2k$ & $1$ & $1$ \\\\\n    12 & $\\rho=2$ & $2k+1 \\le p \\le 4k$ & $1$ & $1$ if $i < 8k-2p$, else $2$ \\\\\n    13 & $\\rho=2$ & $4k+1 \\le p \\le 8k$ & $1$ & $1$ if $i < 8k-p$, else $2$ \\\\\n    14 & $\\rho=2$ & $p = 8k+1$ & $1$ & $1$ \\\\\n    15 & $\\rho=2$ & $8k+2 \\le p \\le 10k{-}1$ & $1$ & $1$ if $i < 20k+2-2p$, else $2$ \\\\\n    16 & anchor & $s = 30k$ ($p=10k,\\rho=0$) & $1$ & outgoing $\\mathrm{carry}=1$ from any $\\mathrm{pre}\\in\\{1,2\\}$ \\\\",
+    "even_regimes": "    1 & $0$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(6m)[1]$; $g_1$: $(2m)[2]$; $g_2$: $(6m)[1]$; $g_3$: $(6m)[1]$ \\\\\n    2 & $1$ & $-1,-2,-1,-1\\to -1$ & $g_0$: $(1)[4,3]$; $g_2$: $(6m)[1]$; $g_3$: $(6m)[1]$ \\\\\n    3 & $[2,\\, 2m]$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(3t - 1)[4]$; $g_1$: $(2m + t)[2]$; $g_2$: $(6m)[1]$; $g_3$: $(6m)[1]$ \\\\\n    4 & $[2m + 1,\\, 3m - 1]$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(6m)[1]$; $g_1$: $(-6m + 3t - 1)[4]$; $g_2$: $(6m)[1]$; $g_3$: $(6m)[1]$ \\\\\n    5 & $3m$ & $-1,-1,-1,-2\\to -2$ & $g_0$: $(6m)[1]$; $g_1$: $(3m - 1)[4]$; $g_2$: $(6m)[1,3]$; $g_3$: $(m)[2]$ \\\\\n    6 & $[3m + 1,\\, 4m - 1]$ & $-2,-1,-1,-1\\to -2$ & $g_1$: $(-6m + 3t - 1)[4]$; $g_2$: $(6m)[1]$; $g_3$: $(-6m + 2t)[3]$, $(-2m + t)[2]$ \\\\\n    7 & $4m$ & $-2,-1,-2,-1\\to -2$ & $g_1$: $(6m - 1)[4]$, $(6m)[2]$; $g_3$: $(2m)[3,2]$ \\\\\n    8 & $4m + 1$ & $-2,-1,-1,-2\\to -2$ & $g_1$: $(6m)[1]$; $g_2$: $(1)[2,4]$; $g_3$: $(2m + 1)[2]$ \\\\\n    9 & $[4m + 2,\\, 6m - 1]$ & $-2,-1,-1,-2\\to -2$ & $g_1$: $(6m)[1]$; $g_2$: $(-4m + t)[2]$, $(-12m + 3t - 2)[4]$; $g_3$: $(-2m + t)[2]$ \\\\\n    10 & $6m$ & $-2,-1,-1,-2\\to -3$ & $g_1$: $(6m)[1]$; $g_2$: $(2m)[2]$, $(6m - 2)[4]$; $g_3$: $(4m)[2]$, $(6m)[3]$ \\\\\n    11 & $6m + 1$ & $-3,-2,-1,-1\\to -2$ & $g_2$: $(1)[3]$; $g_3$: $(1)[4]$, $(4m + 1)[2]$ \\\\\n    12 & $[6m + 2,\\, 8m - 1]$ & $-2,-2,-1,-1\\to -2$ & $g_0$: $(-12m + 2t - 2)[3]$; $g_2$: $(-12m + 2t - 1)[3]$; $g_3$: $(-18m + 3t - 2)[4]$, $(-2m + t)[2]$ \\\\\n    13 & $8m$ & $-2,-2,-1,-1\\to -1$ & $g_0$: $(4m - 2)[3]$; $g_2$: $(4m - 1)[3]$; $g_3$: $(6m - 1)[4]$ \\\\\n    14 & $8m + 1$ & $-1,-1,-1,-2\\to -1$ & $g_0$: $(6m)[1]$; $g_1$: $(6m)[1]$; $g_2$: $(4m + 1)[2,3]$ \\\\\n    15 & $8m + 2$ & $-1,-2,-1,-2\\to -1$ & $g_0$: $(1)[4,2]$; $g_2$: $(4m + 2)[2]$, $(4m + 3)[3]$ \\\\\n    16 & $[8m + 3,\\, 9m]$ & $-1,-2,-1,-2\\to -1$ & $g_0$: $(-24m + 3t - 4)[4]$, $(-12m + 2t - 2)[3]$; $g_2$: $(-4m + t)[2]$, $(-12m + 2t - 1)[3]$ \\\\\n    17 & $9m + 1$ & $-1,-2,-1,-1\\to -1$ & $g_0$: $(3m - 1)[4]$, $(6m)[3]$; $g_2$: $(5m + 1)[2]$; $g_3$: $(6m)[1]$ \\\\\n    18 & $[9m + 2,\\, 10m - 1]$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(-24m + 3t - 4)[4]$; $g_1$: $(-18m + 2t - 2)[3]$; $g_2$: $(-4m + t)[2]$; $g_3$: $(6m)[1]$ \\\\\n    19 & $10m$ & $-1,-1,-1,-2\\to -2$ & $g_0$: $(6m - 4)[4]$; $g_1$: $(2m - 2)[3]$; $g_2$: $(6m)[1,2]$; $g_3$: $(2m - 1)[3]$ \\\\\n    20 & $[10m + 1,\\, 10m + 2]$ & $-2,-3,-3,-2\\to -2$ & $g_0$: $(-8m + t - 1)[2]$, $(-24m + 3t - 6)[4]$; $g_1$: $(-18m + 2t - 3)[3]$; $g_3$: $(-18m + 2t - 1)[3]$ \\\\\n    21 & $[10m + 3,\\, 12m - 1]$ & $-2,-2,-3,-2\\to -2$ & $g_0$: $(-8m + t - 1)[2]$; $g_1$: $(-30m + 3t - 6)[4]$, $(-18m + 2t - 3)[3]$; $g_3$: $(-18m + 2t - 1)[3]$ \\\\\n    22 & $12m$ & $-2,-2,-3,-2\\to -2$ & $g_0$: $(4m - 1)[2]$; $g_1$: $(6m - 6)[4]$, $(6m - 1)[2]$; $g_3$: $(6m - 1)[3]$ \\\\\n    23 & $12m + 1$ & $-2,-2,-2,-1\\to -1$ & $g_0$: $(4m)[2]$; $g_1$: $(6m - 3)[4]$; $g_3$: $(2m + 1)[2]$ \\\\\n    24 & $12m + 2$ & $-1,-1,-2,-2\\to -1$ & $g_0$: $(6m)[1]$; $g_1$: $(6m)[1,4]$; $g_2$: $(2)[3]$ \\\\\n    25 & $12m + 3$ & $-1,-1,-1,-2\\to -1$ & $g_0$: $(6m)[1]$; $g_1$: $(6m)[1]$; $g_2$: $(4)[4,3]$ \\\\\n    26 & $[12m + 4,\\, 14m + 1]$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(6m)[1]$; $g_1$: $(6m)[1]$; $g_2$: $(-36m + 3t - 4)[4]$; $g_3$: $(-10m + t)[2]$ \\\\\n    27 & $[14m + 2,\\, 15m + 1]$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(6m)[1]$; $g_1$: $(6m)[1]$; $g_2$: $(6m)[1]$; $g_3$: $(-42m + 3t - 5)[4]$ \\\\\n    28 & $[15m + 2,\\, 16m - 1]$ & $-1,-1,-2,-1\\to -1$ & $g_0$: $(6m)[1]$; $g_1$: $(-30m + 2t - 3)[3]$, $(-14m + t - 1)[2]$; $g_3$: $(-42m + 3t - 5)[4]$ \\\\\n    29 & $16m$ & $-1,-1,-2,-1\\to -2$ & $g_0$: $(6m)[1]$; $g_1$: $(2m - 3)[3]$, $(2m - 1)[2]$; $g_3$: $(6m - 4)[4]$, $(6m)[2]$ \\\\\n    30 & $16m + 1$ & $-2,-1,-2,-1\\to -1$ & $g_1$: $(2m - 1)[3]$, $(2m)[2]$; $g_3$: $(6m - 1)[4]$ \\\\\n    31 & $16m + 2$ & $-1,-1,-2,-1\\to -1$ & $g_0$: $(1)[2]$; $g_1$: $(2m + 1)[3,2]$; $g_3$: $(6m)[1]$ \\\\\n    32 & $16m + 3$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(1)[4]$; $g_1$: $(6m)[1]$; $g_2$: $(6m)[1]$; $g_3$: $(6m)[1]$ \\\\\n    33 & $[16m + 4,\\, 18m]$ & $-1,-2,-2,-1\\to -1$ & $g_0$: $(-16m + t - 1)[2]$, $(-48m + 3t - 8)[4]$; $g_1$: $(-14m + t - 1)[2]$; $g_3$: $(6m)[1]$ \\\\\n    34 & $18m + 1$ & $-1,-2,-2\\to -1$ & $g_0$: $(2m)[2]$, $(6m - 5)[4]$; $g_1$: $(4m)[2]$ \\\\",
+    "odd_regimes": "    1 & $0$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(6m + 3)[1]$; $g_1$: $(2m + 1)[2]$; $g_2$: $(6m + 3)[1]$; $g_3$: $(6m + 3)[1]$ \\\\\n    2 & $1$ & $-1,-2,-1,-1\\to -1$ & $g_0$: $(1)[4,3]$; $g_2$: $(6m + 3)[1]$; $g_3$: $(6m + 3)[1]$ \\\\\n    3 & $[2,\\, 2m + 1]$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(3t - 1)[4]$; $g_1$: $(2m + t + 1)[2]$; $g_2$: $(6m + 3)[1]$; $g_3$: $(6m + 3)[1]$ \\\\\n    4 & $[2m + 2,\\, 3m + 1]$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(6m + 3)[1]$; $g_1$: $(-6m + 3t - 4)[4]$; $g_2$: $(6m + 3)[1]$; $g_3$: $(6m + 3)[1]$ \\\\\n    5 & $3m + 2$ & $-1,-1,-1,-1\\to -2$ & $g_0$: $(6m + 3)[1]$; $g_1$: $(3m + 2)[4]$; $g_2$: $(6m + 3)[1]$; $g_3$: $(1)[3]$, $(m + 1)[2]$ \\\\\n    6 & $[3m + 3,\\, 4m + 1]$ & $-2,-1,-1,-1\\to -2$ & $g_1$: $(-6m + 3t - 4)[4]$; $g_2$: $(6m + 3)[1]$; $g_3$: $(-6m + 2t - 3)[3]$, $(-2m + t - 1)[2]$ \\\\\n    7 & $4m + 2$ & $-2,-1,-2,-1\\to -2$ & $g_1$: $(6m + 2)[4]$, $(6m + 3)[2]$; $g_3$: $(2m + 1)[3,2]$ \\\\\n    8 & $4m + 3$ & $-2,-1,-1,-2\\to -2$ & $g_1$: $(6m + 3)[1]$; $g_2$: $(1)[2,4]$; $g_3$: $(2m + 2)[2]$ \\\\\n    9 & $[4m + 4,\\, 6m + 2]$ & $-2,-1,-1,-2\\to -2$ & $g_1$: $(6m + 3)[1]$; $g_2$: $(-4m + t - 2)[2]$, $(-12m + 3t - 8)[4]$; $g_3$: $(-2m + t - 1)[2]$ \\\\\n    10 & $6m + 3$ & $-2,-1,-1,-2\\to -3$ & $g_1$: $(6m + 3)[1]$; $g_2$: $(2m + 1)[2]$, $(6m + 1)[4]$; $g_3$: $(4m + 2)[2]$, $(6m + 3)[3]$ \\\\\n    11 & $6m + 4$ & $-3,-2,-1,-1\\to -2$ & $g_2$: $(1)[3]$; $g_3$: $(1)[4]$, $(4m + 3)[2]$ \\\\\n    12 & $[6m + 5,\\, 8m + 3]$ & $-2,-2,-1,-1\\to -2$ & $g_0$: $(-12m + 2t - 8)[3]$; $g_2$: $(-12m + 2t - 7)[3]$; $g_3$: $(-18m + 3t - 11)[4]$, $(-2m + t - 1)[2]$ \\\\\n    13 & $8m + 4$ & $-2,-2,-1,-1\\to -1$ & $g_0$: $(4m)[3]$; $g_2$: $(4m + 1)[3]$; $g_3$: $(6m + 2)[4]$ \\\\\n    14 & $8m + 5$ & $-1,-1,-1,-2\\to -1$ & $g_0$: $(6m + 3)[1]$; $g_1$: $(6m + 3)[1]$; $g_2$: $(4m + 3)[2,3]$ \\\\\n    15 & $8m + 6$ & $-1,-2,-1,-2\\to -1$ & $g_0$: $(1)[4,2]$; $g_2$: $(4m + 4)[2]$, $(4m + 5)[3]$ \\\\\n    16 & $[8m + 7,\\, 9m + 4]$ & $-1,-2,-1,-2\\to -1$ & $g_0$: $(-24m + 3t - 16)[4]$, $(-12m + 2t - 8)[3]$; $g_2$: $(-4m + t - 2)[2]$, $(-12m + 2t - 7)[3]$ \\\\\n    17 & $9m + 5$ & $-1,-2,-1,-1\\to -1$ & $g_0$: $(3m - 1)[4]$, $(6m + 2)[3]$; $g_2$: $(5m + 3)[2]$; $g_3$: $(6m + 3)[1]$ \\\\\n    18 & $[9m + 6,\\, 10m + 4]$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(-24m + 3t - 16)[4]$; $g_1$: $(-18m + 2t - 11)[3]$; $g_2$: $(-4m + t - 2)[2]$; $g_3$: $(6m + 3)[1]$ \\\\\n    19 & $10m + 5$ & $-1,-1,-1,-2\\to -2$ & $g_0$: $(6m - 1)[4]$; $g_1$: $(2m - 1)[3]$; $g_2$: $(6m + 3)[1,2]$; $g_3$: $(2m)[3]$ \\\\\n    20 & $[10m + 6,\\, 10m + 7]$ & $-2,-3,-3,-2\\to -2$ & $g_0$: $(-8m + t - 5)[2]$, $(-24m + 3t - 18)[4]$; $g_1$: $(-18m + 2t - 12)[3]$; $g_3$: $(-18m + 2t - 10)[3]$ \\\\\n    21 & $[10m + 8,\\, 12m + 5]$ & $-2,-2,-3,-2\\to -2$ & $g_0$: $(-8m + t - 5)[2]$; $g_1$: $(-30m + 3t - 21)[4]$, $(-18m + 2t - 12)[3]$; $g_3$: $(-18m + 2t - 10)[3]$ \\\\\n    22 & $12m + 6$ & $-2,-2,-3,-2\\to -2$ & $g_0$: $(4m + 1)[2]$; $g_1$: $(6m - 3)[4]$, $(6m + 2)[2]$; $g_3$: $(6m + 2)[3]$ \\\\\n    23 & $12m + 7$ & $-2,-2,-2,-1\\to -1$ & $g_0$: $(4m + 2)[2]$; $g_1$: $(6m)[4]$; $g_3$: $(2m + 2)[2]$ \\\\\n    24 & $12m + 8$ & $-1,-1,-2,-2\\to -1$ & $g_0$: $(6m + 3)[1]$; $g_1$: $(6m + 3)[1,4]$; $g_2$: $(2)[3]$ \\\\\n    25 & $12m + 9$ & $-1,-1,-1,-2\\to -1$ & $g_0$: $(6m + 3)[1]$; $g_1$: $(6m + 3)[1]$; $g_2$: $(4)[4,3]$ \\\\\n    26 & $[12m + 10,\\, 14m + 8]$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(6m + 3)[1]$; $g_1$: $(6m + 3)[1]$; $g_2$: $(-36m + 3t - 22)[4]$; $g_3$: $(-10m + t - 5)[2]$ \\\\\n    27 & $[14m + 9,\\, 15m + 8]$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(6m + 3)[1]$; $g_1$: $(6m + 3)[1]$; $g_2$: $(6m + 3)[1]$; $g_3$: $(-42m + 3t - 26)[4]$ \\\\\n    28 & $15m + 9$ & $-1,-2,-2,-1\\to -1$ & $g_0$: $(6m + 3)[1,3]$; $g_1$: $(m + 1)[2]$; $g_3$: $(3m + 1)[4]$ \\\\\n    29 & $[15m + 10,\\, 16m + 7]$ & $-1,-1,-2,-1\\to -1$ & $g_0$: $(6m + 3)[1]$; $g_1$: $(-30m + 2t - 18)[3]$, $(-14m + t - 8)[2]$; $g_3$: $(-42m + 3t - 26)[4]$ \\\\\n    30 & $16m + 8$ & $-1,-1,-2,-1\\to -2$ & $g_0$: $(6m + 3)[1]$; $g_1$: $(2m - 2)[3]$, $(2m)[2]$; $g_3$: $(6m - 1)[4]$, $(6m + 3)[2]$ \\\\\n    31 & $16m + 9$ & $-2,-1,-2,-1\\to -1$ & $g_1$: $(2m)[3]$, $(2m + 1)[2]$; $g_3$: $(6m + 2)[4]$ \\\\\n    32 & $16m + 10$ & $-1,-1,-2,-1\\to -1$ & $g_0$: $(1)[2]$; $g_1$: $(2m + 2)[3,2]$; $g_3$: $(6m + 3)[1]$ \\\\\n    33 & $16m + 11$ & $-1,-1,-1,-1\\to -1$ & $g_0$: $(1)[4]$; $g_1$: $(6m + 3)[1]$; $g_2$: $(6m + 3)[1]$; $g_3$: $(6m + 3)[1]$ \\\\\n    34 & $[16m + 12,\\, 18m + 9]$ & $-1,-2,-2,-1\\to -1$ & $g_0$: $(-16m + t - 9)[2]$, $(-48m + 3t - 32)[4]$; $g_1$: $(-14m + t - 8)[2]$; $g_3$: $(6m + 3)[1]$ \\\\\n    35 & $18m + 10$ & $-1,-2,-2\\to -1$ & $g_0$: $(2m + 1)[2]$, $(6m - 2)[4]$; $g_1$: $(4m + 2)[2]$ \\\\",
+    "rows_3_to_12": "    3 & 32 & 47 & 2 & 3, 4, \\textbf{6} \\\\\n    4 & 300 & 155 & 3 & 4, 5, 6, \\textbf{8} \\\\\n    5 & 216 & 100 & 2 & 5, 6, \\textbf{9} \\\\\n    6 & 1{,}176 & 245 & 4 & 6, 7, 8, 9, \\textbf{14} \\\\\n    7 & 512 & 1{,}246 & 2 & 7, 8, \\textbf{11} \\\\\n    8 & 810 & 1{,}710 & 3 & 8, 9, 10, \\textbf{12} \\\\\n    9 & 2{,}000 & 1{,}608 & 2 & 9, 10, \\textbf{12} \\\\\n    10 & 726 & 2{,}082 & 3 & 10, 11, 12, \\textbf{17} \\\\\n    11 & 864 & 3{,}108 & 2 & 11, 12, \\textbf{15} \\\\\n    12 & 5{,}915 & 2{,}820 & 5 & 12, 13, 14, 15, 16, \\textbf{18} \\\\",
+    "terminal_groups": "    Even $k=2m$ & $18m$ & 3 & $36k+3$ & $4\\to 2$ & $(1)[1,2]$; $(6m)[3]$ \\\\\n    Even $k=2m$ & $18m+1$ & 0 & $36k+4$ & $2\\to 1$ & $(2m + 1)[2]$; $(6m - 2)[4]$ \\\\\n    Even $k=2m$ & $18m+1$ & 1 & $36k+5$ & $1\\to -1$ & $(4m + 1)[2]$; $(6m)[3,1]$ \\\\\n    Even $k=2m$ & $18m+1$ & 2 & $36k+6$ & $-1\\to -1$ & $(6m)[1]$ \\\\\n    Odd $k=2m+1$ & $18m+9$ & 3 & $36k+3$ & $4\\to 2$ & $(1)[1,2]$; $(6m + 3)[3]$ \\\\\n    Odd $k=2m+1$ & $18m+10$ & 0 & $36k+4$ & $2\\to 1$ & $(2m + 2)[2]$; $(6m + 1)[4]$ \\\\\n    Odd $k=2m+1$ & $18m+10$ & 1 & $36k+5$ & $1\\to -1$ & $(4m + 3)[2]$; $(6m + 3)[3,1]$ \\\\\n    Odd $k=2m+1$ & $18m+10$ & 2 & $36k+6$ & $-1\\to -1$ & $(6m + 3)[1]$ \\\\"
+  },
+  "values": {
+    "k3_merge_steps": {
+      "auxiliary": false,
+      "key": "k3_merge_steps",
+      "note": "Merge depth J(3) = 1035",
+      "ratio": null,
+      "raw": "1035",
+      "tex": "1035",
+      "word": "one thousand thirty-five"
+    },
+    "k3_merge_time": {
+      "auxiliary": false,
+      "key": "k3_merge_time",
+      "note": "Merge time at n=36",
+      "ratio": null,
+      "raw": "-42551",
+      "tex": "-42{,}551",
+      "word": "minus forty-two thousand five hundred fifty-one"
+    },
+    "k4_merge_steps": {
+      "auxiliary": false,
+      "key": "k4_merge_steps",
+      "note": "Merge depth J(4) = 1812",
+      "ratio": null,
+      "raw": "1812",
+      "tex": "1812",
+      "word": "one thousand eight hundred twelve"
+    },
+    "k4_merge_time": {
+      "auxiliary": false,
+      "key": "k4_merge_time",
+      "note": "Merge time at n=48",
+      "ratio": null,
+      "raw": "-96188",
+      "tex": "-96{,}188",
+      "word": "minus ninety-six thousand one hundred eighty-eight"
+    },
+    "k5_merge_steps": {
+      "auxiliary": false,
+      "key": "k5_merge_steps",
+      "note": "Merge depth J(5) = 2805",
+      "ratio": null,
+      "raw": "2805",
+      "tex": "2805",
+      "word": "two thousand eight hundred five"
+    },
+    "k5_merge_time": {
+      "auxiliary": false,
+      "key": "k5_merge_time",
+      "note": "Merge time at n=60",
+      "ratio": null,
+      "raw": "-182513",
+      "tex": "-182{,}513",
+      "word": "minus one hundred eighty-two thousand five hundred thirteen"
+    },
+    "lean_compared_ratio": {
+      "auxiliary": false,
+      "key": "lean_compared_ratio",
+      "note": "Compared Lean coverage",
+      "ratio": "30 of 30",
+      "raw": "30/30",
+      "tex": "30 of 30",
+      "word": null
+    },
+    "lean_total_lines": {
+      "auxiliary": false,
+      "key": "lean_total_lines",
+      "note": "Total lines across pinned Lean 4 source files",
+      "ratio": null,
+      "raw": "12132",
+      "tex": "12{,}132",
+      "word": "twelve thousand one hundred thirty-two"
+    },
+    "n12_b6_time": {
+      "auxiliary": false,
+      "key": "n12_b6_time",
+      "note": "Backward merge time of symbol 17 at n=12",
+      "ratio": null,
+      "raw": "-92",
+      "tex": "-92",
+      "word": "minus ninety-two"
+    },
+    "n12_sym5_return": {
+      "auxiliary": false,
+      "key": "n12_sym5_return",
+      "note": "Return time P4(12) + 4 of symbol 16",
+      "ratio": null,
+      "raw": "5919",
+      "tex": "5919",
+      "word": "five thousand nine hundred nineteen"
+    },
+    "n12_sym5_uses": {
+      "auxiliary": false,
+      "key": "n12_sym5_uses",
+      "note": "Forward uses of symbol 16 per P4(12) period",
+      "ratio": null,
+      "raw": "341",
+      "tex": "341",
+      "word": "three hundred forty-one"
+    },
+    "n24_b5_steps": {
+      "auxiliary": false,
+      "key": "n24_b5_steps",
+      "note": "Backward merge steps of symbol 28 at n=24",
+      "ratio": null,
+      "raw": "468",
+      "tex": "468",
+      "word": "four hundred sixty-eight"
+    },
+    "n24_b5_time": {
+      "auxiliary": false,
+      "key": "n24_b5_time",
+      "note": "Backward merge time of symbol 28 at n=24",
+      "ratio": null,
+      "raw": "-13651",
+      "tex": "-13{,}651",
+      "word": "minus thirteen thousand six hundred fifty-one"
+    },
+    "p4_12": {
+      "auxiliary": false,
+      "key": "p4_12",
+      "note": "P4(12) verified purely periodic",
+      "ratio": null,
+      "raw": "5915",
+      "tex": "5915",
+      "word": "five thousand nine hundred fifteen"
+    },
+    "p4_18": {
+      "auxiliary": false,
+      "key": "p4_18",
+      "note": "P4(18) verified purely periodic",
+      "ratio": null,
+      "raw": "25270",
+      "tex": "25{,}270",
+      "word": "twenty-five thousand two hundred seventy"
+    },
+    "p4_24": {
+      "auxiliary": false,
+      "key": "p4_24",
+      "note": "P4(24) verified purely periodic",
+      "ratio": null,
+      "raw": "73125",
+      "tex": "73{,}125",
+      "word": "seventy-three thousand one hundred twenty-five"
+    },
+    "p4_30": {
+      "auxiliary": false,
+      "key": "p4_30",
+      "note": "P4(30) verified purely periodic",
+      "ratio": null,
+      "raw": "169136",
+      "tex": "169{,}136",
+      "word": "one hundred sixty-nine thousand one hundred thirty-six"
+    },
+    "p4_36": {
+      "auxiliary": false,
+      "key": "p4_36",
+      "note": "P4(36) verified purely periodic",
+      "ratio": null,
+      "raw": "338143",
+      "tex": "338{,}143",
+      "word": "three hundred thirty-eight thousand one hundred forty-three"
+    },
+    "p4_6": {
+      "auxiliary": false,
+      "key": "p4_6",
+      "note": "P4(6) verified purely periodic",
+      "ratio": null,
+      "raw": "588",
+      "tex": "588",
+      "word": "five hundred eighty-eight"
+    },
+    "regimes_odd": {
+      "auxiliary": false,
+      "key": "regimes_odd",
+      "note": "Odd-k regimes in TwelveKOdd.lean",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "row12_colours": {
+      "auxiliary": false,
+      "key": "row12_colours",
+      "note": "Distinct S_12-packing colours used in row 12 (max a_12 - 11)",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "row12_grid_terms": {
+      "auxiliary": false,
+      "key": "row12_grid_terms",
+      "note": "input_param: Row-12 grid terms plotted in Figure 2(a) (91 * 13)",
+      "ratio": null,
+      "raw": "1183",
+      "tex": "1183",
+      "word": "one thousand one hundred eighty-three"
+    },
+    "row12_max": {
+      "auxiliary": false,
+      "key": "row12_max",
+      "note": "Maximum value attained in row 12",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "row2_double": {
+      "auxiliary": false,
+      "key": "row2_double",
+      "note": "Twice L(2) verification horizon for row 2",
+      "ratio": null,
+      "raw": "72",
+      "tex": "72",
+      "word": "seventy-two"
+    },
+    "row3_colours": {
+      "auxiliary": false,
+      "key": "row3_colours",
+      "note": "Distinct S_3-packing colours used in row 3 (max a_3 - 2)",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "row6_period": {
+      "auxiliary": false,
+      "key": "row6_period",
+      "note": "L(6)",
+      "ratio": null,
+      "raw": "1176",
+      "tex": "1176",
+      "word": "one thousand one hundred seventy-six"
+    },
+    "sanity_theorems": {
+      "auxiliary": false,
+      "key": "sanity_theorems",
+      "note": "Total theorems in Sanity.lean",
+      "ratio": null,
+      "raw": "73",
+      "tex": "73",
+      "word": "seventy-three"
+    }
+  }
+}
