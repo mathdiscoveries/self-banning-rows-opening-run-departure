@@ -1,7 +1,8 @@
 """Hermetic exact computation of every verified number and table in the manuscript.
 
 Runs inside the sandboxed verification environment and reads ONLY `lean-snapshot/`
-(a verbatim copy of the committed pure core Lean 4 library and receipt).
+(a copy of the committed pure core Lean 4 library and receipt; the Lean code is the
+same, and only the header comment of TwelveKReflect.lean differs from the package).
 It never reads the manuscript, `paper.toml`, or `claims.toml`.
 
 All sequence arithmetic uses exact Python integers directly from the
@@ -621,7 +622,7 @@ def main() -> None:
     e.check("lean_30_of_30_exact", lc["compared_exact"] == lc["compared_total"] == 30)
     e.check("lean_main_plus_aux", lc["compared_main"] + lc["compared_aux"] == lc["compared_total"])
 
-    e.emit("lean_total_lines", int(lc["lean_lines"]), note="Total lines across pinned Lean 4 source files")
+    e.emit("lean_total_lines", int(lc["lean_lines"]), note="Total lines of the 17 library modules in lean-snapshot/ (Challenge.lean not counted); the header comment of TwelveKReflect.lean is four lines shorter there than in the package")
     e.emit_ratio("lean_compared_ratio", int(lc["compared_exact"]), int(lc["compared_total"]), note="Compared Lean coverage")
     e.emit("sanity_theorems", int(lc["sanity_theorems"]), note="Total theorems in Sanity.lean")
 

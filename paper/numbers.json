@@ -343,7 +343,7 @@
     "lean_total_lines": {
       "auxiliary": false,
       "key": "lean_total_lines",
-      "note": "Total lines across pinned Lean 4 source files",
+      "note": "Total lines of the 17 library modules in lean-snapshot/ (Challenge.lean not counted); the header comment of TwelveKReflect.lean is four lines shorter there than in the package",
       "ratio": null,
       "raw": "12132",
       "tex": "12{,}132",
