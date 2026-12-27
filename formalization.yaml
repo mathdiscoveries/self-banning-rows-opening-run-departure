@@ -97,6 +97,40 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Prior public Lean 4 proof of eventual periodicity (B = k(k+2), read in full) leaving non-pure-periodicity (k > 2) and period/preperiod formulas open."
+  - title: "Grundy packing coloring of graphs"
+    authors:
+      - "D. Gözüpek"
+      - "I. Peterin"
+    id: "https://arxiv.org/abs/2409.00697"
+    type: paper
+    location: "arXiv:2409.00697 (2024; version 2, 2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Greedy packing colourings of finite graphs, named in Section 6 of the companion paper. Not used in this Lean formalization."
+  - title: "S-packing chromatic critical paths and cycles"
+    authors:
+      - "G. Boruzanlı Ekinci"
+      - "C. Bujtás"
+      - "D. Gözüpek"
+      - "A. Gür"
+    id: "https://arxiv.org/abs/2604.02267"
+    type: paper
+    location: "arXiv:2604.02267 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Least number of colours in S-packing colourings of finite paths (abstract read), named in Section 6 of the companion paper. Not used in this Lean formalization."
+  - title: "A survey on packing colorings"
+    authors:
+      - "B. Brešar"
+      - "J. Ferme"
+      - "S. Klavžar"
+      - "D. F. Rall"
+    id: "https://doi.org/10.7151/dmgt.2320"
+    type: paper
+    location: "Discuss. Math. Graph Theory 40 (2020), 923–970"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Survey of packing and S-packing colourings, with a bound for the one-way infinite path that Section 6 of the companion paper quotes for scale. Not used in this Lean formalization."
 
 related_formalizations:
   - id: "https://github.com/levzzz5154/open-problems-lean"
