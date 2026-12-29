@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
 """
-Standalone, zero-float, fail-closed exact verifier for the sharp 5th-symbol
-predecessor-frontier extinction depth theorem: for every n = 12k (k >= 3),
-the earliest empty generation is EXACTLY N(n) = n(3n + 7)/4 = 3k(36k + 7).
+Checker of the right path and of the last group for first-merge optimality:
+for n = 12k (k >= 3) the two backward paths first meet after exactly
+N(n) = n(3n + 7)/4 = 3k(36k + 7) steps.
 
-Zero floats, zero external solvers, zero imports from generator code.
-Exits 0 iff all right-path partition trees, group 36k+6 sharpness proofs,
-and finite base cases k = 3..11 verify cleanly; exits 1 otherwise.
+What it checks, by exact integer arithmetic on right_path_cert.json:
+  - k = 3..10: it runs both paths, from -1 and from 4, and finds them apart
+    after N - 1 steps and equal after N steps.
+  - k >= 11 (odd k >= 11, even k >= 12), by symbols: every block of the right
+    path, and the last group 36k + 6, where a left path that enters at offset
+    -2 meets no blocked place and the right path entering at -1 meets one, at
+    its last step.
+For k >= 11 it takes the left path as given: that this path enters the last
+group at offset -2, and that the paths have merged at step N, is in the paper
+(tables of left-path regimes) and in the Lean library. The certificate also
+holds a row for k = 11, which is not run.
+
+No floats, no external solver, no import from the program that made the
+certificate. Exits 0 if all these checks pass and 1 otherwise.
 """
 
 import argparse
@@ -568,7 +579,7 @@ def verify_finite_sharp(rows: List[Dict[str, Any]], k0_even: int, k0_odd: int) -
 
 def main() -> int:
     default_cert = os.path.join(os.path.dirname(os.path.abspath(__file__)), "right_path_cert.json")
-    ap = argparse.ArgumentParser(description="Standalone zero-float verifier for exact merger depth n(3n+7)/4.")
+    ap = argparse.ArgumentParser(description="Check the right path and the last group for first-merge optimality at depth n(3n+7)/4.")
     ap.add_argument("pos_cert", nargs="?", default=None, help="Optional positional certificate JSON path.")
     ap.add_argument("-c", "--cert", default=None, help="Certificate JSON path.")
     ap.add_argument("-q", "--quiet", action="store_true", help="Suppress pass output.")

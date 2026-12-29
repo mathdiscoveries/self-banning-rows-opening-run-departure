@@ -1,4 +1,4 @@
-"""Generate the three figures for Draft 1 of self-banning-rows-opening-run-departure.
+"""Generate the three figures of the paper on self-banning rows (OEIS A398589).
 
 Standalone exact-integer script (zero imports from compute.py). Writes 300-DPI PNGs at
 1:1 print scale so >= 8pt typography here renders >= 8pt in PDF:
@@ -335,17 +335,24 @@ def architecture():
         ax.add_patch(Rectangle((x + w - 0.64, y + 0.15), 0.58, 0.12, facecolor=TAG, linewidth=0))
         ax.text(x + w - 0.35, y + 0.21, "Lean kernel", ha="center", va="center", fontsize=FS, color=INK)
 
-    ax.plot([0.04, W - 0.04], [0.42, 0.42], color=GREY, lw=0.5)
+    ax.plot([0.04, W - 0.04], [0.50, 0.50], color=GREY, lw=0.5)
     ax.text(
         0.04,
-        0.27,
-        "Scope: all 30 compared theorems in Challenge.lean are proved with standard axioms (propext, Classical.choice, Quot.sound).",
+        0.385,
+        "Scope: the Lean library proves all 30 compared statements with standard axioms (propext, Classical.choice, Quot.sound).",
         va="center",
         color=INK,
     )
     ax.text(
         0.04,
-        0.10,
+        0.235,
+        "Challenge.lean states them with placeholders for the proofs; Solution.lean re-exports the library's proofs.",
+        va="center",
+        color=INK,
+    )
+    ax.text(
+        0.04,
+        0.085,
         "Outside those 30 statements: sharp extinction depth $n(3n+7)/4$, use counts in $P_3, P_4$, and closed forms for full $L(n)$ and $T_0(n)$.",
         va="center",
         color=INK,

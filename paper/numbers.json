@@ -32,7 +32,7 @@
     },
     {
       "detail": "",
-      "name": "lean_main_plus_aux",
+      "name": "lean_compared_in_library",
       "ok": true
     },
     {
@@ -343,11 +343,11 @@
     "lean_total_lines": {
       "auxiliary": false,
       "key": "lean_total_lines",
-      "note": "Total lines of the 17 library modules in lean-snapshot/ (Challenge.lean not counted); the header comment of TwelveKReflect.lean is four lines shorter there than in the package",
+      "note": "Total lines of the 17 library modules in lean-snapshot/ (Challenge.lean not counted)",
       "ratio": null,
-      "raw": "12132",
-      "tex": "12{,}132",
-      "word": "twelve thousand one hundred thirty-two"
+      "raw": "12136",
+      "tex": "12{,}136",
+      "word": "twelve thousand one hundred thirty-six"
     },
     "n12_b6_time": {
       "auxiliary": false,

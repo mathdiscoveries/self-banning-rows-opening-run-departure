@@ -1,8 +1,7 @@
 """Hermetic exact computation of every verified number and table in the manuscript.
 
 Runs inside the sandboxed verification environment and reads ONLY `lean-snapshot/`
-(a copy of the committed pure core Lean 4 library and receipt; the Lean code is the
-same, and only the header comment of TwelveKReflect.lean differs from the package).
+(a copy of the pure core Lean 4 library, its receipt and the list of compared theorems).
 It never reads the manuscript, `paper.toml`, or `claims.toml`.
 
 All sequence arithmetic uses exact Python integers directly from the
@@ -87,13 +86,15 @@ def verify_lean_snapshot() -> dict[str, int | str]:
     verify_prints = sum(1 for ln in verify_cleaned.splitlines() if ln.strip().startswith("#print axioms "))
 
     comparator = json.loads((SNAP / "comparator.json").read_text(encoding="utf-8"))
-    compared_total = len(comparator["theorem_names"])
-
-    fidelity = json.loads((LIB / "fidelity.json").read_text(encoding="utf-8"))
-    claims = fidelity["claims"]
-    compared_main = sum(1 for c in claims if c.get("is_main") is True)
-    compared_aux = sum(1 for c in claims if c.get("is_main") is False)
-    exact_claims = sum(1 for c in claims if c.get("fidelity") == "exact")
+    # Only the theorems that comparator.json names are counted. The receipt also
+    # lists claims without a Lean statement; they are no compared theorems.
+    compared = set(comparator["theorem_names"])
+    printed = {
+        ln.split()[-1] for ln in verify_cleaned.splitlines() if ln.strip().startswith("#print axioms ")
+    }
+    compared_printed = len(compared & printed)
+    compared_stated = len(compared & set(receipt["kernel_fidelity"]["statements"]))
+    exact_claims = int(receipt["fidelity"]["exact_lean_claims"])
 
     sanity_raw = (LIB / "Sanity.lean").read_text(encoding="utf-8")
     sanity_cleaned = strip_lean_comments(sanity_raw)
@@ -109,9 +110,9 @@ def verify_lean_snapshot() -> dict[str, int | str]:
         "lean_native": native_hits,
         "lean_mathlib": mathlib_hits,
         "lean_verified_decls": verify_prints,
-        "compared_total": compared_total,
-        "compared_main": compared_main,
-        "compared_aux": compared_aux,
+        "compared_total": len(compared),
+        "compared_printed": compared_printed,
+        "compared_stated": compared_stated,
         "compared_exact": exact_claims,
         "sanity_theorems": sanity_theorems,
         "sanity_nonvacuous": sanity_nonvacuous,
@@ -620,9 +621,9 @@ def main() -> None:
     e.check("lean_zero_mathlib", lc["lean_mathlib"] == 0)
     e.check("lean_verify_matches_receipt", lc["lean_verified_decls"] == lc["receipt_decls"])
     e.check("lean_30_of_30_exact", lc["compared_exact"] == lc["compared_total"] == 30)
-    e.check("lean_main_plus_aux", lc["compared_main"] + lc["compared_aux"] == lc["compared_total"])
+    e.check("lean_compared_in_library", lc["compared_printed"] == lc["compared_stated"] == lc["compared_total"])
 
-    e.emit("lean_total_lines", int(lc["lean_lines"]), note="Total lines of the 17 library modules in lean-snapshot/ (Challenge.lean not counted); the header comment of TwelveKReflect.lean is four lines shorter there than in the package")
+    e.emit("lean_total_lines", int(lc["lean_lines"]), note="Total lines of the 17 library modules in lean-snapshot/ (Challenge.lean not counted)")
     e.emit_ratio("lean_compared_ratio", int(lc["compared_exact"]), int(lc["compared_total"]), note="Compared Lean coverage")
     e.emit("sanity_theorems", int(lc["sanity_theorems"]), note="Total theorems in Sanity.lean")
 
