@@ -4,10 +4,10 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic exact computation of every verified number and table in the manuscript. | Sections 3, 4, 6, 7 | 3 s |
-| `paper/figures/make_figures.py` | Generate the three figures of the paper on self-banning rows (OEIS A398589). | not named in the text | 5 s |
+| `paper/compute.py` | Hermetic exact computation of every verified number and table in the manuscript. | Sections 3, 4, 6, 7 | 68 s |
+| `paper/figures/make_figures.py` | Generate the three figures of the paper on self-banning rows (OEIS A398589). | not named in the text | 331 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
-| `paper/verify_right_path.py` | Checker of the right path and of the last group for first-merge optimality: for n = 12k (k >= 3) the two backward paths first meet after exactly N(n) = n(3n + 7)/4 = 3k(36k + 7) steps. | Section 6 | not run for this page |
+| `paper/verify_right_path.py` | Checker of the right path and of the last group for first-merge optimality: for n = 12k (k >= 3) the two backward paths first meet after exactly N(n) = n(3n + 7)/4 = 3k(36k + 7) steps. | Section 6 | 21 s |
 
 ## What rests on a program
 
@@ -16,8 +16,17 @@ The paper's list of its claims ties no statement to a program.
 ## How to run
 
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-The timed runs used Python 3.11.2.
+The timed runs used Python 3.11.15.
 The Python import scan found matplotlib.
+
+`figures/make_figures.py` looks for the Lean files in a folder `lean`. Before you start it, run `ln -s . lean` in the main folder of this repository.
+
+## Copies with changes
+
+Programs supplied with changes:
+
+- `compute.py`: a copy; comments say what `pure_proj_word_fast` checks: two equal blocks, not the least period; no line of code differs. SHA-256 of the original: `18a2cf5cf0e1af2c4f3151afe119034b463942debae127f19d99899cffdbc3b9`; of this copy: `bfb06c9cd8fe1c1d55180d96b2afd50a513fad231e64f74cc24087ea7ec43fe3`.
+- `figures/make_figures.py`: a copy; the opening comment says that the PDFs show the pictures smaller; no line of code differs. SHA-256 of the original: `c68bd4f06bd4d7157a6915f552cd1f84183328a4547e15ac1eafc062a018741d`; of this copy: `7fd0b058de04c07adaaaee768bc2c8cd5b70de22eefa8dfbf860290a21d90aa1`.
 
 These files belong to the edition 2026-12-28-v10 of the paper.
 

@@ -199,7 +199,9 @@ def proj_cycle(n: int, k_syms: int) -> tuple[int, int, list[int]]:
 
 
 def pure_proj_word_fast(n: int, k_syms: int, expected_period: int) -> list[int]:
-    """Run greedy K-projection directly for expected_period steps and assert pure periodicity."""
+    """Run the greedy K-projection for 2 * expected_period steps and check that both
+    halves agree. This accepts multiples of a period: it does not show that
+    expected_period is the least one, and it compares symbols, not states."""
     free = [0] * k_syms
     word = [-1] * expected_period
     for t in range(expected_period):
@@ -208,10 +210,9 @@ def pure_proj_word_fast(n: int, k_syms: int, expected_period: int) -> list[int]:
                 free[d] = t + n + d + 1
                 word[t] = n + d
                 break
-    # Verify exact state periodicity at t = expected_period
+    # Remaining waiting times after expected_period steps; not used below
     tail_free = tuple(max(0, f - expected_period) for f in free)
-    # Initial free vector is all zeros, so tail_free == (0, ..., 0) iff purely periodic?
-    # Note: remaining bans cross P4! Check next expected_period steps match word verbatim.
+    # Check that the next expected_period steps repeat the word.
     for t in range(expected_period, 2 * expected_period):
         chosen = -1
         for d in range(k_syms):
@@ -221,7 +222,7 @@ def pure_proj_word_fast(n: int, k_syms: int, expected_period: int) -> list[int]:
                 break
         if chosen != word[t - expected_period]:
             raise AssertionError(f"Projection not purely periodic at n={n}, K={k_syms}, t={t}")
-    # Also verify no earlier period divides expected_period (using prime divisors or small check for k<=5)
+    # Whether a proper divisor of expected_period is a period too is not checked here.
     return word
 
 

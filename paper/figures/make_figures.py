@@ -1,7 +1,8 @@
 """Generate the three figures of the paper on self-banning rows (OEIS A398589).
 
-Standalone exact-integer script (zero imports from compute.py). Writes 300-DPI PNGs at
-1:1 print scale so >= 8pt typography here renders >= 8pt in PDF:
+Standalone exact-integer script (zero imports from compute.py). Writes 300-DPI PNGs of
+the sizes below. The PDFs show them smaller, the last two at 54 and 58 percent of
+the text width in the illustrated edition:
   - figures/hero_departure.png (6.85in x 1.72in, aspect ratio 3.98:1)
   - figures/discovery_architecture.png (7.14in x 3.28in)
   - figures/residue_departures.png (7.14in x 3.30in)
